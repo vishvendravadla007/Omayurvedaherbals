@@ -1,29 +1,24 @@
 /**
- * Homepage copy, kept separate from presentation so it can be edited without
- * touching layout code.
- *
- * The collection preview uses the supplied product photography and prices.
- * No history, certifications, manufacturing claims, ingredients or medical
- * benefits have been invented.
+ * Homepage copy for OM AYURVEDA HERBALS.
  */
 
 export const homeContent = {
   hero: {
-    eyebrow: "Omayurveda Herbals",
-    headline: {
-      lead: "Nature’s Wisdom.",
-      accent: "Everyday Ayurvedic Wellness.",
-    },
+    eyebrow: "OM AYURVEDA HERBALS",
+    headline: "Ayurvedic & Herbal Formulations for Everyday Care",
     subheading:
-      "Explore our collection of Ayurvedic and herbal formulations — presented in their original packaging with clear pricing in INR.",
-    primaryCta: { label: "Shop Products", href: "/products" },
-    secondaryCta: { label: "Contact Us", href: "/contact" },
-    tagline: "Nature’s Wisdom. Your Everyday Wellness.",
+      "Explore eleven Ayurvedic and herbal products across capsules, tablets, oils, syrups, and powders — presented in their original packaging with direct WhatsApp ordering.",
+    primaryCta: { label: "Browse Products", href: "/products" },
+    secondaryCtaLabel: "Order on WhatsApp",
+  },
+  categories: {
+    eyebrow: "Shop by Category",
+    title: "Browse Our Product Formats",
   },
   collection: {
     eyebrow: "Featured Products",
-    title: "Selected formulations from our range",
-    body: "Each product is shown in its original packaging with transparent pricing. Select any item to view its details or enquire directly.",
+    title: "Popular Formulations",
+    body: "Select any product to inspect its packaging and pricing, or order directly via WhatsApp.",
     cta: { label: "View All Products", href: "/products" },
     featuredSlugs: [
       "ashwagandha-capsules",
@@ -33,33 +28,28 @@ export const homeContent = {
     ],
   },
   about: {
-    eyebrow: "About the Brand",
-    title: "Rooted in Ayurveda, presented with clarity",
-    body: "Omayurveda Herbals brings together Ayurvedic and herbal preparations across capsules, tablets, oils, syrups, and powdered blends. We focus on honest presentation — showing real pack photography, clear INR pricing, and verified product details.",
+    eyebrow: "About OM AYURVEDA HERBALS",
+    title: "Authentic Packaging & Direct Customer Care",
+    body: "Based in Nizamabad, Telangana, OM AYURVEDA HERBALS offers a range of capsules, tablets, external-use oils, syrups, and herbal blends. Every product on our website is shown with its real packaging photograph, clear pricing in INR, and direct WhatsApp ordering.",
     highlights: [
       {
-        title: "Original packaging",
-        body: "Every product is photographed directly from its physical pack without recreated labels.",
+        title: "Real Product Photography",
+        body: "All eleven products are photographed directly in their original bottles, cartons, and tubs.",
       },
       {
-        title: "Clear pricing",
-        body: "Supplied prices in Indian rupees are listed openly across all eleven products.",
+        title: "Transparent INR Pricing",
+        body: "Clear prices listed upfront across every item in our catalogue.",
       },
       {
-        title: "Direct support",
-        body: "Reach our team directly via WhatsApp or the enquiry form for label and availability details.",
+        title: "Direct WhatsApp Ordering",
+        body: "Place orders or ask product questions directly with our team on WhatsApp or phone.",
       },
     ],
-    cta: { label: "About Omayurveda Herbals", href: "/about" },
+    cta: { label: "Learn More About Us", href: "/about" },
   },
   cta: {
-    eyebrow: "Enquiries",
-    title: "Need help choosing or confirming a product?",
-    body: "Send a WhatsApp enquiry or write to our team for current availability, pack sizes, and label information.",
-    primary: { label: "Contact Us", href: "/contact" },
-    whatsapp: {
-      label: "WhatsApp Enquiry",
-      context: "your Ayurvedic and herbal products",
-    },
+    eyebrow: "Order & Support",
+    title: "Ready to Order or Have a Question?",
+    body: "Connect directly with OM AYURVEDA HERBALS on WhatsApp, call us, or visit our contact page.",
   },
 } as const;

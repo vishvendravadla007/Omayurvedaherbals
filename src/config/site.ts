@@ -1,45 +1,34 @@
 /**
- * Single source of truth for brand, contact and site-wide settings.
- *
- * PLACEHOLDERS: no real phone number, email, address or social profiles have
- * been supplied yet. Empty values are rendered with an explicit "to be added"
- * treatment so they can never be mistaken for real business information.
+ * Single source of truth for OM AYURVEDA HERBALS brand, contact, and site-wide settings.
  */
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
   "https://omayurvedaherbals.com";
 
-const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").trim();
+const DEFAULT_WHATSAPP_NUMBER = "919848878029";
+const whatsappNumber =
+  (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "") ||
+  DEFAULT_WHATSAPP_NUMBER;
+
+const fullAddress =
+  "Kanteshwar, Near TRS Bhavan, Nizamabad, Telangana - 503002, India";
 
 export const siteConfig = {
-  name: "Omayurveda Herbals",
-  shortName: "Omayurveda",
-  tagline: "Nature’s Wisdom. Your Everyday Wellness.",
+  name: "OM AYURVEDA HERBALS",
+  shortName: "OM AYURVEDA HERBALS",
+  tagline: "Ayurvedic & Herbal Formulations for Everyday Wellness",
   description:
-    "Explore eleven Ayurvedic and herbal products from Omayurveda Herbals — capsules, tablets, oils, syrups and powders, with prices in INR.",
+    "Explore eleven Ayurvedic and herbal formulations from OM AYURVEDA HERBALS — capsules, tablets, oils, syrups, and herbal blends with direct WhatsApp ordering.",
   url: siteUrl,
   locale: "en",
 
   brand: {
-    /**
-     * ORIGINAL LOGO
-     * ------------------------------------------------------------------
-     * Supplied by the client and integrated in its real colours. The
-     * transparent PNG is cropped from the original artwork; the untouched
-     * source file is kept alongside it.
-     *
-     * To replace it later:
-     *   1. Save the new file to /public/images/logo/
-     *   2. Update `src`, `width` and `height` below.
-     *   3. If a light-on-dark variant is supplied, add it as `srcOnDark`;
-     *      it will be used directly instead of the cream plaque.
-     */
     logo: {
       supplied: true,
       src: "/images/logo/omayurveda-logo.png",
       srcOnDark: "",
-      alt: "Omayurveda Herbals",
+      alt: "OM AYURVEDA HERBALS",
       width: 452,
       height: 500,
     },
@@ -48,29 +37,33 @@ export const siteConfig = {
 
   contact: {
     phone: {
-      value: "",
-      display: "Phone number being confirmed",
+      value: "+91 98488 78029",
+      display: "+91 98488 78029",
+      href: "tel:+919848878029",
     },
     whatsapp: {
       value: whatsappNumber,
-      display: whatsappNumber ? "WhatsApp enquiry" : "Number being confirmed",
+      display: "+91 98488 78029",
     },
     email: {
-      value: "",
-      display: "Email address being confirmed",
+      value: "omayurvedah@gmail.com",
+      display: "omayurvedah@gmail.com",
+      href: "mailto:omayurvedah@gmail.com",
     },
     address: {
-      value: "",
-      display: "Business address being confirmed",
-      mapsUrl: "",
-    },
-    hours: {
-      value: "",
-      display: "Opening hours being confirmed",
+      lines: [
+        "OM AYURVEDA HERBALS",
+        "Kanteshwar, Near TRS Bhavan,",
+        "Nizamabad, Telangana - 503002, India.",
+      ],
+      value: fullAddress,
+      display: fullAddress,
+      mapsUrl:
+        "https://www.google.com/maps/search/?api=1&query=Kanteshwar%2C+Near+TRS+Bhavan%2C+Nizamabad%2C+Telangana+503002%2C+India",
     },
   },
 
-  /** Social profiles have not been supplied. No links are invented. */
+  /** No social media URLs have been provided; none are invented. */
   social: [] as { label: string; href: string }[],
 
   seo: {

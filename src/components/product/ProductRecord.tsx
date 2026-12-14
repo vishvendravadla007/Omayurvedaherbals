@@ -1,8 +1,42 @@
-import { type CatalogueStudy } from "@/content/catalogue";
+import { type CatalogueProduct } from "@/content/catalogue";
 
-export function ProductRecord({ study }: { study: CatalogueStudy }) {
-  const hasIngredients = Boolean(study.ingredients && study.ingredients.length > 0);
-  const hasUsage = Boolean(study.usageInstructions?.trim());
+export function ProductRecord({ product }: { product: CatalogueProduct }) {
+  const hasIngredients = Boolean(
+    product.ingredients && product.ingredients.length > 0,
+  );
+  const hasUsage = Boolean(product.usageInstructions?.trim());
+
+  if (!hasIngredients && !hasUsage) {
+    return (
+      <section
+        aria-labelledby="record-heading"
+        className="border-y border-forest/10 bg-cream-deep py-8"
+      >
+        <div className="container-site">
+          <div className="rounded-lg border border-forest/12 bg-white p-6">
+            <h2
+              id="record-heading"
+              className="font-display text-xl text-forest-deep"
+            >
+              Pack &amp; Label Information
+            </h2>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-muted">
+              Complete ingredients, directions for use, net quantity, and batch
+              details are printed on the physical {product.name} pack. Contact{" "}
+              <a
+                href="tel:+919848878029"
+                className="font-medium text-forest underline decoration-gold underline-offset-4"
+              >
+                +91 98488 78029
+              </a>{" "}
+              or message us on WhatsApp if you would like current label photos
+              before ordering.
+            </p>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section
@@ -10,53 +44,37 @@ export function ProductRecord({ study }: { study: CatalogueStudy }) {
       className="border-y border-forest/10 bg-cream-deep py-section"
     >
       <div className="container-site">
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-label text-gold-dark">
-            Product Information
-          </p>
-          <h2
-            id="record-heading"
-            className="mt-2 text-display-xs text-forest-deep"
-          >
-            Label &amp; Pack Details
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-            We publish only verified product information. Please refer to the physical pack or contact our team for current batch and label details.
-          </p>
-        </div>
+        <h2
+          id="record-heading"
+          className="text-display-xs text-forest-deep"
+        >
+          Pack &amp; Label Information
+        </h2>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-forest/12 bg-white p-6">
-            <h3 className="font-display text-xl text-forest-deep">
-              Ingredients
-            </h3>
-            {hasIngredients ? (
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          {hasIngredients ? (
+            <div className="rounded-lg border border-forest/12 bg-white p-6">
+              <h3 className="font-display text-xl text-forest-deep">
+                Ingredients
+              </h3>
               <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink">
-                {study.ingredients?.map((item) => (
+                {product.ingredients?.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-            ) : (
-              <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                Verified ingredient details for {study.name} are being confirmed. Please enquire via WhatsApp or the contact page for the current pack label.
-              </p>
-            )}
-          </div>
+            </div>
+          ) : null}
 
-          <div className="rounded-2xl border border-forest/12 bg-white p-6">
-            <h3 className="font-display text-xl text-forest-deep">
-              Usage Instructions
-            </h3>
-            {hasUsage ? (
+          {hasUsage ? (
+            <div className="rounded-lg border border-forest/12 bg-white p-6">
+              <h3 className="font-display text-xl text-forest-deep">
+                Usage Instructions
+              </h3>
               <p className="mt-3 text-sm leading-relaxed text-ink">
-                {study.usageInstructions}
+                {product.usageInstructions}
               </p>
-            ) : (
-              <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                Directions for use are printed on the physical packaging and are being confirmed before website publication. Consult a qualified practitioner if needed.
-              </p>
-            )}
-          </div>
+            </div>
+          ) : null}
         </div>
       </div>
     </section>

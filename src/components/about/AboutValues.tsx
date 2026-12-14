@@ -1,4 +1,3 @@
-import { SectionLabel } from "@/components/ui/SectionLabel";
 import { aboutContent } from "@/content/about";
 
 export function AboutValues() {
@@ -11,32 +10,24 @@ export function AboutValues() {
     >
       <div className="container-site">
         <div className="max-w-xl">
-          <SectionLabel>{values.eyebrow}</SectionLabel>
+          <p className="text-xs font-semibold uppercase tracking-wider text-gold-dark">
+            {values.eyebrow}
+          </p>
           <h2
             id="values-heading"
-            className="mt-3 text-display-xs text-forest-deep sm:text-display-sm"
+            className="mt-1.5 text-display-xs text-forest-deep sm:text-display-sm"
           >
-            {values.titleBefore}{" "}
-            <span className="font-accent-italic text-forest">
-              {values.titleAccent}
-            </span>
-            {values.titleAfter}
+            {values.title}
           </h2>
-          <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-muted">
-            {values.body}
-          </p>
         </div>
 
-        <div className="mt-8 grid gap-6 sm:grid-cols-3">
+        <div className="mt-8 grid gap-5 sm:grid-cols-3">
           {values.items.map((value) => (
             <article
-              key={value.number}
-              className="flex flex-col rounded-2xl border border-forest/12 bg-white p-6"
+              key={value.title}
+              className="flex flex-col rounded-lg border border-forest/12 bg-white p-6"
             >
-              <span className="text-xs font-semibold uppercase tracking-label text-gold-dark">
-                {value.number}
-              </span>
-              <h3 className="mt-4 font-display text-xl text-forest-deep">
+              <h3 className="font-display text-xl text-forest-deep">
                 {value.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">

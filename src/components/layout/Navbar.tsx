@@ -13,9 +13,8 @@ import { getWhatsAppEnquiryLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
 /**
- * Clean sticky navigation bar on an ivory/white surface.
- * Desktop navigation is shown from `md` (768px+) upward so tablet and laptop
- * visitors can navigate directly without opening a drawer.
+ * Clean commercial sticky header: OM AYURVEDA HERBALS logo, core navigation
+ * links, and direct WhatsApp ordering trigger (no member/franchise logins).
  */
 export function Navbar() {
   const pathname = usePathname();
@@ -76,8 +75,8 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 border-b border-forest/10 bg-cream-light/95 backdrop-blur-md transition-shadow duration-200",
-        scrolled && "shadow-[0_8px_24px_-18px_rgba(41,45,41,0.22)]",
+        "sticky top-0 z-50 border-b border-forest/10 bg-white/95 backdrop-blur-md transition-shadow duration-150",
+        scrolled && "shadow-sm",
       )}
     >
       <div className="container-site flex h-16 items-center justify-between gap-4 sm:h-[4.5rem]">
@@ -95,17 +94,17 @@ export function Navbar() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative py-2 text-sm font-medium transition-colors duration-200",
+                  "relative py-2 text-sm font-medium transition-colors duration-150",
                   active
                     ? "text-forest"
-                    : "text-ink/75 hover:text-forest",
+                    : "text-ink/80 hover:text-forest",
                 )}
               >
                 {item.label}
                 {active ? (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-gold"
+                    className="absolute inset-x-0 bottom-0 h-0.5 bg-forest"
                   />
                 ) : null}
               </Link>
@@ -120,15 +119,10 @@ export function Navbar() {
             variant="forest"
             size="sm"
             icon={<WhatsAppIcon className="size-4" />}
-            aria-label="WhatsApp enquiry"
-            title={
-              whatsapp.external
-                ? undefined
-                : "The WhatsApp number is being confirmed. This opens the contact page."
-            }
+            aria-label="Order on WhatsApp"
             className="hidden sm:inline-flex"
           >
-            Enquire
+            Order on WhatsApp
           </ButtonLink>
 
           <button
@@ -138,7 +132,7 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-navigation"
             aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex size-10 items-center justify-center rounded-full border border-forest/20 bg-white text-forest transition-colors hover:border-forest md:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-md border border-forest/20 bg-white text-forest transition-colors hover:border-forest md:hidden"
           >
             {open ? (
               <X className="size-5" aria-hidden="true" strokeWidth={1.75} />
@@ -166,13 +160,13 @@ export function Navbar() {
                       aria-current={active ? "page" : undefined}
                       onClick={() => setOpen(false)}
                       className={cn(
-                        "flex items-center justify-between py-4 text-lg font-medium transition-colors",
+                        "flex items-center justify-between py-3.5 text-base font-medium transition-colors",
                         active ? "text-forest" : "text-ink hover:text-forest",
                       )}
                     >
                       <span>{item.label}</span>
                       {active ? (
-                        <span className="size-2 rounded-full bg-gold" aria-hidden="true" />
+                        <span className="size-2 rounded-full bg-forest" aria-hidden="true" />
                       ) : null}
                     </Link>
                   </li>
@@ -181,7 +175,7 @@ export function Navbar() {
             </ul>
           </nav>
 
-          <div className="mt-8 space-y-4 border-t border-forest/10 pt-6">
+          <div className="mt-8 space-y-3 border-t border-forest/10 pt-5">
             <ButtonLink
               href={whatsapp.href}
               external={whatsapp.external}
@@ -191,10 +185,10 @@ export function Navbar() {
               className="w-full"
               onClick={() => setOpen(false)}
             >
-              WhatsApp Enquiry
+              Order on WhatsApp
             </ButtonLink>
-            <p className="text-center text-xs leading-relaxed text-ink-muted">
-              Ask about products, prices, or label details.
+            <p className="text-center text-xs text-ink-muted">
+              Direct WhatsApp orders &amp; product enquiries: +91 98488 78029
             </p>
           </div>
         </div>

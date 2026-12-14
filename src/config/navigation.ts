@@ -4,14 +4,14 @@ export type NavItem = {
 };
 
 /**
- * Primary customer navigation: clean, direct, and focused on what
- * customers need.
+ * Primary storefront navigation — no member or franchise login links;
+ * customer orders and enquiries go directly through WhatsApp or Contact Us.
  */
 export const mainNavigation: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Products", href: "/products" },
   { label: "About Us", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 export const footerNavigation = {
@@ -19,7 +19,7 @@ export const footerNavigation = {
     { label: "Home", href: "/" },
     { label: "Products", href: "/products" },
     { label: "About Us", href: "/about" },
-    { label: "Contact", href: "/contact" },
+    { label: "Contact Us", href: "/contact" },
   ],
   policies: [
     { label: "Privacy Policy", href: "/privacy" },

@@ -2,13 +2,13 @@ import { ButtonLink } from "@/components/ui/Button";
 
 export function NotFoundContent() {
   return (
-    <section className="bg-cream py-20 sm:py-28">
+    <section className="bg-cream py-20 sm:py-24">
       <div className="container-site">
-        <div className="max-w-lg rounded-2xl border border-forest/12 bg-white p-8 sm:p-10">
-          <p className="text-xs font-semibold uppercase tracking-label text-gold-dark">
+        <div className="max-w-lg rounded-lg border border-forest/12 bg-white p-8">
+          <p className="text-xs font-semibold uppercase tracking-wider text-gold-dark">
             404 · Page not found
           </p>
-          <h1 className="mt-3 text-display-sm text-forest-deep">
+          <h1 className="mt-2 text-display-sm text-forest-deep">
             This page could not be found.
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-ink-muted">

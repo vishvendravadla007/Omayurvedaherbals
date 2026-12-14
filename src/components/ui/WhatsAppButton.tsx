@@ -1,10 +1,11 @@
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { ButtonLink, type ButtonSize, type ButtonVariant } from "@/components/ui/Button";
-import { getWhatsAppEnquiryLink, isWhatsAppConfigured } from "@/lib/whatsapp";
+import { getWhatsAppEnquiryLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
 type WhatsAppButtonProps = {
   productName?: string;
+  price?: string;
   context?: string;
   label?: string;
   ariaLabel?: string;
@@ -16,16 +17,20 @@ type WhatsAppButtonProps = {
 
 export function WhatsAppButton({
   productName,
+  price,
   context,
-  label = "WhatsApp Enquiry",
+  label = "Order on WhatsApp",
   ariaLabel,
   variant = "whatsapp",
   size = "md",
   className,
   showArrow = false,
 }: WhatsAppButtonProps) {
-  const { href, external } = getWhatsAppEnquiryLink({ productName, context });
-  const configured = isWhatsAppConfigured();
+  const { href, external } = getWhatsAppEnquiryLink({
+    productName,
+    price,
+    context,
+  });
 
   return (
     <ButtonLink
@@ -36,16 +41,7 @@ export function WhatsAppButton({
       className={cn(className)}
       icon={<WhatsAppIcon className="size-4" />}
       showArrow={showArrow}
-      aria-label={
-        configured
-          ? ariaLabel ?? label
-          : `${ariaLabel ?? label} — WhatsApp number coming soon, opens the contact page`
-      }
-      title={
-        configured
-          ? undefined
-          : "The WhatsApp number is being confirmed. This opens the contact page."
-      }
+      aria-label={ariaLabel ?? label}
     >
       {label}
     </ButtonLink>

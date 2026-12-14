@@ -19,10 +19,6 @@ const imageHeights = {
   lg: "h-14",
 };
 
-/**
- * Renders the supplied Omayurveda Herbals logo alongside an optional crisp
- * brand text lockup for clear readability on light ivory and cream surfaces.
- */
 export function Logo({
   tone = "dark",
   className,
@@ -45,9 +41,9 @@ export function Logo({
   );
 
   const content = (
-    <span className="inline-flex items-center gap-3">
+    <span className="inline-flex items-center gap-2.5">
       {tone === "light" ? (
-        <span className="inline-flex items-center justify-center rounded-xl border border-gold/30 bg-white p-1.5">
+        <span className="inline-flex items-center justify-center rounded-md border border-gold/30 bg-white p-1">
           {image}
         </span>
       ) : (
@@ -57,15 +53,15 @@ export function Logo({
         <span className="flex flex-col text-left leading-tight">
           <span
             className={cn(
-              "font-display text-base font-medium tracking-tight sm:text-lg",
-              tone === "light" ? "text-cream" : "text-forest",
+              "font-display text-base font-semibold tracking-tight sm:text-lg",
+              tone === "light" ? "text-cream" : "text-forest-deep",
             )}
           >
-            Om Ayurveda
+            OM AYURVEDA
           </span>
           <span
             className={cn(
-              "text-[0.6875rem] font-semibold uppercase tracking-[0.18em]",
+              "text-[0.6875rem] font-semibold uppercase tracking-[0.16em]",
               tone === "light" ? "text-gold-light" : "text-gold-dark",
             )}
           >
@@ -83,9 +79,9 @@ export function Logo({
   return (
     <Link
       href="/"
-      aria-label="Omayurveda Herbals — home"
+      aria-label="OM AYURVEDA HERBALS — Home"
       className={cn(
-        "inline-flex items-center transition-opacity duration-200 hover:opacity-85",
+        "inline-flex items-center transition-opacity duration-150 hover:opacity-90",
         className,
       )}
     >

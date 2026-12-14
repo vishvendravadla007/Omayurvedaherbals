@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 
 import { ButtonLink } from "@/components/ui/Button";
-import { SectionLabel } from "@/components/ui/SectionLabel";
+import { siteConfig } from "@/config/site";
 
 export type PolicySection = {
   id: string;
@@ -13,31 +13,30 @@ export type PolicySection = {
 type PolicyPageProps = {
   title: ReactNode;
   description: string;
-  draftTitle: string;
-  draftBody: string;
+  summaryTitle: string;
+  summaryBody: string;
   sections: PolicySection[];
 };
 
 export function PolicyPage({
   title,
   description,
-  draftTitle,
-  draftBody,
+  summaryTitle,
+  summaryBody,
   sections,
 }: PolicyPageProps) {
   return (
     <>
-      <section className="border-b border-forest/10 bg-cream-deep py-12 sm:py-16">
+      <section className="border-b border-forest/10 bg-cream-deep py-10 sm:py-12">
         <div className="container-site">
-          <SectionLabel>Policies</SectionLabel>
-          <h1 className="mt-3 max-w-3xl text-display-md text-forest-deep">
+          <p className="text-xs font-semibold uppercase tracking-wider text-gold-dark">
+            Policies
+          </p>
+          <h1 className="mt-1.5 max-w-3xl text-display-md text-forest-deep">
             {title}
           </h1>
-          <p className="mt-3 max-w-2xl text-[0.9375rem] leading-relaxed text-ink-muted sm:text-base">
+          <p className="mt-2.5 max-w-2xl text-[0.9375rem] leading-relaxed text-ink-muted sm:text-base">
             {description}
-          </p>
-          <p className="mt-4 inline-flex rounded-full border border-gold/40 bg-white px-4 py-1.5 text-xs font-medium text-gold-dark">
-            Working draft · business review pending
           </p>
         </div>
       </section>
@@ -45,8 +44,8 @@ export function PolicyPage({
       <section className="bg-cream py-section">
         <div className="container-site grid items-start gap-8 lg:grid-cols-[0.34fr_0.66fr] lg:gap-12">
           <aside className="space-y-6 lg:sticky lg:top-24">
-            <div className="rounded-2xl border border-forest/12 bg-white p-6">
-              <h2 className="text-xs font-semibold uppercase tracking-label text-gold-dark">
+            <div className="rounded-lg border border-forest/12 bg-white p-5">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-forest">
                 On this page
               </h2>
               <nav aria-label="On this page" className="mt-4">
@@ -68,27 +67,27 @@ export function PolicyPage({
               </nav>
             </div>
 
-            <div className="rounded-2xl border border-forest/12 bg-cream-deep p-6">
+            <div className="rounded-lg border border-forest/12 bg-cream-deep p-5">
               <p className="font-display text-lg text-forest-deep">
-                {draftTitle}
+                {summaryTitle}
               </p>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                {draftBody}
+                {summaryBody}
               </p>
             </div>
 
             <ButtonLink href="/contact" variant="outline" size="md">
-              Ask a Question
+              Contact Us
             </ButtonLink>
           </aside>
 
-          <article className="overflow-hidden rounded-2xl border border-forest/12 bg-white">
+          <article className="overflow-hidden rounded-lg border border-forest/12 bg-white">
             <div className="divide-y divide-forest/10 px-6 sm:px-8">
               {sections.map((section, index) => (
                 <section
                   key={section.id}
                   id={section.id}
-                  className="scroll-mt-24 py-7"
+                  className="scroll-mt-24 py-6"
                 >
                   <div className="flex items-baseline gap-3">
                     <span className="text-xs font-semibold tabular-nums text-gold-dark">
@@ -107,12 +106,19 @@ export function PolicyPage({
 
             <div className="border-t border-forest/10 bg-sage-light px-6 py-5 sm:px-8">
               <p className="text-sm leading-relaxed text-forest-deep">
-                For anything unclear,{" "}
+                Questions? Contact {siteConfig.name} at{" "}
+                <a
+                  href={siteConfig.contact.phone.href}
+                  className="font-semibold text-forest underline decoration-gold underline-offset-4"
+                >
+                  {siteConfig.contact.phone.display}
+                </a>{" "}
+                or{" "}
                 <Link
                   href="/contact"
-                  className="font-semibold text-forest underline decoration-gold/60 underline-offset-4 hover:text-forest-deep"
+                  className="font-semibold text-forest underline decoration-gold underline-offset-4"
                 >
-                  contact the team
+                  visit our contact page
                 </Link>
                 .
               </p>

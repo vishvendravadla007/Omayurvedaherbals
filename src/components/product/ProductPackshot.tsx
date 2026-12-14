@@ -4,23 +4,23 @@ import { Maximize2, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-import { getStudyImages, type CatalogueStudy } from "@/content/catalogue";
+import { getProductImages, type CatalogueProduct } from "@/content/catalogue";
 import { cn } from "@/lib/utils";
 
 type ProductPackshotProps = {
-  study: CatalogueStudy;
+  product: CatalogueProduct;
   priority?: boolean;
 };
 
 /**
- * Product photograph gallery with consistent 4:5 staging, thumbnail
- * switching when multiple images exist, and an accessible full-size view.
+ * Product photograph gallery with consistent 4:5 framing, thumbnail
+ * switching when multiple images exist, and click-to-enlarge view.
  */
 export function ProductPackshot({
-  study,
+  product,
   priority = true,
 }: ProductPackshotProps) {
-  const images = getStudyImages(study);
+  const images = getProductImages(product);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [zoomOpen, setZoomOpen] = useState(false);
 
@@ -29,7 +29,7 @@ export function ProductPackshot({
   useEffect(() => {
     setSelectedIndex(0);
     setZoomOpen(false);
-  }, [study.slug]);
+  }, [product.slug]);
 
   useEffect(() => {
     if (!zoomOpen) return;
@@ -42,8 +42,8 @@ export function ProductPackshot({
 
   return (
     <figure className="space-y-3">
-      <div className="relative overflow-hidden rounded-2xl border border-forest/12 bg-white p-4 sm:p-6">
-        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-sage-light p-6 sm:p-8">
+      <div className="relative overflow-hidden rounded-lg border border-forest/12 bg-white p-4 sm:p-5">
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-md bg-sage-light p-6 sm:p-8">
           <Image
             src={activeImage.src}
             alt={activeImage.alt}
@@ -57,8 +57,8 @@ export function ProductPackshot({
         <button
           type="button"
           onClick={() => setZoomOpen(true)}
-          aria-label={`View larger image of ${study.name}`}
-          className="absolute right-7 top-7 inline-flex size-9 items-center justify-center rounded-full border border-forest/15 bg-white/95 text-forest shadow-sm transition-colors hover:border-forest hover:bg-forest hover:text-cream"
+          aria-label={`View larger image of ${product.name}`}
+          className="absolute right-6 top-6 inline-flex size-9 items-center justify-center rounded-md border border-forest/15 bg-white/95 text-forest shadow-sm transition-colors hover:border-forest hover:bg-forest hover:text-cream"
         >
           <Maximize2 className="size-4" aria-hidden="true" />
         </button>
@@ -68,7 +68,7 @@ export function ProductPackshot({
         <div
           role="group"
           aria-label="Product gallery thumbnails"
-          className="grid grid-cols-4 gap-3 sm:grid-cols-5"
+          className="grid grid-cols-4 gap-2.5 sm:grid-cols-5"
         >
           {images.map((img, index) => {
             const active = index === selectedIndex;
@@ -77,10 +77,10 @@ export function ProductPackshot({
                 key={`${img.src}-${index}`}
                 type="button"
                 onClick={() => setSelectedIndex(index)}
-                aria-label={`Show image ${index + 1} of ${study.name}`}
+                aria-label={`Show image ${index + 1} of ${product.name}`}
                 aria-pressed={active}
                 className={cn(
-                  "relative aspect-square overflow-hidden rounded-xl border bg-sage-light p-2 transition-colors",
+                  "relative aspect-square overflow-hidden rounded-md border bg-sage-light p-1.5 transition-colors",
                   active
                     ? "border-forest ring-2 ring-forest/20"
                     : "border-forest/15 hover:border-forest/40",
@@ -99,37 +99,36 @@ export function ProductPackshot({
         </div>
       ) : null}
 
-      <figcaption className="flex items-center justify-between gap-4 text-xs text-ink-muted">
-        <span>Original packaging photograph</span>
-        <span>Ref. {study.reference}</span>
+      <figcaption className="text-xs text-ink-muted">
+        Original OM AYURVEDA HERBALS packaging photograph
       </figcaption>
 
       {zoomOpen ? (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`${study.name} enlarged image`}
+          aria-label={`${product.name} enlarged image`}
           onClick={() => setZoomOpen(false)}
           className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/60 p-4 backdrop-blur-sm"
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="relative w-full max-w-xl rounded-2xl border border-forest/15 bg-white p-5 shadow-xl"
+            className="relative w-full max-w-xl rounded-lg border border-forest/15 bg-white p-5 shadow-xl"
           >
             <div className="mb-3 flex items-center justify-between gap-4">
               <p className="font-display text-lg text-forest-deep">
-                {study.name}
+                {product.name}
               </p>
               <button
                 type="button"
                 onClick={() => setZoomOpen(false)}
                 aria-label="Close enlarged image"
-                className="inline-flex size-9 items-center justify-center rounded-full border border-forest/15 text-ink hover:border-forest hover:text-forest"
+                className="inline-flex size-9 items-center justify-center rounded-md border border-forest/15 text-ink hover:border-forest hover:text-forest"
               >
                 <X className="size-4" aria-hidden="true" />
               </button>
             </div>
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-sage-light p-6">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-md bg-sage-light p-6">
               <Image
                 src={activeImage.src}
                 alt={activeImage.alt}

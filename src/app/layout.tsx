@@ -38,20 +38,20 @@ const sans = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "Omayurveda Herbals | Ayurvedic & Herbal Wellness",
+    default: "OM AYURVEDA HERBALS | Ayurvedic & Herbal Formulations",
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
   keywords: [
-    "Omayurveda Herbals",
+    "OM AYURVEDA HERBALS",
     "Ayurvedic products",
     "herbal products",
     "Ayurvedic capsules",
     "Ayurvedic oils",
     "Ayurvedic syrups",
     "herbal blends",
-    "everyday wellness",
+    "Nizamabad",
   ],
   formatDetection: {
     telephone: false,

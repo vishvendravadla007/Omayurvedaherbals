@@ -1,24 +1,19 @@
 "use client";
 
-import { Check, Copy, Send } from "lucide-react";
+import { Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/Button";
 import { catalogueContent, formatPrice } from "@/content/catalogue";
-import { getWhatsAppNumber, isWhatsAppConfigured } from "@/lib/whatsapp";
+import { getWhatsAppNumber } from "@/lib/whatsapp";
 
 const topics = [
-  "A product in the collection",
+  "Order a product",
   "Price & availability",
   "Label or pack details",
-  "A general enquiry",
+  "General enquiry",
 ] as const;
 
-/**
- * Enquiry composer. Opens WhatsApp with a prepared message when
- * NEXT_PUBLIC_WHATSAPP_NUMBER is configured; otherwise copies the formatted
- * message cleanly so it can be shared once contact channels are published.
- */
 export function ContactForm() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -26,15 +21,14 @@ export function ContactForm() {
   const [productSlug, setProductSlug] = useState("");
   const [message, setMessage] = useState("");
   const [validationError, setValidationError] = useState<string | null>(null);
-  const [status, setStatus] = useState<"idle" | "copied" | "error">("idle");
 
-  const selectedProduct = catalogueContent.studies.find(
-    (study) => study.slug === productSlug,
+  const selectedProduct = catalogueContent.products.find(
+    (product) => product.slug === productSlug,
   );
 
   const composed = [
-    `Hello Omayurveda Herbals, my name is ${name.trim()}.`,
-    `Enquiry topic: ${topic}.`,
+    `Hello OM AYURVEDA HERBALS, my name is ${name.trim()}.`,
+    `Topic: ${topic}.`,
     selectedProduct
       ? `Product: ${selectedProduct.name} (${formatPrice(selectedProduct.price)} INR).`
       : null,
@@ -44,7 +38,7 @@ export function ContactForm() {
     .filter(Boolean)
     .join(" ");
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setValidationError(null);
 
@@ -58,28 +52,18 @@ export function ContactForm() {
       return;
     }
 
-    if (isWhatsAppConfigured()) {
-      const url = `https://wa.me/${getWhatsAppNumber()}?text=${encodeURIComponent(
-        composed,
-      )}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-      return;
-    }
-
-    try {
-      await navigator.clipboard.writeText(composed);
-      setStatus("copied");
-    } catch {
-      setStatus("error");
-    }
+    const url = `https://wa.me/${getWhatsAppNumber()}?text=${encodeURIComponent(
+      composed,
+    )}`;
+    window.open(url, "_blank", "noopener,noreferrer");
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-4" noValidate>
       {validationError ? (
         <div
           role="alert"
-          className="rounded-xl border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive"
+          className="rounded-md border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive"
         >
           {validationError}
         </div>
@@ -87,8 +71,8 @@ export function ContactForm() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
-          <span className="text-xs font-semibold uppercase tracking-label text-forest">
-            Your name <span aria-hidden="true">*</span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-forest">
+            Your Name <span aria-hidden="true">*</span>
           </span>
           <input
             type="text"
@@ -100,13 +84,13 @@ export function ContactForm() {
               setName(event.target.value);
               setValidationError(null);
             }}
-            className="mt-1.5 h-11 w-full rounded-xl border border-forest/20 bg-cream px-4 text-sm text-ink placeholder:text-ink-muted focus:border-forest focus:outline-none"
+            className="mt-1.5 h-11 w-full rounded-md border border-forest/20 bg-cream px-3.5 text-sm text-ink placeholder:text-ink-muted focus:border-forest focus:outline-none"
             placeholder="Full name"
           />
         </label>
 
         <label className="block">
-          <span className="text-xs font-semibold uppercase tracking-label text-forest">
+          <span className="text-xs font-semibold uppercase tracking-wider text-forest">
             Phone (optional)
           </span>
           <input
@@ -115,7 +99,7 @@ export function ContactForm() {
             autoComplete="tel"
             value={phone}
             onChange={(event) => setPhone(event.target.value)}
-            className="mt-1.5 h-11 w-full rounded-xl border border-forest/20 bg-cream px-4 text-sm text-ink placeholder:text-ink-muted focus:border-forest focus:outline-none"
+            className="mt-1.5 h-11 w-full rounded-md border border-forest/20 bg-cream px-3.5 text-sm text-ink placeholder:text-ink-muted focus:border-forest focus:outline-none"
             placeholder="+91 ..."
           />
         </label>
@@ -123,14 +107,14 @@ export function ContactForm() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
-          <span className="text-xs font-semibold uppercase tracking-label text-forest">
-            Enquiry type
+          <span className="text-xs font-semibold uppercase tracking-wider text-forest">
+            Enquiry Type
           </span>
           <select
             name="topic"
             value={topic}
             onChange={(event) => setTopic(event.target.value)}
-            className="mt-1.5 h-11 w-full rounded-xl border border-forest/20 bg-cream px-4 text-sm text-ink focus:border-forest focus:outline-none"
+            className="mt-1.5 h-11 w-full rounded-md border border-forest/20 bg-cream px-3.5 text-sm text-ink focus:border-forest focus:outline-none"
           >
             {topics.map((option) => (
               <option key={option}>{option}</option>
@@ -139,19 +123,19 @@ export function ContactForm() {
         </label>
 
         <label className="block">
-          <span className="text-xs font-semibold uppercase tracking-label text-forest">
+          <span className="text-xs font-semibold uppercase tracking-wider text-forest">
             Product (optional)
           </span>
           <select
             name="product"
             value={productSlug}
             onChange={(event) => setProductSlug(event.target.value)}
-            className="mt-1.5 h-11 w-full rounded-xl border border-forest/20 bg-cream px-4 text-sm text-ink focus:border-forest focus:outline-none"
+            className="mt-1.5 h-11 w-full rounded-md border border-forest/20 bg-cream px-3.5 text-sm text-ink focus:border-forest focus:outline-none"
           >
-            <option value="">General / no specific product</option>
-            {catalogueContent.studies.map((study) => (
-              <option key={study.slug} value={study.slug}>
-                {study.name} ({formatPrice(study.price)})
+            <option value="">General / all products</option>
+            {catalogueContent.products.map((product) => (
+              <option key={product.slug} value={product.slug}>
+                {product.name} ({formatPrice(product.price)})
               </option>
             ))}
           </select>
@@ -159,8 +143,8 @@ export function ContactForm() {
       </div>
 
       <label className="block">
-        <span className="text-xs font-semibold uppercase tracking-label text-forest">
-          Your message <span aria-hidden="true">*</span>
+        <span className="text-xs font-semibold uppercase tracking-wider text-forest">
+          Your Message <span aria-hidden="true">*</span>
         </span>
         <textarea
           name="message"
@@ -169,19 +153,16 @@ export function ContactForm() {
           value={message}
           onChange={(event) => {
             setMessage(event.target.value);
-            setStatus("idle");
             setValidationError(null);
           }}
-          className="mt-1.5 w-full resize-y rounded-xl border border-forest/20 bg-cream px-4 py-3 text-sm leading-relaxed text-ink placeholder:text-ink-muted focus:border-forest focus:outline-none"
-          placeholder="Tell us which product or label detail you would like to ask about."
+          className="mt-1.5 w-full resize-y rounded-md border border-forest/20 bg-cream px-3.5 py-2.5 text-sm leading-relaxed text-ink placeholder:text-ink-muted focus:border-forest focus:outline-none"
+          placeholder="Write your product order or question..."
         />
       </label>
 
-      <div className="flex flex-col gap-4 border-t border-forest/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-xs text-xs leading-relaxed text-ink-muted">
-          {isWhatsAppConfigured()
-            ? "Your enquiry opens in WhatsApp with this message prepared."
-            : "The WhatsApp number is being confirmed. Your message will be copied, ready to share."}
+      <div className="flex flex-col gap-3 border-t border-forest/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-xs text-ink-muted">
+          Opens WhatsApp (+91 98488 78029) with your message prepared.
         </p>
         <Button
           type="submit"
@@ -189,28 +170,9 @@ export function ContactForm() {
           size="md"
           icon={<Send className="size-4" aria-hidden="true" />}
         >
-          Prepare Enquiry
+          Send on WhatsApp
         </Button>
       </div>
-
-      {status === "copied" || status === "error" ? (
-        <div
-          role="status"
-          className="rounded-xl border border-forest/15 bg-sage-light px-4 py-3.5 text-sm leading-relaxed text-forest-deep"
-        >
-          <p className="flex items-center gap-2 font-semibold">
-            {status === "copied" ? (
-              <Check className="size-4" aria-hidden="true" />
-            ) : (
-              <Copy className="size-4" aria-hidden="true" />
-            )}
-            {status === "copied"
-              ? "Your message is copied."
-              : "Copy the message below."}
-          </p>
-          <p className="mt-2 whitespace-pre-line text-ink">{composed}</p>
-        </div>
-      ) : null}
     </form>
   );
 }

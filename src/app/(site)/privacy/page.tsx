@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { PolicyPage } from "@/components/legal/PolicyPage";
+import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Privacy Policy | Omayurveda Herbals",
+    absolute: "Privacy Policy | OM AYURVEDA HERBALS",
   },
   description:
-    "A plain-language draft of how the Omayurveda Herbals website and its product enquiries handle information.",
+    "How OM AYURVEDA HERBALS handles customer enquiries and contact information.",
   alternates: {
     canonical: "/privacy",
   },
@@ -17,132 +18,87 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <PolicyPage
-      title={
-        <>
-          Privacy,{" "}
-          <span className="font-accent-italic text-gold-dark">
-            handled plainly.
-          </span>
-        </>
-      }
-      description="A working summary of what this website does with information, what it deliberately does not collect, and how enquiries are prepared."
-      draftTitle="A working draft, not a legal document yet"
-      draftBody="The business and its legal adviser should review this policy before launch. It describes the website as it is built today."
+      title="Privacy Policy"
+      description="How OM AYURVEDA HERBALS handles enquiries submitted through our website, WhatsApp, phone, or email."
+      summaryTitle="Enquiry-First Website"
+      summaryBody="We do not require customer accounts or collect online card payments on this website. Enquiries connect directly via WhatsApp, phone, or email."
       sections={[
         {
           id: "what-this-site-does",
-          heading: "What this website does",
+          heading: "Website Purpose",
           body: (
             <>
               <p>
-                This is a product catalogue and enquiry website. It does not
-                create customer accounts, process payments, take orders or
-                provide an online checkout.
+                This website presents the OM AYURVEDA HERBALS product range and
+                allows customers to contact our team or initiate product orders
+                via WhatsApp, phone, or email.
               </p>
               <p>
-                The collection is presented for general reference, with prices
-                in INR and photography of the physical packs.
+                The storefront does not create public customer accounts, store
+                payment card information, or run third-party advertising
+                trackers.
               </p>
             </>
           ),
         },
         {
           id: "enquiries",
-          heading: "Enquiries and personal information",
+          heading: "Enquiries and Personal Information",
           body: (
             <>
               <p>
-                The enquiry form prepares a message on your device. When an
-                official WhatsApp number is configured, the form can open
-                WhatsApp with that message ready to send. Until then, the form
-                copies the composed enquiry so you can share it through the
-                channel the team publishes.
-              </p>
-              <p>
-                This website does not receive or store the name, enquiry type
-                or message you enter in the form. The message is only sent if
-                you choose to send it in a messaging application.
-              </p>
-              <p>
-                If you contact Omayurveda Herbals by WhatsApp, phone or email,
-                the information you share is handled by those services and by
-                the business so it can respond to your question. Those
-                third-party services have their own privacy terms.
-              </p>
-            </>
-          ),
-        },
-        {
-          id: "cookies-analytics",
-          heading: "Cookies and analytics",
-          body: (
-            <>
-              <p>
-                This website does not currently include advertising cookies or
-                third-party analytics scripts. Hosting infrastructure may
-                process standard technical logs, such as request and device
-                information, as part of serving the website.
-              </p>
-              <p>
-                If analytics or other tracking tools are added later, this
-                policy should be updated before they are enabled.
-              </p>
-            </>
-          ),
-        },
-        {
-          id: "product-information",
-          heading: "Product information",
-          body: (
-            <>
-              <p>
-                Product names, prices and pack details shown on this website are
-                presented from the photographed packaging and the information
-                supplied for this catalogue. Where a detail has not been
-                verified, the website leaves it out or labels it as being
-                confirmed rather than guessing.
-              </p>
-              <p>
-                If there is a difference between this website and the physical
-                pack, the pack and its printed information should take
-                precedence. Please confirm details with the team before making a
-                purchase decision.
-              </p>
-            </>
-          ),
-        },
-        {
-          id: "your-questions",
-          heading: "Your questions",
-          body: (
-            <>
-              <p>
-                Official phone, email and business address details are being
-                confirmed. Until they are published, please use the{" "}
+                When you use the enquiry form on our{" "}
                 <Link
                   href="/contact"
-                  className="font-semibold text-forest underline decoration-gold/50 underline-offset-4 transition-colors hover:text-forest-deep"
+                  className="font-medium text-forest underline decoration-gold underline-offset-4"
                 >
-                  contact page
-                </Link>{" "}
-                to prepare an enquiry.
+                  Contact Us page
+                </Link>
+                , your message is prepared on your device and opens WhatsApp so
+                you can send it directly to our team (+91 98488 78029).
               </p>
               <p>
-                No contact details are invented on this website. When official
-                details are supplied, they will replace the current
-                &ldquo;being confirmed&rdquo; notices.
+                Information you share with OM AYURVEDA HERBALS via WhatsApp,
+                phone, or email is used strictly to respond to your enquiry and
+                assist with your order. Third-party communication services
+                (such as WhatsApp or email providers) operate under their own
+                privacy policies.
               </p>
             </>
           ),
         },
         {
-          id: "changes",
-          heading: "Changes to this policy",
+          id: "hosting-logs",
+          heading: "Technical Logs",
           body: (
             <p>
-              This draft may be updated when the website is finalised or when
-              the way enquiries are handled changes. A final published version
-              should show an effective date and be reviewed periodically.
+              Standard web server infrastructure may record basic technical
+              request logs (such as browser type and request timestamps) to keep
+              the website reliable and secure.
+            </p>
+          ),
+        },
+        {
+          id: "contact",
+          heading: "Contact Information",
+          body: (
+            <p>
+              For privacy questions, contact {siteConfig.name},{" "}
+              {siteConfig.contact.address.display}, by phone at{" "}
+              <a
+                href={siteConfig.contact.phone.href}
+                className="font-medium text-forest underline decoration-gold underline-offset-4"
+              >
+                {siteConfig.contact.phone.display}
+              </a>{" "}
+              or by email at{" "}
+              <a
+                href={siteConfig.contact.email.href}
+                className="font-medium text-forest underline decoration-gold underline-offset-4"
+              >
+                {siteConfig.contact.email.display}
+              </a>
+              .
             </p>
           ),
         },

@@ -1,26 +1,20 @@
-import { SectionLabel } from "@/components/ui/SectionLabel";
 import { aboutContent } from "@/content/about";
 
 export function AboutStory() {
-  const { story, purpose } = aboutContent;
+  const { story } = aboutContent;
 
   return (
-    <section
-      aria-labelledby="story-heading"
-      className="bg-cream py-section"
-    >
-      <div className="container-site grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-14">
+    <section aria-labelledby="story-heading" className="bg-cream py-section">
+      <div className="container-site grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-12">
         <div className="space-y-4">
-          <SectionLabel>{story.eyebrow}</SectionLabel>
+          <p className="text-xs font-semibold uppercase tracking-wider text-gold-dark">
+            {story.eyebrow}
+          </p>
           <h2
             id="story-heading"
             className="text-display-xs text-forest-deep sm:text-display-sm"
           >
-            {story.titleBefore}{" "}
-            <span className="font-accent-italic text-forest">
-              {story.titleAccent}
-            </span>
-            {story.titleAfter}
+            {story.title}
           </h2>
           <p className="text-base font-medium leading-relaxed text-forest-deep">
             {story.lead}
@@ -36,21 +30,21 @@ export function AboutStory() {
         </div>
 
         <div className="space-y-4">
-          <div className="rounded-2xl border border-forest/12 bg-white p-6">
-            <p className="text-xs font-semibold uppercase tracking-label text-gold-dark">
-              {purpose.missionVision.missionLabel}
+          <div className="rounded-lg border border-forest/12 bg-white p-6">
+            <p className="text-xs font-semibold uppercase tracking-wider text-gold-dark">
+              {story.missionLabel}
             </p>
-            <p className="mt-2 font-display text-xl leading-snug text-forest-deep">
-              {purpose.missionVision.mission}
+            <p className="mt-2 font-display text-lg leading-snug text-forest-deep">
+              {story.mission}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-forest/12 bg-white p-6">
-            <p className="text-xs font-semibold uppercase tracking-label text-gold-dark">
-              {purpose.missionVision.visionLabel}
+          <div className="rounded-lg border border-forest/12 bg-white p-6">
+            <p className="text-xs font-semibold uppercase tracking-wider text-gold-dark">
+              {story.visionLabel}
             </p>
-            <p className="mt-2 font-display text-xl leading-snug text-forest-deep">
-              {purpose.missionVision.vision}
+            <p className="mt-2 font-display text-lg leading-snug text-forest-deep">
+              {story.vision}
             </p>
           </div>
         </div>

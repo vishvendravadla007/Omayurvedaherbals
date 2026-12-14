@@ -6,13 +6,10 @@ import { Search, X } from "lucide-react";
 
 import { CatalogueCard } from "@/components/catalogue/CatalogueCard";
 import { Button } from "@/components/ui/Button";
-import {
-  catalogueContent,
-  getCategoryName,
-} from "@/content/catalogue";
+import { catalogueContent, getCategoryName } from "@/content/catalogue";
 import { cn } from "@/lib/utils";
 
-const { browser, categories, studies } = catalogueContent;
+const { browser, categories, products } = catalogueContent;
 
 type FilterButtonProps = {
   label: string;
@@ -28,7 +25,7 @@ function FilterButton({ label, count, active, onClick }: FilterButtonProps) {
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-colors duration-200",
+        "inline-flex items-center gap-2 rounded-md border px-3.5 py-2 text-xs font-medium transition-colors duration-150",
         active
           ? "border-forest bg-forest text-cream"
           : "border-forest/20 bg-white text-ink hover:border-forest hover:text-forest",
@@ -41,7 +38,7 @@ function FilterButton({ label, count, active, onClick }: FilterButtonProps) {
           active ? "text-cream/85" : "text-ink-muted",
         )}
       >
-        {count}
+        ({count})
       </span>
     </button>
   );
@@ -74,26 +71,25 @@ export function CatalogueBrowser() {
   const counts = useMemo(() => {
     const result: Record<string, number> = {};
     for (const category of categories) result[category.id] = 0;
-    for (const study of studies) {
-      result[study.categoryId] = (result[study.categoryId] ?? 0) + 1;
+    for (const product of products) {
+      result[product.categoryId] = (result[product.categoryId] ?? 0) + 1;
     }
     return result;
   }, []);
 
   const results = useMemo(() => {
-    return studies.filter((study) => {
-      if (activeCategory !== "all" && study.categoryId !== activeCategory) {
+    return products.filter((product) => {
+      if (activeCategory !== "all" && product.categoryId !== activeCategory) {
         return false;
       }
       if (!normalisedQuery) return true;
 
       const haystack = [
-        study.name,
-        study.reference,
-        study.summary,
-        study.format,
-        study.pack,
-        getCategoryName(study.categoryId),
+        product.name,
+        product.summary,
+        product.format,
+        product.pack,
+        getCategoryName(product.categoryId),
       ]
         .join(" ")
         .toLowerCase();
@@ -106,7 +102,7 @@ export function CatalogueBrowser() {
     activeCategory === "all" ? browser.allLabel : getCategoryName(activeCategory);
   const resultLabel = `${results.length} ${
     results.length === 1 ? "product" : "products"
-  } · ${activeCategoryLabel}`;
+  } in ${activeCategoryLabel}`;
 
   const reset = () => {
     setQuery("");
@@ -115,7 +111,7 @@ export function CatalogueBrowser() {
 
   return (
     <div>
-      <div className="rounded-2xl border border-forest/12 bg-white p-5 sm:p-6">
+      <div className="rounded-lg border border-forest/12 bg-white p-5 sm:p-6">
         <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
           <form
             role="search"
@@ -124,14 +120,14 @@ export function CatalogueBrowser() {
           >
             <label
               htmlFor="catalogue-search"
-              className="block text-xs font-semibold uppercase tracking-label text-forest"
+              className="block text-xs font-semibold uppercase tracking-wider text-forest"
             >
               {browser.searchLabel}
             </label>
             <div className="relative mt-2">
               <Search
                 aria-hidden="true"
-                className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-ink-muted"
+                className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-muted"
                 strokeWidth={1.75}
               />
               <input
@@ -143,14 +139,14 @@ export function CatalogueBrowser() {
                 autoComplete="off"
                 spellCheck={false}
                 enterKeyHint="search"
-                className="h-11 w-full rounded-full border border-forest/20 bg-cream pl-11 pr-11 text-sm text-ink placeholder:text-ink-muted focus:border-forest focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+                className="h-11 w-full rounded-md border border-forest/20 bg-cream pl-10 pr-10 text-sm text-ink placeholder:text-ink-muted focus:border-forest focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
               />
               {query ? (
                 <button
                   type="button"
                   onClick={() => setQuery("")}
                   aria-label={browser.clearLabel}
-                  className="absolute right-2 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-cream-deep hover:text-forest"
+                  className="absolute right-2 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-cream-deep hover:text-forest"
                 >
                   <X aria-hidden="true" className="size-4" strokeWidth={1.75} />
                 </button>
@@ -174,7 +170,7 @@ export function CatalogueBrowser() {
         >
           <FilterButton
             label={browser.allLabel}
-            count={studies.length}
+            count={products.length}
             active={activeCategory === "all"}
             onClick={() => setActiveCategory("all")}
           />
@@ -192,17 +188,17 @@ export function CatalogueBrowser() {
 
       <div className="mt-8">
         {results.length > 0 ? (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {results.map((study, index) => (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {results.map((product, index) => (
               <CatalogueCard
-                key={study.id}
-                study={study}
+                key={product.id}
+                product={product}
                 priority={index < 3}
               />
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl border border-forest/12 bg-white px-6 py-14 text-center">
+          <div className="rounded-lg border border-forest/12 bg-white px-6 py-12 text-center">
             <h2 className="font-display text-2xl text-forest-deep">
               {browser.emptyTitle}
             </h2>
@@ -213,7 +209,7 @@ export function CatalogueBrowser() {
               type="button"
               variant="outline"
               size="md"
-              className="mt-6"
+              className="mt-5"
               onClick={reset}
             >
               {browser.resetLabel}
@@ -221,10 +217,6 @@ export function CatalogueBrowser() {
           </div>
         )}
       </div>
-
-      <p className="mt-8 border-t border-forest/10 pt-5 text-xs leading-relaxed text-ink-muted">
-        {browser.note}
-      </p>
     </div>
   );
 }

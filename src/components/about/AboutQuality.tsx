@@ -1,56 +1,67 @@
-import { SectionLabel } from "@/components/ui/SectionLabel";
-import { aboutContent } from "@/content/about";
+import Link from "next/link";
+
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { siteConfig } from "@/config/site";
 
 export function AboutQuality() {
-  const { quality } = aboutContent;
-
   return (
-    <section
-      aria-labelledby="quality-heading"
-      className="bg-cream-light py-section"
-    >
-      <div className="container-site grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:gap-14">
-        <div>
-          <SectionLabel>{quality.eyebrow}</SectionLabel>
-          <h2
-            id="quality-heading"
-            className="mt-3 max-w-md text-display-xs text-forest-deep sm:text-display-sm"
-          >
-            {quality.titleBefore}{" "}
-            <span className="font-accent-italic text-forest">
-              {quality.titleAccent}
-            </span>
-            {quality.titleAfter}
-          </h2>
-          <p className="mt-4 max-w-md text-[0.9375rem] leading-relaxed text-ink-muted">
-            {quality.body}
-          </p>
-          <p className="mt-4 max-w-md text-xs leading-relaxed text-ink-muted">
-            {quality.footnote}
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-forest/12 bg-cream p-6 sm:p-7">
-          <p className="text-xs font-semibold uppercase tracking-label text-gold-dark">
-            {quality.panelTitle}
-          </p>
-          <p className="mt-1 font-display text-2xl text-forest-deep">
-            {quality.panelNote}
-          </p>
-
-          <ul className="mt-5 divide-y divide-forest/10">
-            {quality.items.map((item) => (
-              <li
-                key={item.title}
-                className="flex items-center justify-between gap-4 py-3.5 text-sm"
+    <section aria-labelledby="quality-heading" className="bg-cream py-section">
+      <div className="container-site">
+        <div className="grid gap-8 rounded-xl border border-forest/12 bg-white p-6 sm:p-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-gold-dark">
+              Visit or Contact Us
+            </p>
+            <h2
+              id="quality-heading"
+              className="mt-1.5 text-display-xs text-forest-deep"
+            >
+              Reach OM AYURVEDA HERBALS Directly
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+              For product orders, pack specifications, or bulk enquiries, reach
+              our team in Nizamabad directly via WhatsApp, phone, or email.
+            </p>
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <WhatsAppButton
+                label="Order on WhatsApp"
+                context="your Ayurvedic and herbal products"
+                variant="forest"
+                size="md"
+              />
+              <Link
+                href="/products"
+                className="inline-flex min-h-10 items-center justify-center rounded-md border border-forest/30 bg-white px-5 text-sm font-medium text-forest transition-colors hover:border-forest hover:bg-cream-deep"
               >
-                <span className="font-medium text-ink">{item.title}</span>
-                <span className="shrink-0 rounded-full border border-forest/15 bg-white px-3 py-1 text-xs font-medium text-ink-muted">
-                  {item.status}
-                </span>
-              </li>
-            ))}
-          </ul>
+                Browse Products
+              </Link>
+            </div>
+          </div>
+
+          <div className="space-y-2.5 rounded-lg border border-forest/10 bg-cream p-5 text-sm text-ink">
+            <p className="font-display text-base font-medium text-forest-deep">
+              {siteConfig.name}
+            </p>
+            <p className="text-ink-muted">{siteConfig.contact.address.display}</p>
+            <p>
+              Phone:{" "}
+              <a
+                href={siteConfig.contact.phone.href}
+                className="font-medium text-forest hover:underline"
+              >
+                {siteConfig.contact.phone.display}
+              </a>
+            </p>
+            <p>
+              Email:{" "}
+              <a
+                href={siteConfig.contact.email.href}
+                className="font-medium text-forest hover:underline"
+              >
+                {siteConfig.contact.email.display}
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </section>
