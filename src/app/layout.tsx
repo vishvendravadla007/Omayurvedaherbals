@@ -1,31 +1,37 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import { Toaster } from "sonner";
 
 import { siteConfig } from "@/config/site";
 
 import "./globals.css";
 
-const display = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+const display = localFont({
+  src: [
+    {
+      path: "../../node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2",
+      weight: "400 700",
+      style: "normal",
+    },
+    {
+      path: "../../node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-italic.woff2",
+      weight: "400 700",
+      style: "italic",
+    },
+  ],
   variable: "--font-display",
   display: "swap",
 });
 
-const sans = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const sans = localFont({
+  src: [
+    {
+      path: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+      weight: "400 700",
+      style: "normal",
+    },
+  ],
   variable: "--font-sans",
-  display: "swap",
-});
-
-const accent = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["italic"],
-  variable: "--font-accent",
   display: "swap",
 });
 
@@ -67,8 +73,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FFFCF5" },
-    { media: "(prefers-color-scheme: dark)", color: "#FFFCF5" },
+    { media: "(prefers-color-scheme: light)", color: "#FAF8F1" },
+    { media: "(prefers-color-scheme: dark)", color: "#FAF8F1" },
   ],
   colorScheme: "light",
 };
@@ -79,10 +85,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${display.variable} ${sans.variable} ${accent.variable}`}
-    >
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <body id="top" className="min-h-[100svh] overflow-x-hidden bg-cream text-ink">
         {children}
         <Toaster
@@ -91,8 +94,8 @@ export default function RootLayout({
           toastOptions={{
             style: {
               background: "#FFFFFF",
-              color: "#303B31",
-              border: "1px solid #E2E9DC",
+              color: "#292D29",
+              border: "1px solid #E0DAC8",
               fontFamily: "var(--font-sans)",
             },
           }}

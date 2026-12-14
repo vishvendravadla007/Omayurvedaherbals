@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
 
-import { ChaptersSection } from "@/components/home/ChaptersSection";
+import { BrandIntroSection } from "@/components/home/BrandIntroSection";
 import { CollectionPreview } from "@/components/home/CollectionPreview";
 import { ContactCtaSection } from "@/components/home/ContactCtaSection";
-import { ExperienceTeaser } from "@/components/home/ExperienceTeaser";
 import { HomeHero } from "@/components/home/HomeHero";
-import { PhilosophySection } from "@/components/home/PhilosophySection";
-import { ValueMarquee } from "@/components/home/ValueMarquee";
-import { WhyChooseUs } from "@/components/home/WhyChooseUs";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -33,12 +29,8 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
-      <ValueMarquee />
-      <PhilosophySection />
       <CollectionPreview />
-      <WhyChooseUs />
-      <ExperienceTeaser />
-      <ChaptersSection />
+      <BrandIntroSection />
       <ContactCtaSection />
     </>
   );

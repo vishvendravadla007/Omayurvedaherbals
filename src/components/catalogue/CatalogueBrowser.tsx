@@ -1,10 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Search, X } from "lucide-react";
 
 import { CatalogueCard } from "@/components/catalogue/CatalogueCard";
-import { LeafGlyph } from "@/components/brand/Botanical";
 import { Button } from "@/components/ui/Button";
 import {
   catalogueContent,
@@ -28,17 +28,17 @@ function FilterButton({ label, count, active, onClick }: FilterButtonProps) {
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-[0.5625rem] font-semibold uppercase tracking-[0.16em] transition-colors duration-300",
+        "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-colors duration-200",
         active
-          ? "border-forest-deep bg-forest-deep text-cream"
-          : "border-forest/15 text-ink/70 hover:border-forest/40 hover:text-forest",
+          ? "border-forest bg-forest text-cream"
+          : "border-forest/20 bg-white text-ink hover:border-forest hover:text-forest",
       )}
     >
-      {label}
+      <span>{label}</span>
       <span
         className={cn(
-          "text-[0.5rem] tabular-nums",
-          active ? "text-cream/80" : "text-ink/70",
+          "tabular-nums",
+          active ? "text-cream/85" : "text-ink-muted",
         )}
       >
         {count}
@@ -48,8 +48,26 @@ function FilterButton({ label, count, active, onClick }: FilterButtonProps) {
 }
 
 export function CatalogueBrowser() {
+  const searchParams = useSearchParams();
+  const initialCategoryParam = searchParams.get("category") ?? "all";
+  const isValidInitial =
+    initialCategoryParam === "all" ||
+    categories.some((category) => category.id === initialCategoryParam);
+
   const [query, setQuery] = useState("");
-  const [activeCategory, setActiveCategory] = useState("all");
+  const [activeCategory, setActiveCategory] = useState(
+    isValidInitial ? initialCategoryParam : "all",
+  );
+
+  useEffect(() => {
+    const param = searchParams.get("category") ?? "all";
+    if (
+      param === "all" ||
+      categories.some((category) => category.id === param)
+    ) {
+      setActiveCategory(param);
+    }
+  }, [searchParams]);
 
   const normalisedQuery = query.trim().toLowerCase();
 
@@ -97,24 +115,24 @@ export function CatalogueBrowser() {
 
   return (
     <div>
-      <div className="rounded-[2rem] border border-forest/10 bg-cream-light p-5 shadow-[0_24px_80px_-60px_rgba(4,31,25,0.5)] sm:p-7 lg:p-8">
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-10">
+      <div className="rounded-2xl border border-forest/12 bg-white p-5 sm:p-6">
+        <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
           <form
             role="search"
             onSubmit={(event) => event.preventDefault()}
-            className="max-w-xl"
+            className="max-w-lg"
           >
             <label
               htmlFor="catalogue-search"
-              className="eyebrow block text-ink/65"
+              className="block text-xs font-semibold uppercase tracking-label text-forest"
             >
               {browser.searchLabel}
             </label>
-            <div className="relative mt-2.5">
+            <div className="relative mt-2">
               <Search
                 aria-hidden="true"
-                className="pointer-events-none absolute left-5 top-1/2 size-4 -translate-y-1/2 text-ink/40"
-                strokeWidth={1.5}
+                className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-ink-muted"
+                strokeWidth={1.75}
               />
               <input
                 id="catalogue-search"
@@ -125,16 +143,16 @@ export function CatalogueBrowser() {
                 autoComplete="off"
                 spellCheck={false}
                 enterKeyHint="search"
-                className="h-14 w-full rounded-full border border-forest/25 bg-cream pl-12 pr-12 text-sm text-ink placeholder:text-ink/65 focus:border-gold focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+                className="h-11 w-full rounded-full border border-forest/20 bg-cream pl-11 pr-11 text-sm text-ink placeholder:text-ink-muted focus:border-forest focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
               />
               {query ? (
                 <button
                   type="button"
                   onClick={() => setQuery("")}
                   aria-label={browser.clearLabel}
-                  className="absolute right-3 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-ink/60 transition-colors duration-300 hover:bg-forest/5 hover:text-forest"
+                  className="absolute right-2 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-cream-deep hover:text-forest"
                 >
-                  <X aria-hidden="true" className="size-4" strokeWidth={1.5} />
+                  <X aria-hidden="true" className="size-4" strokeWidth={1.75} />
                 </button>
               ) : null}
             </div>
@@ -143,44 +161,38 @@ export function CatalogueBrowser() {
           <p
             aria-live="polite"
             aria-atomic="true"
-            className="text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-ink/65 lg:pb-4 lg:text-right"
+            className="text-xs font-medium text-ink-muted md:pb-2.5 md:text-right"
           >
             {resultLabel}
           </p>
         </div>
 
-        <div className="mt-6 flex flex-col gap-4 border-t border-forest/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <div
-            role="group"
-            aria-label={browser.filterLabel}
-            className="flex flex-wrap gap-2"
-          >
+        <div
+          role="group"
+          aria-label={browser.filterLabel}
+          className="mt-5 flex flex-wrap gap-2 border-t border-forest/10 pt-4"
+        >
+          <FilterButton
+            label={browser.allLabel}
+            count={studies.length}
+            active={activeCategory === "all"}
+            onClick={() => setActiveCategory("all")}
+          />
+          {categories.map((category) => (
             <FilterButton
-              label={browser.allLabel}
-              count={studies.length}
-              active={activeCategory === "all"}
-              onClick={() => setActiveCategory("all")}
+              key={category.id}
+              label={category.name}
+              count={counts[category.id] ?? 0}
+              active={activeCategory === category.id}
+              onClick={() => setActiveCategory(category.id)}
             />
-            {categories.map((category) => (
-              <FilterButton
-                key={category.id}
-                label={category.name}
-                count={counts[category.id] ?? 0}
-                active={activeCategory === category.id}
-                onClick={() => setActiveCategory(category.id)}
-              />
-            ))}
-          </div>
-
-          <p className="text-[0.5rem] font-semibold uppercase tracking-[0.16em] text-ink/65">
-            {browser.statusNote}
-          </p>
+          ))}
         </div>
       </div>
 
-      <div className="mt-10">
+      <div className="mt-8">
         {results.length > 0 ? (
-          <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {results.map((study, index) => (
               <CatalogueCard
                 key={study.id}
@@ -190,24 +202,18 @@ export function CatalogueBrowser() {
             ))}
           </div>
         ) : (
-          <div className="rounded-[2rem] border border-forest/10 bg-cream-light px-6 py-16 text-center">
-            <span
-              aria-hidden="true"
-              className="mx-auto flex size-12 items-center justify-center rounded-full border border-gold/30 bg-gold/[0.07] text-gold-dark"
-            >
-              <LeafGlyph className="size-5" />
-            </span>
-            <h3 className="mt-5 font-display text-3xl text-forest-deep">
+          <div className="rounded-2xl border border-forest/12 bg-white px-6 py-14 text-center">
+            <h2 className="font-display text-2xl text-forest-deep">
               {browser.emptyTitle}
-            </h3>
-            <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink/65">
+            </h2>
+            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-muted">
               {browser.emptyBody}
             </p>
             <Button
               type="button"
               variant="outline"
               size="md"
-              className="mt-7"
+              className="mt-6"
               onClick={reset}
             >
               {browser.resetLabel}
@@ -216,11 +222,9 @@ export function CatalogueBrowser() {
         )}
       </div>
 
-      <div className="mt-12 border-t border-forest/10 pt-5">
-        <p className="text-[0.625rem] leading-relaxed text-ink/65">
-          {browser.note}
-        </p>
-      </div>
+      <p className="mt-8 border-t border-forest/10 pt-5 text-xs leading-relaxed text-ink-muted">
+        {browser.note}
+      </p>
     </div>
   );
 }

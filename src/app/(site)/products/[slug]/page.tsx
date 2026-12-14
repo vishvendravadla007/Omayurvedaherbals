@@ -38,6 +38,9 @@ export async function generateMetadata({
       `${study.name} from Omayurveda Herbals, listed at ${formatPrice(
         study.price,
       )}. View the product and its packaging; contact the team for current label information.`,
+    alternates: {
+      canonical: `/products/${study.slug}`,
+    },
   };
 }
 
@@ -66,7 +69,9 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         title={
           <>
             {enquiry.titleBefore}{" "}
-            <span className="font-accent-italic text-gold-dark">{enquiry.titleAccent}</span>
+            <span className="font-accent-italic text-forest">
+              {enquiry.titleAccent}
+            </span>
             {enquiry.titleAfter}
           </>
         }

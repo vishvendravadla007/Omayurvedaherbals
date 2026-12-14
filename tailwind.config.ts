@@ -9,53 +9,53 @@ const config: Config = {
     extend: {
       colors: {
         /**
-         * The Botanical Daybreak palette: bright ivory, fresh botanical green,
-         * soft sage, peach and golden yellow. Semantic names are shared by the
-         * public site and the admin surface.
+         * OM AYURVEDA HERBALS — Calm Botanical System
+         * Primary canvas: Warm Ivory (#FAF8F1)
+         * Secondary canvas: Cream (#F1EDE1)
+         * Primary brand: Botanical Green (#355B43)
+         * Secondary brand: Sage Green (#91A58A)
+         * Accent: Muted Gold (#B79A62)
+         * Text: Charcoal (#292D29)
          */
         forest: {
-          DEFAULT: "#438B55",
-          deep: "#245C38",
-          darker: "#1B472B",
-          mid: "#3A7D4B",
-          light: "#5CA36C",
+          DEFAULT: "#355B43",
+          deep: "#284734",
+          darker: "#1F3728",
+          mid: "#466E54",
+          light: "#5A8469",
         },
         cream: {
-          DEFAULT: "#FFFCF5",
+          DEFAULT: "#FAF8F1",
           light: "#FFFFFF",
-          deep: "#F5F7EF",
-          dark: "#E8EFDF",
+          deep: "#F1EDE1",
+          dark: "#E7E1D0",
         },
         gold: {
-          DEFAULT: "#E5B84B",
-          light: "#F2D488",
-          dark: "#8A6516",
+          DEFAULT: "#B79A62",
+          light: "#D4BE90",
+          dark: "#856B38",
         },
         sage: {
-          DEFAULT: "#DDE9D5",
-          light: "#EEF4E9",
-          dark: "#6F8A72",
+          DEFAULT: "#91A58A",
+          light: "#EAEFE6",
+          mid: "#D7E0D1",
+          dark: "#5C7056",
         },
-        lime: {
-          DEFAULT: "#438B55",
-          dark: "#2F6B40",
+        ink: {
+          DEFAULT: "#292D29",
+          muted: "#5A625B",
         },
-        moss: "#4B6450",
-        ink: "#303B31",
-        charcoal: "#303B31",
-        emerald: "#245C38",
-        botanical: "#C93636",
-        linen: "#F5F7EF",
-        peach: "#F8E4D8",
+        charcoal: "#292D29",
+        moss: "#4B5D4D",
         success: {
-          DEFAULT: "#3F6B4F",
+          DEFAULT: "#355B43",
           foreground: "#FAF8F1",
         },
         warning: {
-          DEFAULT: "#8A6A2F",
+          DEFAULT: "#856B38",
           foreground: "#FAF8F1",
         },
-        /* shadcn/ui semantic aliases, backed by the CSS variables below. */
+        /* shadcn/ui semantic aliases, backed by CSS variables in globals.css */
         background: "var(--background)",
         foreground: "var(--foreground)",
         card: {
@@ -99,114 +99,46 @@ const config: Config = {
         ],
         sans: ["var(--font-sans)", ...defaultTheme.fontFamily.sans],
         accent: [
-          "var(--font-accent)",
-          "Cormorant Garamond",
+          "var(--font-display)",
+          "Playfair Display",
           "Georgia",
           "serif",
         ],
       },
       fontSize: {
         "display-xs": [
-          "clamp(2.25rem, 4vw, 3.5rem)",
-          { lineHeight: "1.02", letterSpacing: "-0.02em" },
+          "clamp(1.625rem, 2.4vw, 2.125rem)",
+          { lineHeight: "1.18", letterSpacing: "-0.015em" },
         ],
         "display-sm": [
-          "clamp(2.75rem, 5vw, 4.5rem)",
-          { lineHeight: "0.98", letterSpacing: "-0.025em" },
+          "clamp(1.875rem, 3vw, 2.625rem)",
+          { lineHeight: "1.14", letterSpacing: "-0.02em" },
         ],
         "display-md": [
-          "clamp(3.25rem, 6.5vw, 6rem)",
-          { lineHeight: "0.95", letterSpacing: "-0.03em" },
-        ],
-        "display-lg": [
-          "clamp(3.75rem, 8.5vw, 8.75rem)",
-          { lineHeight: "0.9", letterSpacing: "-0.035em" },
-        ],
-        "display-xl": [
-          "clamp(4.5rem, 12vw, 12rem)",
-          { lineHeight: "0.85", letterSpacing: "-0.04em" },
+          "clamp(2.125rem, 3.8vw, 3.25rem)",
+          { lineHeight: "1.1", letterSpacing: "-0.025em" },
         ],
       },
       spacing: {
-        section: "clamp(5.5rem, 10vw, 10rem)",
-        gutter: "clamp(1.25rem, 4vw, 2.5rem)",
-        18: "4.5rem",
-        22: "5.5rem",
+        section: "clamp(3.75rem, 6.5vw, 5.75rem)",
       },
       maxWidth: {
-        site: "90rem",
-        copy: "34rem",
+        site: "78rem",
+        copy: "38rem",
       },
       letterSpacing: {
-        micro: "0.28em",
-        label: "0.2em",
-      },
-      borderRadius: {
-        arch: "999px 999px 0 0",
-      },
-      boxShadow: {
-        lux: "0 40px 100px -40px rgba(36, 92, 56, 0.3)",
-        "gold-glow": "0 0 70px -14px rgba(229, 184, 75, 0.5)",
-        "lime-glow": "0 0 24px -6px rgba(67, 139, 85, 0.4)",
-        card: "0 24px 60px -36px rgba(36, 92, 56, 0.28)",
-      },
-      backgroundImage: {
-        "hero-glow":
-          "radial-gradient(circle at 72% 22%, rgba(229,184,75,0.2), transparent 46%)",
-        "gold-radial":
-          "radial-gradient(circle at center, rgba(229,184,75,0.32), transparent 70%)",
-        "emerald-depth":
-          "radial-gradient(circle at 50% 0%, #F5F7EF 0%, #FFFCF5 54%, #EEF4E9 100%)",
-        "sage-wash":
-          "linear-gradient(160deg, #FFFCF5 0%, #F5F7EF 46%, #DDE9D5 100%)",
+        micro: "0.18em",
+        label: "0.14em",
       },
       transitionTimingFunction: {
         silk: "cubic-bezier(0.22, 1, 0.36, 1)",
       },
-      keyframes: {
-        "float-slow": {
-          "0%, 100%": { transform: "translate3d(0, 0, 0) rotate(0deg)" },
-          "50%": { transform: "translate3d(0, -14px, 0) rotate(1.5deg)" },
-        },
-        breathe: {
-          "0%, 100%": { opacity: "0.5", transform: "scale(1)" },
-          "50%": { opacity: "0.8", transform: "scale(1.04)" },
-        },
-        "line-grow": {
-          "0%": { transform: "scaleX(0)" },
-          "100%": { transform: "scaleX(1)" },
-        },
-        marquee: {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
-        "spin-slow": {
-          to: { transform: "rotate(360deg)" },
-        },
-        shimmer: {
-          "0%": { backgroundPosition: "200% 50%" },
-          "100%": { backgroundPosition: "-40% 50%" },
-        },
-        drift: {
-          "0%, 100%": { transform: "translate3d(0, 0, 0)" },
-          "33%": { transform: "translate3d(6px, -10px, 0)" },
-          "66%": { transform: "translate3d(-5px, 5px, 0)" },
-        },
-      },
-      animation: {
-        "float-slow": "float-slow 9s ease-in-out infinite",
-        breathe: "breathe 8s ease-in-out infinite",
-        marquee: "marquee 38s linear infinite",
-        "spin-slow": "spin-slow 30s linear infinite",
-        shimmer: "shimmer 5s ease-in-out infinite",
-        drift: "drift 12s ease-in-out infinite",
-      },
       typography: {
         DEFAULT: {
           css: {
-            "--tw-prose-body": "#303B31",
-            "--tw-prose-headings": "#245C38",
-            "--tw-prose-links": "#438B55",
+            "--tw-prose-body": "#292D29",
+            "--tw-prose-headings": "#355B43",
+            "--tw-prose-links": "#355B43",
           },
         },
       },

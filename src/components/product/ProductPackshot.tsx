@@ -1,12 +1,11 @@
+"use client";
+
+import { Maximize2, X } from "lucide-react";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
-import { LeafGlyph } from "@/components/brand/Botanical";
-import { catalogueTones } from "@/components/catalogue/tones";
-import { Tilt } from "@/components/motion/Tilt";
-import { catalogueContent, type CatalogueStudy } from "@/content/catalogue";
+import { getStudyImages, type CatalogueStudy } from "@/content/catalogue";
 import { cn } from "@/lib/utils";
-
-const { packshot } = catalogueContent.detail;
 
 type ProductPackshotProps = {
   study: CatalogueStudy;
@@ -14,129 +13,134 @@ type ProductPackshotProps = {
 };
 
 /**
- * The supplied front-of-pack photograph, staged in the same arch language as
- * the rest of the house. No label or packaging detail is recreated.
+ * Product photograph gallery with consistent 4:5 staging, thumbnail
+ * switching when multiple images exist, and an accessible full-size view.
  */
 export function ProductPackshot({
   study,
   priority = true,
 }: ProductPackshotProps) {
-  const tone = catalogueTones[study.tone];
+  const images = getStudyImages(study);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [zoomOpen, setZoomOpen] = useState(false);
+
+  const activeImage = images[selectedIndex] ?? images[0];
+
+  useEffect(() => {
+    setSelectedIndex(0);
+    setZoomOpen(false);
+  }, [study.slug]);
+
+  useEffect(() => {
+    if (!zoomOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setZoomOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [zoomOpen]);
 
   return (
-    <figure className="relative">
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-        <div>
-          <p className="flex items-center gap-2 text-[0.5rem] font-semibold uppercase tracking-[0.22em] text-gold-dark">
-            <span className="lime-signal size-1 shrink-0 rounded-full" />
-            {packshot.title}
-          </p>
-          <p className="mt-1.5 font-display text-xl leading-none text-forest-deep">
-            {packshot.label}
-          </p>
+    <figure className="space-y-3">
+      <div className="relative overflow-hidden rounded-2xl border border-forest/12 bg-white p-4 sm:p-6">
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-sage-light p-6 sm:p-8">
+          <Image
+            src={activeImage.src}
+            alt={activeImage.alt}
+            fill
+            priority={priority}
+            sizes="(min-width: 1024px) 440px, (min-width: 640px) 500px, 92vw"
+            className="object-contain"
+          />
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full border border-forest/15 bg-cream-light px-3 py-1.5 text-[0.5rem] font-semibold uppercase tracking-[0.12em] text-forest-deep/80">
-            {packshot.badge}
-          </span>
-          <span className="rounded-full border border-forest/15 bg-cream-light px-3 py-1.5 font-mono text-[0.5rem] tracking-[0.08em] text-ink/65">
-            Ref. {study.reference}
-          </span>
-        </div>
+
+        <button
+          type="button"
+          onClick={() => setZoomOpen(true)}
+          aria-label={`View larger image of ${study.name}`}
+          className="absolute right-7 top-7 inline-flex size-9 items-center justify-center rounded-full border border-forest/15 bg-white/95 text-forest shadow-sm transition-colors hover:border-forest hover:bg-forest hover:text-cream"
+        >
+          <Maximize2 className="size-4" aria-hidden="true" />
+        </button>
       </div>
 
-      <Tilt max={3.2} className="relative">
+      {images.length > 1 ? (
         <div
-          aria-hidden="true"
-          className="arch pointer-events-none absolute -inset-x-5 -top-5 bottom-5 border border-gold/25"
-        />
-
-        <div
-          className={cn(
-            "arch relative aspect-[4/5.05] overflow-hidden border border-forest/10 shadow-lux",
-            tone.surface,
-          )}
+          role="group"
+          aria-label="Product gallery thumbnails"
+          className="grid grid-cols-4 gap-3 sm:grid-cols-5"
         >
-          <div
-            aria-hidden="true"
-            className={cn(
-              "absolute left-1/2 top-[7%] size-[70%] -translate-x-1/2 rounded-full border",
-              tone.ring,
-            )}
-          />
-          <div
-            aria-hidden="true"
-            className={cn(
-              "absolute left-1/2 top-[12%] size-[56%] -translate-x-1/2 rounded-full",
-              tone.glow,
-            )}
-          />
-          <div
-            aria-hidden="true"
-            className={cn(
-              "absolute left-1/2 top-[14%] size-[48%] -translate-x-1/2 rounded-full border",
-              tone.ring,
-            )}
-          />
-
-          <div className="absolute inset-x-[7%] bottom-[16%] top-[8%] z-10">
-            <Image
-              src={study.image.src}
-              alt={study.image.alt}
-              fill
-              priority={priority}
-              sizes="(min-width: 1024px) 44vw, 92vw"
-              className={cn("object-contain object-bottom", tone.shadow)}
-            />
-          </div>
-
-          <div
-            aria-hidden="true"
-            className={cn(
-              "pointer-events-none absolute inset-x-0 bottom-0 z-10 h-44 bg-gradient-to-t",
-              tone.bottomFade,
-            )}
-          />
-
-          <div className="pointer-events-none absolute inset-x-5 bottom-5 z-20">
-            <div
-              className={cn(
-                "flex items-center gap-3 border-t pt-4",
-                tone.captionBorder,
-              )}
-            >
-              <LeafGlyph
+          {images.map((img, index) => {
+            const active = index === selectedIndex;
+            return (
+              <button
+                key={`${img.src}-${index}`}
+                type="button"
+                onClick={() => setSelectedIndex(index)}
+                aria-label={`Show image ${index + 1} of ${study.name}`}
+                aria-pressed={active}
                 className={cn(
-                  "size-4 shrink-0",
-                  "text-gold-dark",
-                )}
-              />
-              <p
-                className={cn(
-                  "text-[0.5rem] font-semibold uppercase leading-relaxed tracking-[0.18em]",
-                  tone.captionText,
+                  "relative aspect-square overflow-hidden rounded-xl border bg-sage-light p-2 transition-colors",
+                  active
+                    ? "border-forest ring-2 ring-forest/20"
+                    : "border-forest/15 hover:border-forest/40",
                 )}
               >
-                {packshot.caption}
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  sizes="96px"
+                  className="object-contain p-1"
+                />
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+
+      <figcaption className="flex items-center justify-between gap-4 text-xs text-ink-muted">
+        <span>Original packaging photograph</span>
+        <span>Ref. {study.reference}</span>
+      </figcaption>
+
+      {zoomOpen ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${study.name} enlarged image`}
+          onClick={() => setZoomOpen(false)}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/60 p-4 backdrop-blur-sm"
+        >
+          <div
+            onClick={(event) => event.stopPropagation()}
+            className="relative w-full max-w-xl rounded-2xl border border-forest/15 bg-white p-5 shadow-xl"
+          >
+            <div className="mb-3 flex items-center justify-between gap-4">
+              <p className="font-display text-lg text-forest-deep">
+                {study.name}
               </p>
+              <button
+                type="button"
+                onClick={() => setZoomOpen(false)}
+                aria-label="Close enlarged image"
+                className="inline-flex size-9 items-center justify-center rounded-full border border-forest/15 text-ink hover:border-forest hover:text-forest"
+              >
+                <X className="size-4" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-sage-light p-6">
+              <Image
+                src={activeImage.src}
+                alt={activeImage.alt}
+                fill
+                sizes="(min-width: 640px) 540px, 90vw"
+                className="object-contain"
+              />
             </div>
           </div>
-
-          <div
-            aria-hidden="true"
-            className="grain-overlay pointer-events-none absolute inset-0 z-20 opacity-[0.07] mix-blend-soft-light"
-          />
         </div>
-      </Tilt>
-
-      <figcaption className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5">
-        <span className="text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-ink/65">
-          {packshot.note}
-        </span>
-        <span className="text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-ink/65">
-          {packshot.imageNote}
-        </span>
-      </figcaption>
+      ) : null}
     </figure>
   );
 }

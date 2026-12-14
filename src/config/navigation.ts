@@ -1,35 +1,29 @@
 export type NavItem = {
   label: string;
   href: string;
-  index: string;
 };
 
 /**
- * Primary customer navigation, following the approved brief. "The Experience"
- * remains a live route and a homepage chapter, but is not part of the six-item
- * floating bar.
+ * Primary customer navigation: clean, direct, and focused on what
+ * customers need.
  */
 export const mainNavigation: NavItem[] = [
-  { label: "Home", href: "/", index: "01" },
-  { label: "About", href: "/about", index: "02" },
-  { label: "Our Products", href: "/products", index: "03" },
-  { label: "Gallery", href: "/gallery", index: "04" },
-  { label: "Contact", href: "/contact", index: "05" },
+  { label: "Home", href: "/" },
+  { label: "Products", href: "/products" },
+  { label: "About Us", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const footerNavigation = {
   explore: [
     { label: "Home", href: "/" },
+    { label: "Products", href: "/products" },
     { label: "About Us", href: "/about" },
-    { label: "Our Products", href: "/products" },
-    { label: "The Experience", href: "/experience" },
-    { label: "Gallery", href: "/gallery" },
-    { label: "Contact Us", href: "/contact" },
+    { label: "Contact", href: "/contact" },
   ],
-  forthcoming: [
-    { label: "Product Catalogue", href: "/products" },
-    { label: "Immersive Experience", href: "/experience" },
-    { label: "Brand Gallery", href: "/gallery" },
+  policies: [
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Terms & Disclaimer", href: "/terms" },
   ],
 };
 

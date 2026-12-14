@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
@@ -24,30 +24,31 @@ type SharedStyleProps = {
 };
 
 export function buttonStyles({
-  variant = "gold",
+  variant = "forest",
   size = "md",
   className,
 }: SharedStyleProps) {
   return cn(
-    "group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full font-sans text-[0.6875rem] font-semibold uppercase tracking-label transition-[color,background-color,border-color,transform,box-shadow] duration-500 ease-silk",
+    "group relative inline-flex items-center justify-center gap-2.5 rounded-full font-sans text-xs font-semibold uppercase tracking-label transition-colors duration-200",
     "disabled:pointer-events-none disabled:opacity-50",
-    "active:scale-[0.985]",
-    size === "sm" && "h-10 px-5 text-[0.625rem]",
-    size === "md" && "h-12 px-7",
-    size === "lg" && "h-14 px-8 sm:px-9",
+    "active:scale-[0.99]",
+    size === "sm" && "min-h-10 px-4 text-xs",
+    size === "md" && "min-h-11 px-6",
+    size === "lg" && "min-h-12 px-7",
     variant === "gold" &&
-      "bg-gold text-forest-deep shadow-[0_16px_38px_-20px_rgba(229,184,75,0.9)] hover:bg-gold-light hover:shadow-[0_20px_44px_-18px_rgba(229,184,75,0.75)]",
+      "bg-gold text-ink hover:bg-gold-light",
     variant === "forest" &&
-      "bg-forest text-cream shadow-[0_18px_40px_-22px_rgba(36,92,56,0.75)] hover:bg-forest-deep hover:shadow-[0_22px_46px_-20px_rgba(36,92,56,0.65)]",
-    variant === "light" && "bg-cream text-forest-deep hover:bg-white",
+      "bg-forest text-cream hover:bg-forest-deep",
+    variant === "light" &&
+      "bg-cream-light text-forest hover:bg-cream-deep",
     variant === "outline" &&
-      "border border-forest/30 bg-transparent text-forest-deep hover:border-forest hover:bg-forest hover:text-cream",
+      "border border-forest/30 bg-transparent text-forest hover:border-forest hover:bg-forest hover:text-cream",
     variant === "outlineLight" &&
-      "border border-cream/35 bg-cream/[0.06] text-cream backdrop-blur-sm hover:border-gold hover:bg-cream/[0.12] hover:text-gold-light",
+      "border border-forest/25 bg-white text-forest hover:border-forest hover:bg-cream-deep",
     variant === "ghost" &&
-      "h-auto rounded-none px-0 text-current hover:text-gold-dark",
+      "h-auto rounded-none px-0 text-current hover:text-forest-deep",
     variant === "whatsapp" &&
-      "border border-forest/25 bg-forest/[0.04] text-forest-deep hover:border-forest hover:bg-forest hover:text-cream",
+      "border border-forest/25 bg-white text-forest hover:border-forest hover:bg-forest hover:text-cream",
     className,
   );
 }
@@ -68,10 +69,10 @@ function ButtonContent({ children, icon, showArrow }: ButtonContentProps) {
       ) : null}
       <span>{children}</span>
       {showArrow ? (
-        <ArrowUpRight
-          className="size-4 shrink-0 transition-transform duration-500 ease-silk group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+        <ArrowRight
+          className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
           aria-hidden="true"
-          strokeWidth={1.5}
+          strokeWidth={1.75}
         />
       ) : null}
     </>
@@ -93,11 +94,11 @@ type ButtonLinkProps = SharedStyleProps & {
 export function ButtonLink({
   href,
   children,
-  variant = "gold",
+  variant = "forest",
   size = "md",
   className,
   icon,
-  showArrow = true,
+  showArrow = false,
   external = false,
   target,
   rel,
@@ -147,7 +148,7 @@ type ButtonProps = SharedStyleProps &
 
 export function Button({
   children,
-  variant = "gold",
+  variant = "forest",
   size = "md",
   className,
   icon,

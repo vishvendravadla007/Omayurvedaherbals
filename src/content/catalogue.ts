@@ -36,11 +36,17 @@ export type CatalogueStudy = {
   /** Supplied selling price in Indian rupees. Pack size, taxes and shipping are not confirmed. */
   price: number;
   summary: string;
+  /** Verified ingredients list (populated only when verified). */
+  ingredients?: string[];
+  /** Verified usage instructions (populated only when verified). */
+  usageInstructions?: string;
   /** Search title without the site suffix; the root template appends the brand. */
   seoTitle?: string;
   /** Search description written from the supplied product facts. */
   seoDescription?: string;
   image: CatalogueImage;
+  /** Optional multi-image gallery; falls back to [image] when omitted. */
+  images?: CatalogueImage[];
 };
 
 export const catalogueContent = {
@@ -451,6 +457,10 @@ export function formatPrice(price: number): string {
 
 export function getStudyBySlug(slug: string): CatalogueStudy | undefined {
   return catalogueContent.studies.find((study) => study.slug === slug);
+}
+
+export function getStudyImages(study: CatalogueStudy): CatalogueImage[] {
+  return study.images && study.images.length > 0 ? study.images : [study.image];
 }
 
 /** Same-category products first, then the rest of the collection. */

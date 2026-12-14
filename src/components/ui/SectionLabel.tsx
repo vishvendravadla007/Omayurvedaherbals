@@ -10,7 +10,7 @@ type SectionLabelProps = {
   align?: "left" | "center";
 };
 
-/** Editorial eyebrow: index, hairline and tracked label. */
+/** Clean section eyebrow with optional hairline rule. */
 export function SectionLabel({
   children,
   index,
@@ -21,7 +21,7 @@ export function SectionLabel({
   return (
     <div
       className={cn(
-        "flex items-center gap-3",
+        "flex items-center gap-2.5",
         align === "center" && "justify-center",
         className,
       )}
@@ -29,8 +29,8 @@ export function SectionLabel({
       {index ? (
         <span
           className={cn(
-            "font-sans text-[0.5625rem] font-semibold tabular-nums tracking-[0.18em]",
-            tone === "light" ? "text-gold-light/90" : "text-gold-dark",
+            "font-sans text-xs font-semibold tabular-nums tracking-label",
+            tone === "light" ? "text-gold-light" : "text-gold-dark",
           )}
         >
           {index}
@@ -38,19 +38,15 @@ export function SectionLabel({
       ) : null}
       <span
         className={cn(
-          "h-px w-8",
-          tone === "light" ? "bg-gold-light/50" : "bg-gold/60",
+          "h-px w-6",
+          tone === "light" ? "bg-gold-light/60" : "bg-gold",
         )}
-        aria-hidden="true"
-      />
-      <span
-        className="lime-signal size-1 shrink-0 rounded-full"
         aria-hidden="true"
       />
       <span
         className={cn(
           "eyebrow",
-          tone === "light" ? "text-cream/85" : "text-ink/75",
+          tone === "light" ? "text-cream/90" : "text-forest",
         )}
       >
         {children}

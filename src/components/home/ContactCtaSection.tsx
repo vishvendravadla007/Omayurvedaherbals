@@ -1,4 +1,3 @@
-import { LeafGlyph } from "@/components/brand/Botanical";
 import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -13,63 +12,46 @@ export function ContactCtaSection() {
   return (
     <section
       aria-labelledby="home-cta-heading"
-      className="relative isolate overflow-hidden bg-cream py-section"
+      className="bg-cream py-section"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
-      >
-        <div className="arch absolute bottom-[-38%] h-[42rem] w-[34rem] border border-forest/[0.08]" />
-        <div className="arch absolute bottom-[-32%] h-[36rem] w-[28rem] border border-gold/15" />
-        <div className="absolute left-1/2 top-1/2 size-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(229,184,75,0.16),transparent_68%)]" />
-      </div>
+      <div className="container-site">
+        <Reveal>
+          <div className="rounded-2xl border border-forest/12 bg-white p-7 sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:p-12">
+            <div className="max-w-xl">
+              <SectionLabel>{cta.eyebrow}</SectionLabel>
+              <h2
+                id="home-cta-heading"
+                className="mt-3 text-display-sm text-forest-deep"
+              >
+                {cta.title}
+              </h2>
+              <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-muted">
+                {cta.body}
+              </p>
+              <p className="mt-3 text-xs text-ink-muted">
+                {whatsappConfigured
+                  ? "WhatsApp opens with a prepared enquiry message."
+                  : "Our official WhatsApp number is being confirmed — enquiries open the contact page."}
+              </p>
+            </div>
 
-      <div className="container-site relative">
-        <div className="mx-auto max-w-3xl text-center">
-          <Reveal>
-            <SectionLabel align="center">{cta.eyebrow}</SectionLabel>
-          </Reveal>
-
-          <Reveal delay={0.08}>
-            <h2
-              id="home-cta-heading"
-              className="mx-auto mt-6 max-w-[22ch] text-display-sm text-forest-deep"
-            >
-              {cta.titleBefore}{" "}
-              <span className="font-accent-italic text-gold-dark">{cta.titleAccent}</span>
-              {cta.titleAfter}
-            </h2>
-          </Reveal>
-
-          <Reveal delay={0.15}>
-            <p className="mx-auto mt-6 max-w-lg text-[0.9375rem] leading-[1.9] text-ink/70">
-              {cta.body}
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.22}>
-            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <ButtonLink href={cta.primary.href} variant="forest" size="lg">
-                {cta.primary.label}
-              </ButtonLink>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:mt-0 lg:shrink-0">
               <WhatsAppButton
-                label={cta.secondary.label}
-                context={cta.secondary.context}
-                variant="outline"
+                label={cta.whatsapp.label}
+                context={cta.whatsapp.context}
+                variant="forest"
                 size="lg"
               />
+              <ButtonLink
+                href={cta.primary.href}
+                variant="outline"
+                size="lg"
+              >
+                {cta.primary.label}
+              </ButtonLink>
             </div>
-          </Reveal>
-
-          <Reveal delay={0.28}>
-            <p className="mt-7 inline-flex items-center gap-2 text-[0.625rem] text-ink/65">
-              <LeafGlyph className="size-3.5 text-gold-dark/60" />
-              {whatsappConfigured
-                ? "WhatsApp opens with a prepared message."
-                : "The official WhatsApp number is being confirmed. Enquiries currently open the contact page."}
-            </p>
-          </Reveal>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
