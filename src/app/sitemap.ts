@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { siteConfig } from "@/config/site";
-import { products } from "@/data/products";
+import { catalogueContent } from "@/content/catalogue";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
@@ -14,16 +14,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: `${siteConfig.url}/about`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${siteConfig.url}/products`,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${siteConfig.url}/about`,
+      url: `${siteConfig.url}/gallery`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.6,
+    },
+    {
+      url: `${siteConfig.url}/experience`,
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.3,
     },
     {
       url: `${siteConfig.url}/contact`,
@@ -45,12 +57,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const productPages: MetadataRoute.Sitemap = products.map((product) => ({
-    url: `${siteConfig.url}/products/${product.slug}`,
-    lastModified,
-    changeFrequency: "monthly",
-    priority: 0.8,
-  }));
+  const productPages: MetadataRoute.Sitemap = catalogueContent.studies.map(
+    (study) => ({
+      url: `${siteConfig.url}/products/${study.slug}`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    }),
+  );
 
   return [...pages, ...productPages];
 }

@@ -1,32 +1,55 @@
 import { siteConfig } from "@/config/site";
-import { formatPrice } from "@/lib/utils";
 
-export function whatsappUrl(message: string): string {
-  return `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${encodeURIComponent(message)}`;
+const DEFAULT_MESSAGE =
+  "Hello Omayurveda Herbals, I would like to know more about your Ayurvedic and herbal products.";
+
+export function getWhatsAppNumber(): string {
+  return siteConfig.contact.whatsapp.value.replace(/\D/g, "");
 }
 
-export function productEnquiryUrl(product: {
-  name: string;
-  price: number;
-  priceConfirmed: boolean;
-}): string {
-  const priceText = product.priceConfirmed
-    ? ` (MRP ${formatPrice(product.price)})`
-    : "";
-
-  return whatsappUrl(
-    `Hello OM Ayurveda Herbals, I would like to enquire about ${product.name}${priceText}. Could you please share availability and more details?`,
-  );
+export function isWhatsAppConfigured(): boolean {
+  return getWhatsAppNumber().length >= 8;
 }
 
-export function productEnquiryUrlByName(
-  name: string,
-  price?: number,
+export function buildWhatsAppMessage(
+  options: { productName?: string; context?: string } = {},
 ): string {
-  const priceText =
-    typeof price === "number" ? ` (MRP ${formatPrice(price)})` : "";
+  if (options.productName) {
+    return `Hello Omayurveda Herbals, I would like to enquire about "${options.productName}". Could you please share more details?`;
+  }
 
-  return whatsappUrl(
-    `Hello OM Ayurveda Herbals, I would like to enquire about ${name}${priceText}. Could you please share availability and more details?`,
-  );
+  if (options.context) {
+    return `Hello Omayurveda Herbals, I would like to know more about ${options.context}.`;
+  }
+
+  return DEFAULT_MESSAGE;
+}
+
+export type EnquiryLink = {
+  href: string;
+  external: boolean;
+};
+
+/**
+ * Returns a real wa.me link when the number is configured. Until the business
+ * number is supplied, the CTA falls back to the contact page instead of a
+ * broken WhatsApp link.
+ */
+export function getWhatsAppEnquiryLink(
+  options: { productName?: string; context?: string } = {},
+): EnquiryLink {
+  const number = getWhatsAppNumber();
+  const message = buildWhatsAppMessage(options);
+
+  if (!isWhatsAppConfigured()) {
+    return {
+      href: `/contact?enquiry=${options.productName ? "product" : "whatsapp"}`,
+      external: false,
+    };
+  }
+
+  return {
+    href: `https://wa.me/${number}?text=${encodeURIComponent(message)}`,
+    external: true,
+  };
 }

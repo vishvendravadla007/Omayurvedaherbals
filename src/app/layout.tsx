@@ -1,85 +1,76 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/fraunces";
-import "@fontsource-variable/manrope";
-import "./globals.css";
+import { Cormorant_Garamond, Inter, Playfair_Display } from "next/font/google";
+import { Toaster } from "sonner";
 
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
-import { WhatsAppFloat } from "@/components/layout/whatsapp-float";
 import { siteConfig } from "@/config/site";
 
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: siteConfig.name,
-  url: siteConfig.url,
-  logo: `${siteConfig.url}/images/brand/logo.png`,
-  email: siteConfig.contact.email,
-  telephone: siteConfig.contact.phoneHref,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: siteConfig.address.line1,
-    addressLocality: siteConfig.address.city,
-    addressRegion: siteConfig.address.state,
-    postalCode: siteConfig.address.postalCode,
-    addressCountry: "IN",
-  },
-};
+import "./globals.css";
+
+const display = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const sans = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const accent = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  style: ["italic"],
+  variable: "--font-accent",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "OM AYURVEDA HERBALS | Ayurvedic Wellness from Nizamabad",
-    template: "%s | OM AYURVEDA HERBALS",
+    default: "Omayurveda Herbals | Ayurvedic & Herbal Wellness",
+    template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
   keywords: [
-    "OM Ayurveda Herbals",
-    "Ayurvedic products Nizamabad",
+    "Omayurveda Herbals",
+    "Ayurvedic products",
+    "herbal products",
     "Ayurvedic capsules",
-    "herbal syrups",
     "Ayurvedic oils",
-    "herbal tea",
-    "Ayur Gen Herbals",
+    "Ayurvedic syrups",
+    "herbal blends",
+    "everyday wellness",
   ],
-  authors: [{ name: siteConfig.name }],
-  creator: siteConfig.name,
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    url: "/",
-    siteName: siteConfig.name,
-    title: "OM AYURVEDA HERBALS | Ayurvedic Wellness from Nizamabad",
-    description: siteConfig.description,
-    images: [
-      {
-        url: "/images/brand/logo-original.jpg",
-        width: 1024,
-        height: 1024,
-        alt: "OM Ayurveda Herbals logo",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "OM AYURVEDA HERBALS | Ayurvedic Wellness from Nizamabad",
-    description: siteConfig.description,
-    images: ["/images/brand/logo-original.jpg"],
-  },
-  alternates: {
-    canonical: "/",
+  formatDetection: {
+    telephone: false,
+    address: false,
+    email: false,
   },
   robots: {
-    index: true,
-    follow: true,
+    index: siteConfig.seo.allowIndexing,
+    follow: siteConfig.seo.allowIndexing,
+    googleBot: {
+      index: siteConfig.seo.allowIndexing,
+      follow: siteConfig.seo.allowIndexing,
+    },
   },
+  referrer: "origin-when-cross-origin",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F8F3E8",
   width: "device-width",
   initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FFFCF5" },
+    { media: "(prefers-color-scheme: dark)", color: "#FFFCF5" },
+  ],
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -88,26 +79,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN">
-      <body>
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-forest focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-cream"
-        >
-          Skip to content
-        </a>
-        <div className="flex min-h-screen flex-col">
-          <SiteHeader />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <SiteFooter />
-        </div>
-        <WhatsAppFloat />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd),
+    <html
+      lang="en"
+      className={`${display.variable} ${sans.variable} ${accent.variable}`}
+    >
+      <body id="top" className="min-h-[100svh] overflow-x-hidden bg-cream text-ink">
+        {children}
+        <Toaster
+          position="top-center"
+          theme="light"
+          toastOptions={{
+            style: {
+              background: "#FFFFFF",
+              color: "#303B31",
+              border: "1px solid #E2E9DC",
+              fontFamily: "var(--font-sans)",
+            },
           }}
         />
       </body>

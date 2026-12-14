@@ -1,64 +1,81 @@
 /**
- * Central business configuration.
+ * Single source of truth for brand, contact and site-wide settings.
  *
- * Contact details, navigation and policy links live here so they can later be
- * replaced by Supabase-backed site settings without touching components.
+ * PLACEHOLDERS: no real phone number, email, address or social profiles have
+ * been supplied yet. Empty values are rendered with an explicit "to be added"
+ * treatment so they can never be mistaken for real business information.
  */
+
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
+  "https://omayurvedaherbals.com";
+
+const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").trim();
+
 export const siteConfig = {
-  name: "OM AYURVEDA HERBALS",
-  shortName: "Om Ayurveda Herbals",
+  name: "Omayurveda Herbals",
+  shortName: "Omayurveda",
+  tagline: "Nature’s Wisdom. Your Everyday Wellness.",
   description:
-    "Explore Ayurvedic products from OM AYURVEDA HERBALS, a Nizamabad-based range of capsules, granules, oils, roll-ons, syrups, powders and herbal tea.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(
-    /\/+$/,
-    "",
-  ),
+    "Explore eleven Ayurvedic and herbal products from Omayurveda Herbals — capsules, tablets, oils, syrups and powders, with prices in INR.",
+  url: siteUrl,
+  locale: "en",
+
+  brand: {
+    /**
+     * ORIGINAL LOGO
+     * ------------------------------------------------------------------
+     * Supplied by the client and integrated in its real colours. The
+     * transparent PNG is cropped from the original artwork; the untouched
+     * source file is kept alongside it.
+     *
+     * To replace it later:
+     *   1. Save the new file to /public/images/logo/
+     *   2. Update `src`, `width` and `height` below.
+     *   3. If a light-on-dark variant is supplied, add it as `srcOnDark`;
+     *      it will be used directly instead of the cream plaque.
+     */
+    logo: {
+      supplied: true,
+      src: "/images/logo/omayurveda-logo.png",
+      srcOnDark: "",
+      alt: "Omayurveda Herbals",
+      width: 452,
+      height: 500,
+    },
+    favicon: "/favicon.ico",
+  },
+
   contact: {
-    phoneDisplay: "+91 98488 78029",
-    phoneLocal: "98488 78029",
-    phoneHref: "+919848878029",
-    email: "omayurvedah@gmail.com",
-    whatsappNumber: "919848878029",
-    whatsappDisplay: "+91 98488 78029",
-    defaultMessage:
-      "Hello OM Ayurveda Herbals, I would like to know more about your products.",
-  },
-  address: {
-    line1: "Kanteshwar, Near TRS Bhavan",
-    city: "Nizamabad",
-    state: "Telangana",
-    postalCode: "503002",
-    country: "India",
-  },
-  manufacturer: {
-    name: "Ayur Gen Herbals",
-    address: "Prasanth Nagar, Kukatpally, Hyderabad - 500 072",
-    licence: "T-1962/AYUR",
-  },
-  navigation: [
-    { label: "Home", href: "/" },
-    { label: "Our Products", href: "/products" },
-    { label: "About Us", href: "/about" },
-    { label: "Contact", href: "/contact" },
-  ],
-  socials: [
-    {
-      label: "Instagram",
-      href: "#",
-      note: "Instagram profile link to be added.",
+    phone: {
+      value: "",
+      display: "Phone number being confirmed",
     },
-    {
-      label: "Facebook",
-      href: "#",
-      note: "Facebook profile link to be added.",
+    whatsapp: {
+      value: whatsappNumber,
+      display: whatsappNumber ? "WhatsApp enquiry" : "Number being confirmed",
     },
-  ],
-  policies: [
-    { label: "Privacy Policy", href: "/privacy" },
-    { label: "Terms & Disclaimer", href: "/terms" },
-  ],
-} as const;
+    email: {
+      value: "",
+      display: "Email address being confirmed",
+    },
+    address: {
+      value: "",
+      display: "Business address being confirmed",
+      mapsUrl: "",
+    },
+    hours: {
+      value: "",
+      display: "Opening hours being confirmed",
+    },
+  },
 
-export const fullAddress = `${siteConfig.address.line1}, ${siteConfig.address.city}, ${siteConfig.address.state} - ${siteConfig.address.postalCode}, ${siteConfig.address.country}`;
+  /** Social profiles have not been supplied. No links are invented. */
+  social: [] as { label: string; href: string }[],
 
-export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`;
+  seo: {
+    allowIndexing: process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true",
+  },
+};
+
+export type SiteConfig = typeof siteConfig;
