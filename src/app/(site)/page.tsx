@@ -5,7 +5,13 @@ import { CategoryStrip } from "@/components/home/CategoryStrip";
 import { CollectionPreview } from "@/components/home/CollectionPreview";
 import { ContactCtaSection } from "@/components/home/ContactCtaSection";
 import { HomeHero } from "@/components/home/HomeHero";
+import { OffersBanner } from "@/components/home/OffersBanner";
 import { siteConfig } from "@/config/site";
+import {
+  getStorefrontBusinessSettings,
+  getStorefrontCatalogue,
+  getStorefrontHomepageContent,
+} from "@/lib/data/storefront";
 
 export const metadata: Metadata = {
   alternates: {
@@ -26,14 +32,49 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [settings, homepage, catalogue] = await Promise.all([
+    getStorefrontBusinessSettings(),
+    getStorefrontHomepageContent(),
+    getStorefrontCatalogue(),
+  ]);
+
   return (
     <>
-      <HomeHero />
-      <CategoryStrip />
-      <CollectionPreview />
-      <BrandIntroSection />
-      <ContactCtaSection />
+      {homepage.showOffers && homepage.promotionalBannerEnabled ? (
+        <OffersBanner
+          offers={catalogue.activeOffers}
+          bannerText={homepage.promotionalBannerText}
+        />
+      ) : null}
+
+      <HomeHero
+        homepage={homepage}
+        products={catalogue.products}
+        settings={settings}
+      />
+
+      {homepage.showCategories ? (
+        <CategoryStrip
+          categories={catalogue.categories}
+          products={catalogue.products}
+        />
+      ) : null}
+
+      {homepage.showFeatured ? (
+        <CollectionPreview
+          products={catalogue.products}
+          categories={catalogue.categories}
+          homepage={homepage}
+          settings={settings}
+        />
+      ) : null}
+
+      {homepage.showBrandIntro ? (
+        <BrandIntroSection homepage={homepage} />
+      ) : null}
+
+      {homepage.showContact ? <ContactCtaSection settings={settings} /> : null}
     </>
   );
 }

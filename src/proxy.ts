@@ -1,40 +1,158 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+import {
+  getConfiguredAdminOrigin,
+  isAdminHostRequest,
+  isLocalHostname,
+  mapHostToSafeAdminRedirect,
+  normalizeHostname,
+} from "@/lib/domains";
 import { getSupabasePublicConfig } from "@/lib/supabase/config";
 import type { Database } from "@/types/database";
 
-const LOGIN_PATH = "/admin/login";
+const ADMIN_LOGIN_PATH = "/admin/login";
+const PUBLIC_ADMIN_PATHS = new Set([
+  "/admin/login",
+  "/admin/forgot-password",
+  "/admin/reset-password",
+]);
+const PUBLIC_ADMIN_API_PATHS = new Set([
+  "/api/admin/auth/login",
+  "/api/admin/auth/forgot-password",
+]);
+
+function getPublicFacingLoginPath(isAdminHost: boolean): string {
+  return isAdminHost ? "/login" : ADMIN_LOGIN_PATH;
+}
+
+function getPublicFacingDashboardPath(isAdminHost: boolean): string {
+  return isAdminHost ? "/" : "/admin";
+}
+
+function buildLoginRedirectUrl(
+  request: NextRequest,
+  isAdminHost: boolean,
+  error?: string,
+) {
+  const url = request.nextUrl.clone();
+  url.pathname = getPublicFacingLoginPath(isAdminHost);
+  url.search = "";
+  if (error) {
+    url.searchParams.set("error", error);
+  }
+  return url;
+}
+
+function withNoIndex(response: NextResponse): NextResponse {
+  response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  return response;
+}
+
+function redirectWithCookies(url: URL, source: NextResponse): NextResponse {
+  const redirectResponse = NextResponse.redirect(url);
+  source.cookies.getAll().forEach((cookie) => {
+    redirectResponse.cookies.set(cookie);
+  });
+  return withNoIndex(redirectResponse);
+}
 
 /**
- * Server-side gate for every admin URL. Next.js 16 calls this convention
- * "Proxy"; it fulfils the same role as middleware and runs before render.
+ * Dual-domain & server-side security proxy for OM AYURVEDA HERBALS.
  *
- * 1. Refreshes the Supabase auth cookie.
- * 2. Requires an authenticated user.
- * 3. Requires `profiles.role = 'admin'` in the database.
- *
- * Protected layouts repeat the authorization check, so hiding an admin link
- * is never the only defence.
+ * - Supports `admin.omayurvedaherbals.com` as a dedicated Admin Portal host
+ *   while keeping `/admin` directly usable on `localhost`.
+ * - Enforces authenticated Supabase user + `profiles.role = 'admin'` before
+ *   any protected admin page or API route executes.
  */
 export async function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const { pathname, search } = request.nextUrl;
+  const hostHeader =
+    request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+  const requestHostname = normalizeHostname(hostHeader);
+  const adminHost = isAdminHostRequest(hostHeader);
+  const configuredAdminOrigin = getConfiguredAdminOrigin();
 
-  if (!pathname.startsWith("/admin")) {
+  // Redirect `/admin/*` on the public production host to the dedicated admin
+  // subdomain when configured, leaving localhost development untouched.
+  if (
+    !adminHost &&
+    configuredAdminOrigin &&
+    !isLocalHostname(requestHostname) &&
+    pathname.startsWith("/admin")
+  ) {
+    return NextResponse.redirect(
+      mapHostToSafeAdminRedirect(pathname, search, configuredAdminOrigin),
+      308,
+    );
+  }
+
+  const isAuthCallback = pathname.startsWith("/auth/callback");
+  const isAdminApi = pathname.startsWith("/api/admin");
+
+  let effectivePath = pathname;
+  let requiresRewrite = false;
+
+  if (adminHost && !isAuthCallback && !isAdminApi) {
+    if (!pathname.startsWith("/admin")) {
+      effectivePath = pathname === "/" ? "/admin" : `/admin${pathname}`;
+      requiresRewrite = true;
+    }
+  }
+
+  const isAdminRoute = effectivePath.startsWith("/admin");
+
+  if (!isAdminRoute && !isAdminApi) {
     return NextResponse.next();
+  }
+
+  if (isAuthCallback) {
+    return withNoIndex(NextResponse.next());
+  }
+
+  if (isAdminApi && PUBLIC_ADMIN_API_PATHS.has(pathname)) {
+    return withNoIndex(NextResponse.next());
   }
 
   const config = getSupabasePublicConfig();
 
   if (!config) {
-    if (pathname === LOGIN_PATH) {
-      return NextResponse.next();
+    if (isAdminApi) {
+      return withNoIndex(
+        NextResponse.json(
+          { error: "Supabase authentication is not configured." },
+          { status: 503 },
+        ),
+      );
     }
 
-    return redirectToLogin(request, "not-configured");
+    if (PUBLIC_ADMIN_PATHS.has(effectivePath)) {
+      if (!requiresRewrite) {
+        return withNoIndex(NextResponse.next());
+      }
+      const targetUrl = request.nextUrl.clone();
+      targetUrl.pathname = effectivePath;
+      return withNoIndex(NextResponse.rewrite(targetUrl));
+    }
+
+    return withNoIndex(
+      NextResponse.redirect(
+        buildLoginRedirectUrl(request, adminHost, "not-configured"),
+      ),
+    );
   }
 
-  let response = NextResponse.next({ request });
+  const rewriteUrl = requiresRewrite
+    ? (() => {
+        const cloned = request.nextUrl.clone();
+        cloned.pathname = effectivePath;
+        return cloned;
+      })()
+    : null;
+
+  let response = rewriteUrl
+    ? NextResponse.rewrite(rewriteUrl, { request })
+    : NextResponse.next({ request });
 
   const supabase = createServerClient<Database>(config.url, config.anonKey, {
     cookies: {
@@ -45,7 +163,9 @@ export async function proxy(request: NextRequest) {
         cookiesToSet.forEach(({ name, value }) => {
           request.cookies.set(name, value);
         });
-        response = NextResponse.next({ request });
+        response = rewriteUrl
+          ? NextResponse.rewrite(rewriteUrl, { request })
+          : NextResponse.next({ request });
         cookiesToSet.forEach(({ name, value, options }) => {
           response.cookies.set(name, value, options);
         });
@@ -58,7 +178,7 @@ export async function proxy(request: NextRequest) {
     error: authError,
   } = await supabase.auth.getUser();
 
-  if (pathname === LOGIN_PATH) {
+  if (effectivePath === ADMIN_LOGIN_PATH) {
     if (!authError && user) {
       const { data: profile } = await supabase
         .from("profiles")
@@ -68,18 +188,34 @@ export async function proxy(request: NextRequest) {
 
       if (profile?.role === "admin") {
         return redirectWithCookies(
-          new URL("/admin", request.url),
+          new URL(getPublicFacingDashboardPath(adminHost), request.url),
           response,
         );
       }
     }
 
-    return response;
+    return withNoIndex(response);
+  }
+
+  if (
+    effectivePath === "/admin/forgot-password" ||
+    effectivePath === "/admin/reset-password"
+  ) {
+    return withNoIndex(response);
   }
 
   if (authError || !user) {
+    if (isAdminApi) {
+      return withNoIndex(
+        NextResponse.json(
+          { error: "Authentication required." },
+          { status: 401 },
+        ),
+      );
+    }
+
     return redirectWithCookies(
-      createLoginUrl(request, "session-expired"),
+      buildLoginRedirectUrl(request, adminHost, "session-expired"),
       response,
     );
   }
@@ -91,35 +227,26 @@ export async function proxy(request: NextRequest) {
     .maybeSingle();
 
   if (profileError || profile?.role !== "admin") {
+    if (isAdminApi) {
+      return withNoIndex(
+        NextResponse.json(
+          { error: "Administrator privileges required." },
+          { status: 403 },
+        ),
+      );
+    }
+
     return redirectWithCookies(
-      createLoginUrl(request, "forbidden"),
+      buildLoginRedirectUrl(request, adminHost, "forbidden"),
       response,
     );
   }
 
-  return response;
-}
-
-function createLoginUrl(request: NextRequest, error: string) {
-  const url = request.nextUrl.clone();
-  url.pathname = LOGIN_PATH;
-  url.search = "";
-  url.searchParams.set("error", error);
-  return url;
-}
-
-function redirectToLogin(request: NextRequest, error: string) {
-  return NextResponse.redirect(createLoginUrl(request, error));
-}
-
-function redirectWithCookies(url: URL, source: NextResponse) {
-  const redirectResponse = NextResponse.redirect(url);
-  source.cookies.getAll().forEach((cookie) => {
-    redirectResponse.cookies.set(cookie);
-  });
-  return redirectResponse;
+  return withNoIndex(response);
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: [
+    "/((?!_next/static|_next/image|favicon\\.ico|icon\\.svg|images/|robots\\.txt|sitemap\\.xml).*)",
+  ],
 };

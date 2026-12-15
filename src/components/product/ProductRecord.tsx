@@ -1,10 +1,20 @@
 import { type CatalogueProduct } from "@/content/catalogue";
+import { siteConfig } from "@/config/site";
+import type { StorefrontBusinessSettings } from "@/lib/data/storefront";
 
-export function ProductRecord({ product }: { product: CatalogueProduct }) {
+export function ProductRecord({
+  product,
+  settings,
+}: {
+  product: CatalogueProduct;
+  settings?: StorefrontBusinessSettings;
+}) {
   const hasIngredients = Boolean(
     product.ingredients && product.ingredients.length > 0,
   );
   const hasUsage = Boolean(product.usageInstructions?.trim());
+  const phoneDisplay = settings?.phoneDisplay ?? siteConfig.contact.phone.display;
+  const phoneHref = settings?.phoneHref ?? siteConfig.contact.phone.href;
 
   if (!hasIngredients && !hasUsage) {
     return (
@@ -24,10 +34,10 @@ export function ProductRecord({ product }: { product: CatalogueProduct }) {
               Complete ingredients, directions for use, net quantity, and batch
               details are printed on the physical {product.name} pack. Contact{" "}
               <a
-                href="tel:+919848878029"
+                href={phoneHref}
                 className="font-medium text-forest underline decoration-gold underline-offset-4"
               >
-                +91 98488 78029
+                {phoneDisplay}
               </a>{" "}
               or message us on WhatsApp if you would like current label photos
               before ordering.

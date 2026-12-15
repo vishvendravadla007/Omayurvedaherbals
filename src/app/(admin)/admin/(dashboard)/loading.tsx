@@ -1,10 +1,5 @@
 import { Skeleton } from "@/components/shadcn/skeleton";
 
-/**
- * Layout-matched placeholder while the protected dashboard resolves the
- * session and any future data. Keeps the first paint calm instead of flashing
- * an empty page.
- */
 export default function AdminDashboardLoading() {
   return (
     <div className="space-y-8" aria-busy="true" aria-live="polite">
@@ -12,29 +7,29 @@ export default function AdminDashboardLoading() {
 
       <div className="space-y-3">
         <Skeleton className="h-3 w-36" />
-        <Skeleton className="h-12 w-64 max-w-full" />
+        <Skeleton className="h-10 w-64 max-w-full" />
         <Skeleton className="h-4 w-full max-w-md" />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {[0, 1, 2].map((item) => (
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+        {[0, 1, 2, 3, 4].map((item) => (
           <div
             key={item}
-            className="space-y-4 rounded-2xl border border-border/80 bg-card p-6"
+            className="space-y-3 rounded-2xl border border-forest/10 bg-white p-5"
           >
             <div className="flex items-center justify-between">
-              <Skeleton className="size-10 rounded-full" />
-              <Skeleton className="h-5 w-24 rounded-full" />
+              <Skeleton className="h-3 w-24" />
+              <Skeleton className="size-9 rounded-xl" />
             </div>
-            <Skeleton className="h-6 w-44 max-w-full" />
+            <Skeleton className="h-8 w-16" />
             <Skeleton className="h-3 w-full" />
           </div>
         ))}
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
-        <Skeleton className="h-80 rounded-2xl" />
-        <Skeleton className="h-80 rounded-2xl" />
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Skeleton className="h-72 rounded-2xl" />
+        <Skeleton className="h-72 rounded-2xl" />
       </div>
     </div>
   );

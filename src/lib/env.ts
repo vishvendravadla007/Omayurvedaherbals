@@ -14,6 +14,9 @@ const serverEnvSchema = z.object({
   CLOUDINARY_API_KEY: optionalSecret,
   CLOUDINARY_API_SECRET: optionalSecret,
   CLOUDINARY_UPLOAD_FOLDER: optionalSecret,
+  ADMIN_HOSTNAME: optionalSecret,
+  RESEND_API_KEY: optionalSecret,
+  CONTACT_FORM_TO_EMAIL: optionalSecret,
 });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;
@@ -32,6 +35,9 @@ export function getServerEnv(): ServerEnv {
       CLOUDINARY_API_KEY: process.env.CLOUDINARY_API_KEY,
       CLOUDINARY_API_SECRET: process.env.CLOUDINARY_API_SECRET,
       CLOUDINARY_UPLOAD_FOLDER: process.env.CLOUDINARY_UPLOAD_FOLDER,
+      ADMIN_HOSTNAME: process.env.ADMIN_HOSTNAME,
+      RESEND_API_KEY: process.env.RESEND_API_KEY,
+      CONTACT_FORM_TO_EMAIL: process.env.CONTACT_FORM_TO_EMAIL,
     });
   }
 

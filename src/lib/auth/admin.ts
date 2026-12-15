@@ -80,3 +80,15 @@ export async function requireAdmin() {
       redirect("/admin/login");
   }
 }
+
+/**
+ * Throws an authorization error instead of redirecting, for Server Actions
+ * and API Route Handlers where a redirect would mask structured error responses.
+ */
+export async function requireAdminOrThrow() {
+  const session = await getAdminSession();
+  if (session.status !== "authenticated") {
+    throw new Error("Administrator authentication required.");
+  }
+  return session;
+}

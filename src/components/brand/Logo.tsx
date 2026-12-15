@@ -11,6 +11,8 @@ type LogoProps = {
   linked?: boolean;
   priority?: boolean;
   showWordmark?: boolean;
+  src?: string;
+  alt?: string;
 };
 
 const imageHeights = {
@@ -26,13 +28,17 @@ export function Logo({
   linked = true,
   priority = false,
   showWordmark = true,
+  src,
+  alt,
 }: LogoProps) {
   const { logo } = siteConfig.brand;
+  const resolvedSrc = src || logo.src;
+  const resolvedAlt = alt || logo.alt;
 
   const image = (
     <Image
-      src={logo.src}
-      alt={logo.alt}
+      src={resolvedSrc}
+      alt={resolvedAlt}
       width={logo.width}
       height={logo.height}
       priority={priority}

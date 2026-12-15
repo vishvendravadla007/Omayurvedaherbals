@@ -5,6 +5,7 @@ import {
   catalogueContent,
   formatPrice,
   getCategoryName,
+  type CatalogueCategory,
   type CatalogueProduct,
 } from "@/content/catalogue";
 import { cn } from "@/lib/utils";
@@ -15,22 +16,36 @@ const { browser } = catalogueContent;
 
 type CatalogueCardProps = {
   product: CatalogueProduct;
+  categories?: CatalogueCategory[];
+  whatsappNumber?: string;
+  businessName?: string;
   priority?: boolean;
   className?: string;
 };
 
 /**
  * Commercial product card: consistent 4:5 photo container, readable title,
- * format & pack subtitle, verified price in INR, concise description, and
+ * regular & active promotional pricing in INR, availability state, and
  * direct WhatsApp order + View Details actions.
  */
 export function CatalogueCard({
   product,
+  categories,
+  whatsappNumber,
+  businessName,
   priority = false,
   className,
 }: CatalogueCardProps) {
   const href = `/products/${product.slug}`;
-  const formattedPrice = formatPrice(product.price);
+  const hasPromo =
+    typeof product.promotionalPrice === "number" &&
+    product.price > 0 &&
+    product.promotionalPrice > 0 &&
+    product.promotionalPrice < product.price;
+  const effectivePrice = hasPromo ? product.promotionalPrice! : product.price;
+  const formattedEffective = formatPrice(effectivePrice);
+  const formattedRegular = formatPrice(product.price);
+  const isOutOfStock = product.availability === "out_of_stock";
 
   return (
     <article
@@ -45,11 +60,21 @@ export function CatalogueCard({
         className="relative block aspect-[4/5] w-full overflow-hidden border-b border-forest/10 bg-sage-light"
       >
         <StudyArtwork product={product} priority={priority} />
+        {isOutOfStock ? (
+          <span className="absolute left-3 top-3 rounded-md bg-ink/85 px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-wider text-white">
+            Out of Stock
+          </span>
+        ) : hasPromo && product.offerBadge ? (
+          <span className="absolute left-3 top-3 rounded-md bg-[#355B43] px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-wider text-[#F4E7C3]">
+            {product.offerBadge}
+          </span>
+        ) : null}
       </Link>
 
       <div className="flex flex-1 flex-col p-4 sm:p-5">
         <p className="text-xs font-medium text-gold-dark">
-          {getCategoryName(product.categoryId)} · {product.pack}
+          {product.categoryName ?? getCategoryName(product.categoryId, categories)} ·{" "}
+          {product.pack}
         </p>
 
         <h3 className="mt-1 font-display text-lg font-medium leading-snug text-forest-deep">
@@ -58,28 +83,43 @@ export function CatalogueCard({
           </Link>
         </h3>
 
-        <p className="mt-1.5 font-display text-lg font-semibold text-forest">
-          <span className="sr-only">Price: </span>
-          {formattedPrice}
-          <span className="ml-1 font-sans text-xs font-normal text-ink-muted">
-            INR
-          </span>
-        </p>
+        <div className="mt-1.5 flex flex-wrap items-baseline gap-2">
+          <p className="font-display text-lg font-semibold text-forest">
+            <span className="sr-only">Price: </span>
+            {formattedEffective}
+            <span className="ml-1 font-sans text-xs font-normal text-ink-muted">
+              INR
+            </span>
+          </p>
+          {hasPromo ? (
+            <p className="text-xs text-ink-muted line-through tabular-nums">
+              {formattedRegular}
+            </p>
+          ) : null}
+        </div>
 
         <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-ink-muted">
           {product.summary}
         </p>
 
         <div className="mt-4 flex flex-col gap-2 border-t border-forest/10 pt-3.5">
-          <WhatsAppButton
-            productName={product.name}
-            price={formattedPrice}
-            label={browser.cardOrderLabel}
-            ariaLabel={`${browser.cardOrderLabel}: ${product.name}`}
-            variant="forest"
-            size="sm"
-            className="w-full"
-          />
+          {isOutOfStock ? (
+            <span className="inline-flex min-h-9 w-full items-center justify-center rounded-md border border-border bg-cream px-3 text-xs font-medium text-ink-muted">
+              Currently Out of Stock
+            </span>
+          ) : (
+            <WhatsAppButton
+              productName={product.name}
+              price={formattedEffective}
+              whatsappNumber={whatsappNumber}
+              businessName={businessName}
+              label={browser.cardOrderLabel}
+              ariaLabel={`${browser.cardOrderLabel}: ${product.name}`}
+              variant="forest"
+              size="sm"
+              className="w-full"
+            />
+          )}
           <Link
             href={href}
             className="inline-flex min-h-9 w-full items-center justify-center rounded-md border border-forest/25 bg-white px-3 text-xs font-medium text-forest transition-colors hover:border-forest hover:bg-cream-deep"

@@ -1,5 +1,9 @@
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
-import { ButtonLink, type ButtonSize, type ButtonVariant } from "@/components/ui/Button";
+import {
+  ButtonLink,
+  type ButtonSize,
+  type ButtonVariant,
+} from "@/components/ui/Button";
 import { getWhatsAppEnquiryLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
@@ -7,6 +11,8 @@ type WhatsAppButtonProps = {
   productName?: string;
   price?: string;
   context?: string;
+  whatsappNumber?: string;
+  businessName?: string;
   label?: string;
   ariaLabel?: string;
   variant?: ButtonVariant;
@@ -19,6 +25,8 @@ export function WhatsAppButton({
   productName,
   price,
   context,
+  whatsappNumber,
+  businessName,
   label = "Order on WhatsApp",
   ariaLabel,
   variant = "whatsapp",
@@ -30,6 +38,8 @@ export function WhatsAppButton({
     productName,
     price,
     context,
+    whatsappNumber,
+    businessName,
   });
 
   return (

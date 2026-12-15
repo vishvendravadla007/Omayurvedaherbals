@@ -2,22 +2,33 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { CatalogueBrowser } from "@/components/catalogue/CatalogueBrowser";
+import { OffersBanner } from "@/components/home/OffersBanner";
 import { catalogueContent } from "@/content/catalogue";
+import {
+  getStorefrontBusinessSettings,
+  getStorefrontCatalogue,
+} from "@/lib/data/storefront";
 
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "Browse all eleven OM AYURVEDA HERBALS products across capsules, tablets, oils and roll-ons, syrups, and powders and blends. Order directly on WhatsApp.",
+    "Browse OM AYURVEDA HERBALS products across capsules, tablets, oils and roll-ons, syrups, and powders and blends. Order directly on WhatsApp.",
   alternates: {
     canonical: "/products",
   },
 };
 
-export default function ProductsPage() {
+export default async function ProductsPage() {
   const { hero } = catalogueContent;
+  const [catalogue, settings] = await Promise.all([
+    getStorefrontCatalogue(),
+    getStorefrontBusinessSettings(),
+  ]);
 
   return (
     <>
+      <OffersBanner offers={catalogue.activeOffers} />
+
       <section
         aria-labelledby="products-heading"
         className="border-b border-forest/10 bg-cream-deep py-10 sm:py-12"
@@ -53,7 +64,12 @@ export default function ProductsPage() {
               </div>
             }
           >
-            <CatalogueBrowser />
+            <CatalogueBrowser
+              categories={catalogue.categories}
+              products={catalogue.products}
+              whatsappNumber={settings.whatsappNumber}
+              businessName={settings.businessName}
+            />
           </Suspense>
         </div>
       </section>

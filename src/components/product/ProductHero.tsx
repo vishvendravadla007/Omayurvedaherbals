@@ -9,14 +9,36 @@ import {
   catalogueContent,
   formatPrice,
   getCategoryName,
+  type CatalogueCategory,
   type CatalogueProduct,
 } from "@/content/catalogue";
+import type { StorefrontBusinessSettings } from "@/lib/data/storefront";
 
 const { detail } = catalogueContent;
 
-export function ProductHero({ product }: { product: CatalogueProduct }) {
-  const category = getCategoryName(product.categoryId);
-  const formattedPrice = formatPrice(product.price);
+export function ProductHero({
+  product,
+  categories,
+  settings,
+}: {
+  product: CatalogueProduct;
+  categories?: CatalogueCategory[];
+  settings?: StorefrontBusinessSettings;
+}) {
+  const category =
+    product.categoryName ?? getCategoryName(product.categoryId, categories);
+  const hasPromo =
+    typeof product.promotionalPrice === "number" &&
+    product.price > 0 &&
+    product.promotionalPrice > 0 &&
+    product.promotionalPrice < product.price;
+  const effectivePrice = hasPromo ? product.promotionalPrice! : product.price;
+  const formattedEffective = formatPrice(effectivePrice);
+  const formattedRegular = formatPrice(product.price);
+  const isOutOfStock = product.availability === "out_of_stock";
+
+  const phoneDisplay = settings?.phoneDisplay ?? siteConfig.contact.phone.display;
+  const phoneHref = settings?.phoneHref ?? siteConfig.contact.phone.href;
 
   const specs = [
     { label: "Category", value: category },
@@ -62,9 +84,21 @@ export function ProductHero({ product }: { product: CatalogueProduct }) {
 
           <div className="space-y-5">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-gold-dark">
-                {category} · {product.format}
-              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="text-xs font-semibold uppercase tracking-wider text-gold-dark">
+                  {category} · {product.format}
+                </p>
+                {hasPromo && product.offerBadge ? (
+                  <span className="rounded bg-[#355B43] px-2 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-wider text-[#F4E7C3]">
+                    {product.offerBadge}
+                  </span>
+                ) : null}
+                {isOutOfStock ? (
+                  <span className="rounded bg-ink/85 px-2 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-wider text-white">
+                    Out of Stock
+                  </span>
+                ) : null}
+              </div>
               <h1
                 id="product-heading"
                 className="mt-1.5 text-display-sm text-forest-deep"
@@ -74,22 +108,29 @@ export function ProductHero({ product }: { product: CatalogueProduct }) {
             </div>
 
             <div className="border-y border-forest/12 py-4">
-              <div className="flex flex-wrap items-baseline gap-2.5">
+              <div className="flex flex-wrap items-baseline gap-3">
                 <p className="font-display text-3xl font-semibold text-forest">
                   <span className="sr-only">Price: </span>
-                  {formattedPrice}
+                  {formattedEffective}
                 </p>
+                {hasPromo ? (
+                  <p className="font-display text-lg text-ink-muted line-through tabular-nums">
+                    {formattedRegular}
+                  </p>
+                ) : null}
                 <span className="text-xs font-medium uppercase tracking-wider text-ink-muted">
                   INR
                 </span>
               </div>
               <p className="mt-1 text-xs text-ink-muted">
-                Order directly via WhatsApp or phone for current batch availability and shipping details.
+                {isOutOfStock
+                  ? "This formulation is currently out of stock. Contact us by phone for expected restock timing."
+                  : "Order directly via WhatsApp or phone for current batch availability and shipping details."}
               </p>
             </div>
 
             <p className="text-[0.9375rem] leading-relaxed text-ink sm:text-base">
-              {product.summary}
+              {product.description || product.summary}
             </p>
 
             <dl className="grid grid-cols-3 gap-3">
@@ -107,26 +148,36 @@ export function ProductHero({ product }: { product: CatalogueProduct }) {
             </dl>
 
             <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">
-              <WhatsAppButton
-                productName={product.name}
-                price={formattedPrice}
-                label={detail.whatsappLabel}
-                ariaLabel={`${detail.whatsappLabel} for ${product.name}`}
-                variant="forest"
-                size="lg"
-              />
+              {isOutOfStock ? (
+                <span className="inline-flex min-h-11 items-center justify-center rounded-md border border-border bg-cream-deep px-6 text-sm font-medium text-ink-muted">
+                  Currently Out of Stock
+                </span>
+              ) : (
+                <WhatsAppButton
+                  productName={product.name}
+                  price={formattedEffective}
+                  whatsappNumber={settings?.whatsappNumber}
+                  businessName={settings?.businessName}
+                  label={detail.whatsappLabel}
+                  ariaLabel={`${detail.whatsappLabel} for ${product.name}`}
+                  variant="forest"
+                  size="lg"
+                />
+              )}
               <ButtonLink
-                href={siteConfig.contact.phone.href}
+                href={phoneHref}
                 variant="outline"
                 size="lg"
                 icon={<Phone className="size-4" />}
               >
-                Call {siteConfig.contact.phone.display}
+                Call {phoneDisplay}
               </ButtonLink>
             </div>
 
             <p className="text-xs leading-relaxed text-ink-muted">
-              Please inspect the printed label on the physical packaging for batch details and consult a qualified practitioner before use if you have a medical condition.
+              Please inspect the printed label on the physical packaging for batch
+              details and consult a qualified practitioner before use if you have a
+              medical condition.
             </p>
           </div>
         </div>

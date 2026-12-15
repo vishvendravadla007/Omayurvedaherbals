@@ -61,9 +61,15 @@ export const productFormSchema = z
       .max(10000000, "Price is too large."),
     discountedPrice: z
       .number({ message: "Enter a valid discounted price." })
-      .min(0, "Discounted price cannot be negative.")
+      .gt(0, "Discounted price must be greater than zero.")
       .max(10000000, "Discounted price is too large.")
       .nullable(),
+    primaryImageUrl: z
+      .string()
+      .trim()
+      .max(500, "Image path must be 500 characters or fewer.")
+      .nullable()
+      .optional(),
     images: z
       .array(productImageSchema)
       .max(8, "A product can have up to 8 images.")
@@ -94,6 +100,7 @@ export const productFormSchema = z
     availability: z
       .enum(["in_stock", "out_of_stock", "preorder"])
       .default("in_stock"),
+    sortOrder: z.number().int().min(0).default(0),
     isFeatured: z.boolean().default(false),
     isPublished: z.boolean().default(false),
     seoTitle: z
@@ -108,15 +115,21 @@ export const productFormSchema = z
       .default(""),
   })
   .superRefine((value, context) => {
-    if (
-      value.discountedPrice !== null &&
-      value.discountedPrice >= value.price
-    ) {
-      context.addIssue({
-        code: "custom",
-        path: ["discountedPrice"],
-        message: "Discounted price must be lower than the regular price.",
-      });
+    if (value.discountedPrice !== null) {
+      if (value.price <= 0) {
+        context.addIssue({
+          code: "custom",
+          path: ["discountedPrice"],
+          message:
+            "Enter a valid regular price greater than zero before setting a discounted price.",
+        });
+      } else if (value.discountedPrice >= value.price) {
+        context.addIssue({
+          code: "custom",
+          path: ["discountedPrice"],
+          message: "Discounted price must be lower than the regular price.",
+        });
+      }
     }
 
     const primaryImages = value.images.filter((image) => image.isPrimary);
@@ -131,3 +144,12 @@ export const productFormSchema = z
 
 export type ProductFormInput = z.input<typeof productFormSchema>;
 export type ProductFormValues = z.output<typeof productFormSchema>;
+
+export function toSlug(input: string): string {
+  return input
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 140);
+}

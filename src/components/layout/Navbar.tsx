@@ -12,11 +12,23 @@ import { isActiveRoute, mainNavigation } from "@/config/navigation";
 import { getWhatsAppEnquiryLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
+type NavbarProps = {
+  businessName?: string;
+  logoUrl?: string;
+  whatsappNumber?: string;
+  phoneDisplay?: string;
+};
+
 /**
  * Clean commercial sticky header: OM AYURVEDA HERBALS logo, core navigation
  * links, and direct WhatsApp ordering trigger (no member/franchise logins).
  */
-export function Navbar() {
+export function Navbar({
+  businessName,
+  logoUrl,
+  whatsappNumber,
+  phoneDisplay = "+91 98488 78029",
+}: NavbarProps = {}) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -25,6 +37,8 @@ export function Navbar() {
 
   const whatsapp = getWhatsAppEnquiryLink({
     context: "your Ayurvedic and herbal products",
+    whatsappNumber,
+    businessName,
   });
 
   useEffect(() => {
@@ -80,7 +94,7 @@ export function Navbar() {
       )}
     >
       <div className="container-site flex h-16 items-center justify-between gap-4 sm:h-[4.5rem]">
-        <Logo size="sm" priority />
+        <Logo size="sm" priority src={logoUrl} alt={businessName} />
 
         <nav
           aria-label="Primary navigation"
@@ -188,7 +202,7 @@ export function Navbar() {
               Order on WhatsApp
             </ButtonLink>
             <p className="text-center text-xs text-ink-muted">
-              Direct WhatsApp orders &amp; product enquiries: +91 98488 78029
+              Direct WhatsApp orders &amp; product enquiries: {phoneDisplay}
             </p>
           </div>
         </div>

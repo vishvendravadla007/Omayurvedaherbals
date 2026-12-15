@@ -3,7 +3,10 @@ import { ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 
 import { ContactForm } from "@/components/contact/ContactForm";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
-import { siteConfig } from "@/config/site";
+import {
+  getStorefrontBusinessSettings,
+  getStorefrontCatalogue,
+} from "@/lib/data/storefront";
 
 export const metadata: Metadata = {
   title: {
@@ -16,7 +19,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const [settings, catalogue] = await Promise.all([
+    getStorefrontBusinessSettings(),
+    getStorefrontCatalogue(),
+  ]);
+
   return (
     <>
       <section className="border-b border-forest/10 bg-cream-deep py-10 sm:py-12">
@@ -25,7 +33,7 @@ export default function ContactPage() {
             Contact Us
           </p>
           <h1 className="mt-1.5 max-w-2xl text-display-md text-forest-deep">
-            Get in Touch with OM AYURVEDA HERBALS
+            Get in Touch with {settings.businessName}
           </h1>
           <p className="mt-2.5 max-w-xl text-[0.9375rem] leading-relaxed text-ink-muted sm:text-base">
             Reach us directly by phone, email, or WhatsApp for product orders,
@@ -45,10 +53,10 @@ export default function ContactPage() {
                 id="contact-form-heading"
                 className="font-display text-2xl text-forest-deep"
               >
-                {siteConfig.name}
+                {settings.businessName}
               </h2>
               <p className="mt-1.5 text-sm text-ink-muted">
-                Order directly on WhatsApp or contact our office in Nizamabad.
+                Order directly on WhatsApp or contact our office.
               </p>
 
               <ul className="mt-5 divide-y divide-forest/10 border-t border-forest/10">
@@ -63,10 +71,10 @@ export default function ContactPage() {
                       Phone
                     </p>
                     <a
-                      href={siteConfig.contact.phone.href}
+                      href={settings.phoneHref}
                       className="mt-0.5 block text-sm font-medium text-forest-deep hover:text-forest hover:underline"
                     >
-                      {siteConfig.contact.phone.display}
+                      {settings.phoneDisplay}
                     </a>
                   </div>
                 </li>
@@ -82,10 +90,10 @@ export default function ContactPage() {
                       Email
                     </p>
                     <a
-                      href={siteConfig.contact.email.href}
+                      href={settings.emailHref}
                       className="mt-0.5 block text-sm font-medium text-forest-deep hover:text-forest hover:underline"
                     >
-                      {siteConfig.contact.email.display}
+                      {settings.email}
                     </a>
                   </div>
                 </li>
@@ -101,14 +109,14 @@ export default function ContactPage() {
                       Business Address
                     </p>
                     <address className="mt-0.5 not-italic text-sm leading-relaxed text-ink">
-                      {siteConfig.contact.address.lines.map((line, index) => (
+                      {settings.addressLines.map((line, index) => (
                         <span key={index} className="block">
                           {line}
                         </span>
                       ))}
                     </address>
                     <a
-                      href={siteConfig.contact.address.mapsUrl}
+                      href={settings.mapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-forest underline decoration-gold underline-offset-4 hover:text-forest-deep"
@@ -124,6 +132,8 @@ export default function ContactPage() {
                 <WhatsAppButton
                   label="Order or Enquire on WhatsApp"
                   context="your Ayurvedic and herbal products"
+                  whatsappNumber={settings.whatsappNumber}
+                  businessName={settings.businessName}
                   variant="forest"
                   size="lg"
                   className="w-full"
@@ -137,11 +147,16 @@ export default function ContactPage() {
               Send an Enquiry on WhatsApp
             </h2>
             <p className="mt-1.5 text-sm text-ink-muted">
-              Fill in your details below to send a prepared order or product
-              enquiry directly to our WhatsApp (+91 98488 78029).
+              Fill in your details below to save your enquiry and open a
+              prepared WhatsApp message ({settings.phoneDisplay}).
             </p>
             <div className="mt-6">
-              <ContactForm />
+              <ContactForm
+                products={catalogue.products}
+                whatsappNumber={settings.whatsappNumber}
+                phoneDisplay={settings.phoneDisplay}
+                businessName={settings.businessName}
+              />
             </div>
           </div>
         </div>

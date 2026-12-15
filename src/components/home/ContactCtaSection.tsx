@@ -4,9 +4,20 @@ import Link from "next/link";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { siteConfig } from "@/config/site";
 import { homeContent } from "@/content/home";
+import type { StorefrontBusinessSettings } from "@/lib/data/storefront";
 
-export function ContactCtaSection() {
+export function ContactCtaSection({
+  settings,
+}: {
+  settings?: StorefrontBusinessSettings;
+}) {
   const { cta } = homeContent;
+  const businessName = settings?.businessName ?? siteConfig.name;
+  const address = settings?.address ?? siteConfig.contact.address.display;
+  const phoneDisplay = settings?.phoneDisplay ?? siteConfig.contact.phone.display;
+  const phoneHref = settings?.phoneHref ?? siteConfig.contact.phone.href;
+  const email = settings?.email ?? siteConfig.contact.email.display;
+  const emailHref = settings?.emailHref ?? siteConfig.contact.email.href;
 
   return (
     <section
@@ -34,6 +45,8 @@ export function ContactCtaSection() {
                 <WhatsAppButton
                   label="Order on WhatsApp"
                   context="your Ayurvedic and herbal products"
+                  whatsappNumber={settings?.whatsappNumber}
+                  businessName={businessName}
                   variant="forest"
                   size="lg"
                 />
@@ -48,28 +61,28 @@ export function ContactCtaSection() {
 
             <div className="space-y-3.5 rounded-lg border border-forest/10 bg-cream p-5 text-sm">
               <p className="font-display text-base font-medium text-forest-deep">
-                {siteConfig.name}
+                {businessName}
               </p>
               <p className="flex items-start gap-2.5 text-ink-muted">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-forest" aria-hidden="true" />
-                <span>{siteConfig.contact.address.display}</span>
+                <span>{address}</span>
               </p>
               <p className="flex items-center gap-2.5">
                 <Phone className="size-4 shrink-0 text-forest" aria-hidden="true" />
                 <a
-                  href={siteConfig.contact.phone.href}
+                  href={phoneHref}
                   className="font-medium text-forest-deep hover:text-forest"
                 >
-                  {siteConfig.contact.phone.display}
+                  {phoneDisplay}
                 </a>
               </p>
               <p className="flex items-center gap-2.5">
                 <Mail className="size-4 shrink-0 text-forest" aria-hidden="true" />
                 <a
-                  href={siteConfig.contact.email.href}
+                  href={emailHref}
                   className="font-medium text-forest-deep hover:text-forest"
                 >
-                  {siteConfig.contact.email.display}
+                  {email}
                 </a>
               </p>
             </div>

@@ -2,13 +2,27 @@ import { CatalogueCard } from "@/components/catalogue/CatalogueCard";
 import {
   catalogueContent,
   getRelatedProducts,
+  type CatalogueCategory,
   type CatalogueProduct,
 } from "@/content/catalogue";
+import type { StorefrontBusinessSettings } from "@/lib/data/storefront";
 
 const { detail } = catalogueContent;
 
-export function RelatedStudies({ product }: { product: CatalogueProduct }) {
-  const related = getRelatedProducts(product, 3);
+export function RelatedStudies({
+  product,
+  products,
+  categories,
+  settings,
+}: {
+  product: CatalogueProduct;
+  products?: CatalogueProduct[];
+  categories?: CatalogueCategory[];
+  settings?: StorefrontBusinessSettings;
+}) {
+  const related = getRelatedProducts(product, 3, products);
+
+  if (related.length === 0) return null;
 
   return (
     <section
@@ -30,7 +44,13 @@ export function RelatedStudies({ product }: { product: CatalogueProduct }) {
 
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((relatedProduct) => (
-            <CatalogueCard key={relatedProduct.id} product={relatedProduct} />
+            <CatalogueCard
+              key={relatedProduct.id}
+              product={relatedProduct}
+              categories={categories}
+              whatsappNumber={settings?.whatsappNumber}
+              businessName={settings?.businessName}
+            />
           ))}
         </div>
       </div>

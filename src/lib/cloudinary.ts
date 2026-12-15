@@ -43,14 +43,38 @@ function configure() {
   return config;
 }
 
+function hasValidImageMagicBytes(buffer: Buffer, mimeType: string): boolean {
+  if (buffer.length < 12) return false;
+  if (mimeType === "image/jpeg") {
+    return buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
+  }
+  if (mimeType === "image/png") {
+    return (
+      buffer[0] === 0x89 &&
+      buffer[1] === 0x50 &&
+      buffer[2] === 0x4e &&
+      buffer[3] === 0x47
+    );
+  }
+  if (mimeType === "image/webp") {
+    return (
+      buffer.toString("ascii", 0, 4) === "RIFF" &&
+      buffer.toString("ascii", 8, 12) === "WEBP"
+    );
+  }
+  if (mimeType === "image/avif") {
+    return buffer.toString("ascii", 4, 8) === "ftyp";
+  }
+  return false;
+}
+
 /**
- * Upload a product photograph from a Server Action. The image is capped at
- * 1600 × 2000 px and stored in the configured Cloudinary folder. The public
- * ID and secure URL are persisted in `product_images`.
+ * Upload a verified image from an authenticated Server Action or Route Handler.
+ * Capped at 1600 × 2000 px and stored in the configured Cloudinary folder.
  */
 export async function uploadProductImage(
   file: File,
-  options: { productSlug?: string } = {},
+  options: { productSlug?: string; scope?: "products" | "offers" | "brand" } = {},
 ): Promise<CloudinaryImage> {
   const config = configure();
 
@@ -58,14 +82,23 @@ export async function uploadProductImage(
     throw new Error("Upload a JPEG, PNG, WebP or AVIF image.");
   }
 
-  if (file.size > MAX_IMAGE_BYTES) {
+  if (file.size <= 0 || file.size > MAX_IMAGE_BYTES) {
     throw new Error("Images must be 10 MB or smaller.");
   }
 
   const buffer = Buffer.from(await file.arrayBuffer());
-  const folder = options.productSlug
-    ? `${config.folder}/${options.productSlug}`
-    : config.folder;
+  if (!hasValidImageMagicBytes(buffer, file.type)) {
+    throw new Error("File contents do not match the declared image format.");
+  }
+
+  const safeSlug = options.productSlug?.replace(/[^a-z0-9-_]/gi, "") ?? "";
+  const baseFolder =
+    options.scope === "offers"
+      ? "omayurveda/offers"
+      : options.scope === "brand"
+        ? "omayurveda/brand"
+        : config.folder;
+  const folder = safeSlug ? `${baseFolder}/${safeSlug}` : baseFolder;
 
   const result = await new Promise<UploadApiResponse>((resolve, reject) => {
     const upload = cloudinary.uploader.upload_stream(

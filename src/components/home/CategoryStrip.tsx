@@ -1,12 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { catalogueContent } from "@/content/catalogue";
+import {
+  catalogueContent,
+  type CatalogueCategory,
+  type CatalogueProduct,
+} from "@/content/catalogue";
 import { homeContent } from "@/content/home";
 
-export function CategoryStrip() {
-  const { categories, products } = catalogueContent;
-
+export function CategoryStrip({
+  categories = catalogueContent.categories,
+  products = catalogueContent.products,
+}: {
+  categories?: CatalogueCategory[];
+  products?: CatalogueProduct[];
+}) {
   const counts = products.reduce<Record<string, number>>((acc, product) => {
     acc[product.categoryId] = (acc[product.categoryId] ?? 0) + 1;
     return acc;
@@ -34,7 +42,7 @@ export function CategoryStrip() {
             href="/products"
             className="text-sm font-medium text-forest underline decoration-gold underline-offset-4 hover:text-forest-deep"
           >
-            See all 11 products
+            See all {products.length} products
           </Link>
         </div>
 

@@ -1,15 +1,51 @@
 import Link from "next/link";
 
 import { CatalogueCard } from "@/components/catalogue/CatalogueCard";
-import { getProductBySlug, type CatalogueProduct } from "@/content/catalogue";
+import {
+  catalogueContent,
+  getProductBySlug,
+  type CatalogueCategory,
+  type CatalogueProduct,
+} from "@/content/catalogue";
 import { homeContent } from "@/content/home";
+import type { HomepageCmsContent } from "@/lib/data/admin";
+import type { StorefrontBusinessSettings } from "@/lib/data/storefront";
 
-export function CollectionPreview() {
+export function CollectionPreview({
+  products = catalogueContent.products,
+  categories = catalogueContent.categories,
+  homepage,
+  settings,
+}: {
+  products?: CatalogueProduct[];
+  categories?: CatalogueCategory[];
+  homepage?: HomepageCmsContent;
+  settings?: StorefrontBusinessSettings;
+}) {
   const { collection } = homeContent;
 
-  const featured = collection.featuredSlugs
-    .map((slug) => getProductBySlug(slug))
-    .filter((product): product is CatalogueProduct => Boolean(product));
+  const pinnedIds = homepage?.featuredProductIds ?? [];
+  let featured: CatalogueProduct[] = [];
+
+  if (pinnedIds.length > 0) {
+    featured = pinnedIds
+      .map((id) => products.find((p) => p.id === id))
+      .filter((product): product is CatalogueProduct => Boolean(product));
+  }
+
+  if (featured.length === 0) {
+    featured = products.filter((p) => p.isFeatured);
+  }
+
+  if (featured.length === 0) {
+    featured = collection.featuredSlugs
+      .map((slug) => getProductBySlug(slug, products))
+      .filter((product): product is CatalogueProduct => Boolean(product));
+  }
+
+  if (featured.length === 0) {
+    featured = products.slice(0, 4);
+  }
 
   return (
     <section
@@ -42,10 +78,13 @@ export function CollectionPreview() {
         </div>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {featured.map((product, index) => (
+          {featured.slice(0, 8).map((product, index) => (
             <CatalogueCard
               key={product.id}
               product={product}
+              categories={categories}
+              whatsappNumber={settings?.whatsappNumber}
+              businessName={settings?.businessName}
               priority={index < 2}
             />
           ))}

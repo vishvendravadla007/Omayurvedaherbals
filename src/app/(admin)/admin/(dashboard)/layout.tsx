@@ -1,5 +1,8 @@
+import { headers } from "next/headers";
+
 import { AdminShell } from "@/components/admin/AdminShell";
 import { requireAdmin } from "@/lib/auth/admin";
+import { getPublicSiteOrigin, isAdminHostRequest, isLocalHostname, normalizeHostname } from "@/lib/domains";
 
 /**
  * Every route inside this group requires an authenticated administrator.
@@ -12,7 +15,21 @@ export default async function ProtectedAdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { profile } = await requireAdmin();
+  const [{ profile }, headerStore] = await Promise.all([
+    requireAdmin(),
+    headers(),
+  ]);
 
-  return <AdminShell profile={profile}>{children}</AdminShell>;
+  const host = headerStore.get("x-forwarded-host") ?? headerStore.get("host");
+  const isProdAdminHost =
+    isAdminHostRequest(host) && !isLocalHostname(normalizeHostname(host));
+
+  return (
+    <AdminShell
+      profile={profile}
+      publicSiteHref={isProdAdminHost ? getPublicSiteOrigin() : "/"}
+    >
+      {children}
+    </AdminShell>
+  );
 }

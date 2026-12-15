@@ -5,13 +5,31 @@ import { Logo } from "@/components/brand/Logo";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { footerNavigation } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
+import type { StorefrontBusinessSettings } from "@/lib/data/storefront";
 import { getWhatsAppEnquiryLink } from "@/lib/whatsapp";
 
 const year = new Date().getFullYear();
 
-export function Footer() {
+export function Footer({
+  settings,
+}: {
+  settings?: StorefrontBusinessSettings;
+}) {
+  const businessName = settings?.businessName ?? siteConfig.name;
+  const logoUrl = settings?.logoUrl ?? siteConfig.brand.logo.src;
+  const phoneDisplay = settings?.phoneDisplay ?? siteConfig.contact.phone.display;
+  const phoneHref = settings?.phoneHref ?? siteConfig.contact.phone.href;
+  const email = settings?.email ?? siteConfig.contact.email.display;
+  const emailHref = settings?.emailHref ?? siteConfig.contact.email.href;
+  const addressLines =
+    settings?.addressLines ?? siteConfig.contact.address.lines;
+  const mapsUrl = settings?.mapsUrl ?? siteConfig.contact.address.mapsUrl;
+  const socialLinks = settings?.socialLinks ?? siteConfig.social;
+
   const whatsapp = getWhatsAppEnquiryLink({
     context: "your Ayurvedic and herbal products",
+    whatsappNumber: settings?.whatsappNumber,
+    businessName,
   });
 
   return (
@@ -22,11 +40,26 @@ export function Footer() {
       <div className="container-site">
         <div className="grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.25fr_0.85fr_1.1fr] lg:gap-12">
           <div className="space-y-3.5">
-            <Logo tone="dark" size="md" />
+            <Logo tone="dark" size="md" src={logoUrl} alt={businessName} />
             <p className="max-w-xs text-sm leading-relaxed text-ink-muted">
               {siteConfig.tagline}. Presented in original packaging with clear
               pricing and direct WhatsApp ordering.
             </p>
+            {socialLinks.length > 0 ? (
+              <div className="flex flex-wrap gap-3 pt-1">
+                {socialLinks.map((social) => (
+                  <a
+                    key={social.href}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-semibold text-forest underline decoration-gold underline-offset-4 hover:text-forest-deep"
+                  >
+                    {social.label}
+                  </a>
+                ))}
+              </div>
+            ) : null}
           </div>
 
           <div className="grid grid-cols-2 gap-8">
@@ -79,12 +112,12 @@ export function Footer() {
                   aria-hidden="true"
                 />
                 <a
-                  href={siteConfig.contact.address.mapsUrl}
+                  href={mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="leading-relaxed transition-colors hover:text-forest"
                 >
-                  {siteConfig.contact.address.lines.map((line, index) => (
+                  {addressLines.map((line, index) => (
                     <span key={index} className="block">
                       {line}
                     </span>
@@ -99,10 +132,10 @@ export function Footer() {
                   aria-hidden="true"
                 />
                 <a
-                  href={siteConfig.contact.phone.href}
+                  href={phoneHref}
                   className="transition-colors hover:text-forest"
                 >
-                  {siteConfig.contact.phone.display}
+                  {phoneDisplay}
                 </a>
               </li>
 
@@ -113,10 +146,10 @@ export function Footer() {
                   aria-hidden="true"
                 />
                 <a
-                  href={siteConfig.contact.email.href}
+                  href={emailHref}
                   className="transition-colors hover:text-forest"
                 >
-                  {siteConfig.contact.email.display}
+                  {email}
                 </a>
               </li>
 
@@ -137,7 +170,7 @@ export function Footer() {
 
         <div className="flex flex-col gap-3 border-t border-forest/15 py-5 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {siteConfig.name}. All rights reserved.
+            © {year} {businessName}. All rights reserved.
           </p>
           <a
             href="#top"

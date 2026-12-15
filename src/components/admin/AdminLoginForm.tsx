@@ -18,7 +18,6 @@ import {
 } from "@/components/shadcn/form";
 import { Input } from "@/components/shadcn/input";
 import { Button } from "@/components/shadcn/button";
-import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { loginSchema, type LoginInput } from "@/lib/validations/auth";
 
 export function AdminLoginForm({ configured }: { configured: boolean }) {
@@ -46,17 +45,16 @@ export function AdminLoginForm({ configured }: { configured: boolean }) {
     setFormError(null);
 
     try {
-      const supabase = getSupabaseBrowserClient();
-      const { error } = await supabase.auth.signInWithPassword({
-        email: values.email,
-        password: values.password,
+      const response = await fetch("/api/admin/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
       });
+      const payload = (await response.json()) as { error?: string };
 
-      if (error) {
+      if (!response.ok) {
         const message =
-          error.message === "Invalid login credentials"
-            ? "Email or password is incorrect."
-            : "Sign-in could not be completed. Please try again.";
+          payload.error ?? "Sign-in could not be completed. Please try again.";
         setFormError(message);
         toast.error("Sign-in failed", { description: message });
         return;
@@ -120,7 +118,15 @@ export function AdminLoginForm({ configured }: { configured: boolean }) {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Password</FormLabel>
+              <div className="flex items-center justify-between gap-2">
+                <FormLabel>Password</FormLabel>
+                <Link
+                  href="/admin/forgot-password"
+                  className="text-xs font-medium text-forest-deep underline-offset-4 hover:underline"
+                >
+                  Forgot password?
+                </Link>
+              </div>
               <FormControl>
                 <Input
                   {...field}

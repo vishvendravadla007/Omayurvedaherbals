@@ -6,10 +6,15 @@ import { Search, X } from "lucide-react";
 
 import { CatalogueCard } from "@/components/catalogue/CatalogueCard";
 import { Button } from "@/components/ui/Button";
-import { catalogueContent, getCategoryName } from "@/content/catalogue";
+import {
+  catalogueContent,
+  getCategoryName,
+  type CatalogueCategory,
+  type CatalogueProduct,
+} from "@/content/catalogue";
 import { cn } from "@/lib/utils";
 
-const { browser, categories, products } = catalogueContent;
+const { browser } = catalogueContent;
 
 type FilterButtonProps = {
   label: string;
@@ -44,7 +49,17 @@ function FilterButton({ label, count, active, onClick }: FilterButtonProps) {
   );
 }
 
-export function CatalogueBrowser() {
+export function CatalogueBrowser({
+  categories = catalogueContent.categories,
+  products = catalogueContent.products,
+  whatsappNumber,
+  businessName,
+}: {
+  categories?: CatalogueCategory[];
+  products?: CatalogueProduct[];
+  whatsappNumber?: string;
+  businessName?: string;
+} = {}) {
   const searchParams = useSearchParams();
   const initialCategoryParam = searchParams.get("category") ?? "all";
   const isValidInitial =
@@ -64,7 +79,7 @@ export function CatalogueBrowser() {
     ) {
       setActiveCategory(param);
     }
-  }, [searchParams]);
+  }, [searchParams, categories]);
 
   const normalisedQuery = query.trim().toLowerCase();
 
@@ -75,7 +90,7 @@ export function CatalogueBrowser() {
       result[product.categoryId] = (result[product.categoryId] ?? 0) + 1;
     }
     return result;
-  }, []);
+  }, [categories, products]);
 
   const results = useMemo(() => {
     return products.filter((product) => {
@@ -89,17 +104,19 @@ export function CatalogueBrowser() {
         product.summary,
         product.format,
         product.pack,
-        getCategoryName(product.categoryId),
+        product.categoryName ?? getCategoryName(product.categoryId, categories),
       ]
         .join(" ")
         .toLowerCase();
 
       return haystack.includes(normalisedQuery);
     });
-  }, [activeCategory, normalisedQuery]);
+  }, [activeCategory, normalisedQuery, products, categories]);
 
   const activeCategoryLabel =
-    activeCategory === "all" ? browser.allLabel : getCategoryName(activeCategory);
+    activeCategory === "all"
+      ? browser.allLabel
+      : getCategoryName(activeCategory, categories);
   const resultLabel = `${results.length} ${
     results.length === 1 ? "product" : "products"
   } in ${activeCategoryLabel}`;
@@ -193,6 +210,9 @@ export function CatalogueBrowser() {
               <CatalogueCard
                 key={product.id}
                 product={product}
+                categories={categories}
+                whatsappNumber={whatsappNumber}
+                businessName={businessName}
                 priority={index < 3}
               />
             ))}

@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 
 import { GalleryMasonry } from "@/components/gallery/GalleryMasonry";
 import { ButtonLink } from "@/components/ui/Button";
-import { catalogueContent } from "@/content/catalogue";
+import { getStorefrontCatalogue } from "@/lib/data/storefront";
 
 export const metadata: Metadata = {
   title: "Product Gallery",
   description:
-    "View original front-of-pack product photographs for all eleven OM AYURVEDA HERBALS formulations.",
+    "View original front-of-pack product photographs for OM AYURVEDA HERBALS formulations.",
 };
 
-export default function GalleryPage() {
-  const { products } = catalogueContent;
+export default async function GalleryPage() {
+  const { products } = await getStorefrontCatalogue();
 
   return (
     <>

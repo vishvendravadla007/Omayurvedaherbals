@@ -1,9 +1,17 @@
 import Link from "next/link";
 
 import { homeContent } from "@/content/home";
+import type { HomepageCmsContent } from "@/lib/data/admin";
 
-export function BrandIntroSection() {
+export function BrandIntroSection({
+  homepage,
+}: {
+  homepage?: HomepageCmsContent;
+}) {
   const { about } = homeContent;
+  const eyebrow = homepage?.brandIntroEyebrow || about.eyebrow;
+  const title = homepage?.brandIntroTitle || about.title;
+  const body = homepage?.brandIntroBody || about.body;
 
   return (
     <section
@@ -13,16 +21,16 @@ export function BrandIntroSection() {
       <div className="container-site grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-12">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-gold-dark">
-            {about.eyebrow}
+            {eyebrow}
           </p>
           <h2
             id="brand-intro-heading"
             className="mt-1.5 max-w-lg text-display-sm text-forest-deep"
           >
-            {about.title}
+            {title}
           </h2>
           <p className="mt-3 max-w-lg text-[0.9375rem] leading-relaxed text-ink-muted">
-            {about.body}
+            {body}
           </p>
           <div className="mt-6">
             <Link

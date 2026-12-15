@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
+  Activity,
+  AlertTriangle,
   ArrowUpRight,
   CheckCircle2,
-  CircleDashed,
-  Cloud,
-  Database,
-  MessageCircle,
+  MessageSquareText,
   Package,
+  Percent,
+  Plus,
 } from "lucide-react";
 
 import { Badge } from "@/components/shadcn/badge";
+import { Button } from "@/components/shadcn/button";
 import {
   Card,
   CardContent,
@@ -19,228 +21,260 @@ import {
   CardTitle,
 } from "@/components/shadcn/card";
 import { requireAdmin } from "@/lib/auth/admin";
-import { isCloudinaryConfigured } from "@/lib/env";
-import { isSupabaseConfigured } from "@/lib/supabase/config";
-import { isWhatsAppConfigured } from "@/lib/whatsapp";
+import { getAdminOverviewData } from "@/lib/data/admin";
+import { getPublicSiteOrigin } from "@/lib/domains";
 
 export const metadata: Metadata = {
   title: "Overview",
 };
 
-const nextPhase = [
-  {
-    title: "Product management",
-    description:
-      "Create, edit, publish and archive products, with Cloudinary image uploads and validation.",
-    icon: Package,
-  },
-  {
-    title: "Categories & content",
-    description:
-      "Maintain categories, homepage and About copy, policies, testimonials and site settings.",
-    icon: Database,
-  },
-  {
-    title: "Enquiries",
-    description:
-      "Review contact-form and product enquiries, update their status and keep an activity log.",
-    icon: MessageCircle,
-  },
-];
+export const dynamic = "force-dynamic";
+
+function formatTimestamp(iso: string) {
+  return new Intl.DateTimeFormat("en-IN", {
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(new Date(iso));
+}
 
 export default async function AdminOverviewPage() {
   const { profile } = await requireAdmin();
+  const overview = await getAdminOverviewData();
+  const publicOrigin = getPublicSiteOrigin();
 
-  const readiness = [
+  const statCards = [
     {
-      label: "Supabase authentication",
-      description: "Session and role verification are active.",
-      ready: isSupabaseConfigured(),
-      icon: Database,
+      label: "Total Products",
+      value: overview.totalProducts,
+      detail: "Across all catalogue categories",
+      href: "/admin/products",
+      icon: Package,
+      accent: "bg-forest/10 text-forest-deep",
     },
     {
-      label: "Cloudinary storage",
-      description: "Product image upload credentials.",
-      ready: isCloudinaryConfigured(),
-      icon: Cloud,
+      label: "Active Products",
+      value: overview.activeProducts,
+      detail: "Published on customer storefront",
+      href: "/admin/products?status=published",
+      icon: CheckCircle2,
+      accent: "bg-sage/20 text-forest-deep",
     },
     {
-      label: "WhatsApp enquiries",
-      description: "Public enquiry links and prefilled messages.",
-      ready: isWhatsAppConfigured(),
-      icon: MessageCircle,
+      label: "Out of Stock",
+      value: overview.outOfStockProducts,
+      detail: "Marked unavailable for ordering",
+      href: "/admin/products",
+      icon: AlertTriangle,
+      accent: "bg-amber-100 text-amber-800",
+    },
+    {
+      label: "Active Promotions",
+      value: overview.activePromotions,
+      detail: "Within valid active date window",
+      href: "/admin/offers",
+      icon: Percent,
+      accent: "bg-gold/20 text-gold-dark",
+    },
+    {
+      label: "New Enquiries",
+      value: overview.newEnquiries,
+      detail: `${overview.totalEnquiries} total enquiries recorded`,
+      href: "/admin/enquiries?status=new",
+      icon: MessageSquareText,
+      accent: "bg-forest/10 text-forest-deep",
     },
   ];
+
+  const maxCategoryCount = Math.max(
+    1,
+    ...overview.categoryBreakdown.map((item) => item.count),
+  );
+  const maxEnquiryCount = Math.max(
+    1,
+    ...overview.enquiryStatusBreakdown.map((item) => item.count),
+  );
 
   return (
     <div className="space-y-8">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[0.625rem] font-semibold uppercase tracking-[0.22em] text-gold-dark">
-            Phase 1 · Foundation
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark">
+            OM AYURVEDA HERBALS · Admin Portal
           </p>
-          <h1 className="mt-3 font-display text-4xl leading-tight tracking-[-0.02em] text-forest-deep sm:text-5xl">
-            Dashboard
+          <h1 className="mt-2 font-display text-3xl font-medium tracking-tight text-forest-deep sm:text-4xl">
+            Store Overview
           </h1>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
-            Welcome back{profile.full_name ? `, ${profile.full_name}` : ""}. The
-            secure platform is in place; catalogue management is the next
-            delivery phase.
+          <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+            Welcome back{profile.full_name ? `, ${profile.full_name}` : ""}. Manage
+            products, pricing, promotional offers, website copy, enquiries, and
+            business settings from one shared database.
           </p>
         </div>
-        <Link
-          href="/"
-          className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card px-4 py-2.5 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-forest-deep transition-colors hover:border-primary/40 hover:bg-secondary"
-        >
-          View website
-          <ArrowUpRight className="size-3.5" aria-hidden="true" />
-        </Link>
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Button asChild size="sm">
+            <Link href="/admin/products/new">
+              <Plus className="size-4" aria-hidden="true" />
+              Add Product
+            </Link>
+          </Button>
+          <Button asChild variant="outline" size="sm">
+            <a href={publicOrigin}>
+              View Website
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </a>
+          </Button>
+        </div>
       </header>
 
       <section
-        aria-labelledby="readiness-heading"
-        className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
+        aria-label="Key store metrics"
+        className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5"
       >
-        <h2 id="readiness-heading" className="sr-only">
-          Platform readiness
-        </h2>
-        {readiness.map((item) => {
-          const Icon = item.icon;
-
+        {statCards.map((card) => {
+          const Icon = card.icon;
           return (
-            <Card key={item.label}>
-              <CardHeader className="flex-row items-start justify-between gap-4 space-y-0 pb-4">
-                <span className="flex size-10 items-center justify-center rounded-full bg-secondary text-forest-deep">
-                  <Icon className="size-4" strokeWidth={1.7} aria-hidden="true" />
-                </span>
-                <Badge variant={item.ready ? "success" : "outline"}>
-                  {item.ready ? "Ready" : "Awaiting config"}
-                </Badge>
-              </CardHeader>
-              <CardContent className="space-y-1.5">
-                <h3 className="font-display text-xl leading-tight text-forest-deep">
-                  {item.label}
-                </h3>
-                <p className="text-xs leading-relaxed text-muted-foreground">
-                  {item.description}
-                </p>
-              </CardContent>
-            </Card>
+            <Link key={card.label} href={card.href} className="group block">
+              <Card className="h-full border-forest/10 bg-white transition-colors group-hover:border-forest/35">
+                <CardHeader className="flex-row items-center justify-between space-y-0 pb-3">
+                  <CardDescription className="text-xs font-semibold uppercase tracking-[0.12em] text-forest-deep/75">
+                    {card.label}
+                  </CardDescription>
+                  <span
+                    className={`flex size-9 items-center justify-center rounded-xl ${card.accent}`}
+                  >
+                    <Icon className="size-4" aria-hidden="true" />
+                  </span>
+                </CardHeader>
+                <CardContent>
+                  <p className="font-display text-3xl font-medium text-forest-deep">
+                    {card.value}
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">{card.detail}</p>
+                </CardContent>
+              </Card>
+            </Link>
           );
         })}
       </section>
 
-      <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
-        <Card>
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card className="border-forest/10 bg-white">
           <CardHeader>
-            <p className="text-[0.625rem] font-semibold uppercase tracking-[0.2em] text-gold-dark">
-              Next phase
-            </p>
-            <CardTitle>Content management</CardTitle>
+            <CardTitle className="text-lg">Products by Category</CardTitle>
             <CardDescription>
-              These modules are planned and intentionally not presented as
-              working features yet.
+              Live distribution across published and draft formulations.
             </CardDescription>
           </CardHeader>
-          <CardContent>
-            <ul className="divide-y divide-border/80">
-              {nextPhase.map((item) => {
-                const Icon = item.icon;
-
+          <CardContent className="space-y-4">
+            {overview.categoryBreakdown.length === 0 ? (
+              <p className="text-sm text-muted-foreground">
+                No categories found in the database yet.
+              </p>
+            ) : (
+              overview.categoryBreakdown.map((item) => {
+                const widthPct = Math.round((item.count / maxCategoryCount) * 100);
                 return (
-                  <li
-                    key={item.title}
-                    className="flex items-start gap-4 py-4 first:pt-0 last:pb-0"
-                  >
-                    <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full border border-border bg-secondary/60 text-forest-deep">
-                      <Icon
-                        className="size-4"
-                        strokeWidth={1.7}
-                        aria-hidden="true"
-                      />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-sm font-semibold text-forest-deep">
-                          {item.title}
-                        </h3>
-                        <Badge variant="outline">Planned</Badge>
-                      </div>
-                      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                        {item.description}
-                      </p>
+                  <div key={item.name} className="space-y-1.5">
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="font-medium text-forest-deep">
+                        {item.name}
+                      </span>
+                      <span className="tabular-nums text-xs font-semibold text-muted-foreground">
+                        {item.count}
+                      </span>
                     </div>
-                  </li>
+                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-cream">
+                      <div
+                        className="h-full rounded-full bg-forest transition-all"
+                        style={{ width: `${Math.max(widthPct, item.count > 0 ? 8 : 0)}%` }}
+                      />
+                    </div>
+                  </div>
                 );
-              })}
-            </ul>
+              })
+            )}
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="border-forest/10 bg-white">
           <CardHeader>
-            <CardTitle>Foundation checklist</CardTitle>
+            <CardTitle className="text-lg">Customer Enquiries Pipeline</CardTitle>
             <CardDescription>
-              Verified infrastructure, not sample business data.
+              Enquiries submitted through the website enquiry form.
             </CardDescription>
           </CardHeader>
-          <CardContent>
-            <ul className="space-y-4">
-              {[
-                {
-                  label: "Server-side route protection",
-                  description: "Middleware + protected layout",
-                  complete: true,
-                },
-                {
-                  label: "Database migrations prepared",
-                  description: "Tables, indexes and RLS policies",
-                  complete: true,
-                },
-                {
-                  label: "Typed Supabase clients",
-                  description: "Browser, server and service-role",
-                  complete: true,
-                },
-                {
-                  label: "Cloudinary upload layer",
-                  description: isCloudinaryConfigured()
-                    ? "Configured"
-                    : "Credentials pending",
-                  complete: isCloudinaryConfigured(),
-                },
-              ].map((item) => (
-                <li key={item.label} className="flex items-start gap-3">
-                  {item.complete ? (
-                    <CheckCircle2
-                      className="mt-0.5 size-4 shrink-0 text-success"
-                      aria-hidden="true"
-                    />
-                  ) : (
-                    <CircleDashed
-                      className="mt-0.5 size-4 shrink-0 text-muted-foreground"
-                      aria-hidden="true"
-                    />
-                  )}
-                  <div>
-                    <p className="text-sm font-medium text-forest-deep">
+          <CardContent className="space-y-4">
+            {overview.enquiryStatusBreakdown.map((item) => {
+              const widthPct = Math.round((item.count / maxEnquiryCount) * 100);
+              return (
+                <div key={item.status} className="space-y-1.5">
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="font-medium text-forest-deep">
                       {item.label}
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      {item.description}
-                    </p>
+                    </span>
+                    <span className="tabular-nums text-xs font-semibold text-muted-foreground">
+                      {item.count}
+                    </span>
                   </div>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 rounded-xl bg-secondary/70 px-3.5 py-3 text-[0.6875rem] leading-relaxed text-muted-foreground">
-              To create the first administrator, add a user in Supabase Auth,
-              then set that profile&apos;s role to <code>admin</code>. The SQL
-              helper is documented in <code>docs/DATABASE.md</code>.
-            </p>
+                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-cream">
+                    <div
+                      className="h-full rounded-full bg-sage transition-all"
+                      style={{ width: `${Math.max(widthPct, item.count > 0 ? 8 : 0)}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
           </CardContent>
         </Card>
       </div>
+
+      <Card className="border-forest/10 bg-white">
+        <CardHeader className="flex flex-row items-center justify-between gap-4">
+          <div>
+            <CardTitle className="text-lg">Recent Admin Activity</CardTitle>
+            <CardDescription>
+              Audit log of sign-ins, catalogue edits, offers, and settings updates.
+            </CardDescription>
+          </div>
+          <Activity className="size-5 text-forest/60" aria-hidden="true" />
+        </CardHeader>
+        <CardContent>
+          {overview.recentActivity.length === 0 ? (
+            <p className="py-4 text-sm text-muted-foreground">
+              No administrative actions recorded yet. Changes you make across the
+              portal will appear here automatically.
+            </p>
+          ) : (
+            <ul className="divide-y divide-border/70">
+              {overview.recentActivity.map((log) => (
+                <li
+                  key={log.id}
+                  className="flex flex-col gap-1 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge variant="outline" className="font-mono text-[0.6875rem]">
+                      {log.action}
+                    </Badge>
+                    <span className="text-sm font-medium text-forest-deep">
+                      {log.entity_type}
+                    </span>
+                    {log.actor?.email ? (
+                      <span className="text-xs text-muted-foreground">
+                        by {log.actor.full_name || log.actor.email}
+                      </span>
+                    ) : null}
+                  </div>
+                  <time className="text-xs text-muted-foreground">
+                    {formatTimestamp(log.created_at)}
+                  </time>
+                </li>
+              ))}
+            </ul>
+          )}
+        </CardContent>
+      </Card>
     </div>
   );
 }

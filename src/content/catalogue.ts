@@ -23,13 +23,21 @@ export type CatalogueProduct = {
   slug: string;
   name: string;
   categoryId: string;
+  categoryName?: string;
   format: string;
   pack: string;
-  /** Supplied selling price in Indian rupees. */
+  /** Supplied regular selling price in Indian rupees. */
   price: number;
+  /** Validated active promotional or discounted price (strictly < price). */
+  promotionalPrice?: number;
+  offerBadge?: string;
+  availability?: "in_stock" | "out_of_stock" | "preorder";
+  isFeatured?: boolean;
   summary: string;
+  description?: string;
   ingredients?: string[];
   usageInstructions?: string;
+  manufacturerInformation?: string;
   seoTitle?: string;
   seoDescription?: string;
   image: CatalogueImage;
@@ -294,11 +302,13 @@ export const catalogueContent = {
   },
 } as const;
 
-export function getCategoryName(categoryId: string): string {
+export function getCategoryName(
+  categoryId: string,
+  categories: CatalogueCategory[] = catalogueContent.categories,
+): string {
   return (
-    catalogueContent.categories.find(
-      (category) => category.id === categoryId,
-    )?.name ?? "Ayurvedic Range"
+    categories.find((category) => category.id === categoryId)?.name ??
+    "Ayurvedic Range"
   );
 }
 
@@ -306,8 +316,11 @@ export function formatPrice(price: number): string {
   return `₹${price.toLocaleString("en-IN")}`;
 }
 
-export function getProductBySlug(slug: string): CatalogueProduct | undefined {
-  return catalogueContent.products.find((product) => product.slug === slug);
+export function getProductBySlug(
+  slug: string,
+  products: CatalogueProduct[] = catalogueContent.products,
+): CatalogueProduct | undefined {
+  return products.find((product) => product.slug === slug);
 }
 
 export function getProductImages(product: CatalogueProduct): CatalogueImage[] {
@@ -319,12 +332,13 @@ export function getProductImages(product: CatalogueProduct): CatalogueImage[] {
 export function getRelatedProducts(
   product: CatalogueProduct,
   limit = 3,
+  products: CatalogueProduct[] = catalogueContent.products,
 ): CatalogueProduct[] {
-  const sameCategory = catalogueContent.products.filter(
+  const sameCategory = products.filter(
     (candidate) =>
       candidate.id !== product.id && candidate.categoryId === product.categoryId,
   );
-  const others = catalogueContent.products.filter(
+  const others = products.filter(
     (candidate) =>
       candidate.id !== product.id && candidate.categoryId !== product.categoryId,
   );
@@ -332,17 +346,18 @@ export function getRelatedProducts(
   return [...sameCategory, ...others].slice(0, limit);
 }
 
-export function getAdjacentProducts(product: CatalogueProduct): {
+export function getAdjacentProducts(
+  product: CatalogueProduct,
+  products: CatalogueProduct[] = catalogueContent.products,
+): {
   previous: CatalogueProduct;
   next: CatalogueProduct;
 } {
-  const index = catalogueContent.products.findIndex(
-    (candidate) => candidate.id === product.id,
-  );
-  const length = catalogueContent.products.length;
+  const index = products.findIndex((candidate) => candidate.id === product.id);
+  const length = products.length;
 
   return {
-    previous: catalogueContent.products[(index - 1 + length) % length],
-    next: catalogueContent.products[(index + 1) % length],
+    previous: products[(index - 1 + length) % length],
+    next: products[(index + 1) % length],
   };
 }

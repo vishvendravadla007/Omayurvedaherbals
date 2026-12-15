@@ -14,6 +14,12 @@ export const categorySchema = z.object({
     .trim()
     .max(500, "Description must be 500 characters or fewer.")
     .default(""),
+  imageUrl: z
+    .string()
+    .trim()
+    .max(500, "Image URL must be 500 characters or fewer.")
+    .nullable()
+    .optional(),
   sortOrder: z.number().int().min(0).default(0),
   isPublished: z.boolean().default(true),
 });

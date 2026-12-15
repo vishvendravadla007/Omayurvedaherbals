@@ -21,7 +21,15 @@ export type Json =
 
 export type ProfileRole = "admin" | "customer";
 export type ProductAvailability = "in_stock" | "out_of_stock" | "preorder";
-export type EnquiryStatus = "new" | "in_progress" | "resolved" | "archived";
+export type EnquiryStatus =
+  | "new"
+  | "contacted"
+  | "order_confirmed"
+  | "completed"
+  | "cancelled"
+  | "in_progress"
+  | "resolved"
+  | "archived";
 export type EnquirySource = "contact_form" | "whatsapp" | "product_page";
 
 export type Database = {
@@ -114,6 +122,8 @@ export type Database = {
           availability: ProductAvailability;
           is_featured: boolean;
           is_published: boolean;
+          sort_order: number;
+          primary_image_url: string | null;
           seo_title: string | null;
           seo_description: string | null;
           created_by: string | null;
@@ -137,6 +147,8 @@ export type Database = {
           availability?: ProductAvailability;
           is_featured?: boolean;
           is_published?: boolean;
+          sort_order?: number;
+          primary_image_url?: string | null;
           seo_title?: string | null;
           seo_description?: string | null;
           created_by?: string | null;
@@ -160,6 +172,8 @@ export type Database = {
           availability?: ProductAvailability;
           is_featured?: boolean;
           is_published?: boolean;
+          sort_order?: number;
+          primary_image_url?: string | null;
           seo_title?: string | null;
           seo_description?: string | null;
           created_by?: string | null;
@@ -370,6 +384,151 @@ export type Database = {
             columns: ["product_id"];
             isOneToOne: false;
             referencedRelation: "products";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      offers: {
+        Row: {
+          id: string;
+          title: string;
+          slug: string;
+          description: string;
+          discount_percentage: number | null;
+          promo_price: number | null;
+          banner_url: string | null;
+          banner_public_id: string | null;
+          starts_at: string;
+          ends_at: string | null;
+          is_active: boolean;
+          created_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          title: string;
+          slug: string;
+          description?: string;
+          discount_percentage?: number | null;
+          promo_price?: number | null;
+          banner_url?: string | null;
+          banner_public_id?: string | null;
+          starts_at?: string;
+          ends_at?: string | null;
+          is_active?: boolean;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          title?: string;
+          slug?: string;
+          description?: string;
+          discount_percentage?: number | null;
+          promo_price?: number | null;
+          banner_url?: string | null;
+          banner_public_id?: string | null;
+          starts_at?: string;
+          ends_at?: string | null;
+          is_active?: boolean;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "offers_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      offer_products: {
+        Row: {
+          offer_id: string;
+          product_id: string;
+          promo_price: number | null;
+        };
+        Insert: {
+          offer_id: string;
+          product_id: string;
+          promo_price?: number | null;
+        };
+        Update: {
+          offer_id?: string;
+          product_id?: string;
+          promo_price?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "offer_products_offer_id_fkey";
+            columns: ["offer_id"];
+            isOneToOne: false;
+            referencedRelation: "offers";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "offer_products_product_id_fkey";
+            columns: ["product_id"];
+            isOneToOne: false;
+            referencedRelation: "products";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      business_settings: {
+        Row: {
+          id: string;
+          business_name: string;
+          logo_url: string;
+          logo_public_id: string | null;
+          phone: string;
+          email: string;
+          address: string;
+          whatsapp_number: string;
+          website_url: string;
+          social_links: Json;
+          updated_by: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          business_name?: string;
+          logo_url?: string;
+          logo_public_id?: string | null;
+          phone?: string;
+          email?: string;
+          address?: string;
+          whatsapp_number?: string;
+          website_url?: string;
+          social_links?: Json;
+          updated_by?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          business_name?: string;
+          logo_url?: string;
+          logo_public_id?: string | null;
+          phone?: string;
+          email?: string;
+          address?: string;
+          whatsapp_number?: string;
+          website_url?: string;
+          social_links?: Json;
+          updated_by?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "business_settings_updated_by_fkey";
+            columns: ["updated_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
         ];
