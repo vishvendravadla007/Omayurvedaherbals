@@ -88,6 +88,29 @@ export async function POST(request: NextRequest) {
   });
 
   if (error || !data.user) {
+    console.warn("Admin sign-in rejected:", error?.code ?? error?.name ?? "unknown", error?.status ?? 0);
+
+    const msg = (error?.message ?? "").toLowerCase();
+    if (error?.code === "email_not_confirmed" || msg.includes("email not confirmed")) {
+      return NextResponse.json(
+        {
+          error:
+            "Your administrator email is not confirmed yet. Confirm the user in Supabase Authentication → Users and try again.",
+        },
+        { status: 403 },
+      );
+    }
+
+    if (error?.name === "AuthRetryableFetchError" || error?.status === 0) {
+      return NextResponse.json(
+        {
+          error:
+            "Unable to reach Supabase Authentication from this server environment. Check network access or NEXT_PUBLIC_SUPABASE_URL.",
+        },
+        { status: 503 },
+      );
+    }
+
     return NextResponse.json(
       { error: "Email or password is incorrect." },
       { status: 401 },
