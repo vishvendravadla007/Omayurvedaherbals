@@ -28,7 +28,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
       >
         <span className="relative block aspect-[4/5] w-full">
           <Image
-            src={primaryImage.src}
+            src={product.cardImage ?? primaryImage.src}
             alt={primaryImage.alt}
             fill
             priority={priority}

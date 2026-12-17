@@ -45,5 +45,6 @@ export interface Product {
   dosagePending?: boolean;
   dosageNote?: string;
   images: ProductImage[];
+  cardImage?: string;
   featured: boolean;
 }

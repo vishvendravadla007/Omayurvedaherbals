@@ -37,3 +37,7 @@ next-env.d.ts
 # generated verification artifacts
 /screenshots/
 /verify-report.txt
+
+# python pipeline caches
+__pycache__/
+*.pyc

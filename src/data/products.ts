@@ -21,6 +21,7 @@ export const products: Product[] = [
   {
     id: "P-01",
     slug: "ashwagandha-capsules",
+    cardImage: "/images/products/ashwagandha/card.webp",
     name: "Ashwagandha Capsules",
     category: "capsules-granules",
     price: 999,
@@ -43,22 +44,32 @@ export const products: Product[] = [
       "Suggested use as printed on the pack. Consult a qualified practitioner before use, particularly if you are pregnant, nursing or taking medication.",
     images: [
       P(
-        "ashwagandha-front.jpg",
+        "ashwagandha/original-enhanced-4x5.webp",
         "Front",
         "Ashwagandha Capsules pack, front view with the brand logo and root illustration",
       ),
       P(
-        "ashwagandha-front-sealed.jpg",
+        "ashwagandha/studio.webp",
+        "Studio",
+        "Studio packshot of Ashwagandha Capsules on a warm ivory background",
+      ),
+      P(
+        "ashwagandha/closeup.webp",
+        "Label detail",
+        "Close-up of the Ashwagandha Capsules front label",
+      ),
+      P(
+        "ashwagandha/gallery-front-sealed.webp",
         "Sealed front",
         "Sealed Ashwagandha Capsules pack photographed on a grass surface",
       ),
       P(
-        "ashwagandha-pack-facts.jpg",
+        "ashwagandha/gallery-pack-facts.webp",
         "Pack details",
         "Ashwagandha Capsules back label showing pack quantity and statutory details",
       ),
       P(
-        "ashwagandha-benefits.jpg",
+        "ashwagandha/gallery-benefits.webp",
         "Pack information",
         "Ashwagandha Capsules printed information panel",
       ),
@@ -68,6 +79,7 @@ export const products: Product[] = [
   {
     id: "P-02",
     slug: "yograj-guggul",
+    cardImage: "/images/products/yograj-guggul/card.webp",
     name: "Yograj Guggul",
     category: "capsules-granules",
     price: 999,
@@ -89,17 +101,27 @@ export const products: Product[] = [
       "Suggested use as printed on the pack. Consult a qualified practitioner before use.",
     images: [
       P(
-        "yograj-guggul-front.jpg",
+        "yograj-guggul/original-enhanced-4x5.webp",
         "Front",
         "Yograj Guggul pack, front view with the OM Ayurveda Herbals logo",
       ),
       P(
-        "yograj-guggul-pack-facts.jpg",
+        "yograj-guggul/studio.webp",
+        "Studio",
+        "Studio packshot of Yograj Guggul on a warm ivory background",
+      ),
+      P(
+        "yograj-guggul/closeup.webp",
+        "Label detail",
+        "Close-up of the Yograj Guggul front label",
+      ),
+      P(
+        "yograj-guggul/gallery-pack-facts.webp",
         "Pack details",
         "Yograj Guggul back label showing net quantity and statutory details",
       ),
       P(
-        "yograj-guggul-benefits.jpg",
+        "yograj-guggul/gallery-benefits.webp",
         "Pack information",
         "Yograj Guggul printed formulation information panel",
       ),
@@ -109,6 +131,7 @@ export const products: Product[] = [
   {
     id: "P-03",
     slug: "herbal-nutrient-capsule",
+    cardImage: "/images/products/herbal-nutrient/card.webp",
     name: "Herbal Nutrient Capsule",
     category: "capsules-granules",
     price: 699,
@@ -139,22 +162,32 @@ export const products: Product[] = [
       "Suggested use as printed on the pack. Consult a qualified practitioner before use.",
     images: [
       P(
-        "herbal-nutrient-front.jpg",
+        "herbal-nutrient/original-enhanced-4x5.webp",
         "Front",
         "Herbal Nutrient Capsule pack, front view",
       ),
       P(
-        "herbal-nutrient-front-alt.jpg",
+        "herbal-nutrient/studio.webp",
+        "Studio",
+        "Studio packshot of Herbal Nutrient Capsule on a warm ivory background",
+      ),
+      P(
+        "herbal-nutrient/closeup.webp",
+        "Label detail",
+        "Close-up of the Herbal Nutrient Capsule front label",
+      ),
+      P(
+        "herbal-nutrient/gallery-front-alt.webp",
         "Alternate front",
         "Herbal Nutrient Capsule pack at a three-quarter angle",
       ),
       P(
-        "herbal-nutrient-pack-facts.jpg",
+        "herbal-nutrient/gallery-pack-facts.webp",
         "Pack details",
         "Herbal Nutrient Capsule back label showing net quantity and statutory details",
       ),
       P(
-        "herbal-nutrient-ingredients.jpg",
+        "herbal-nutrient/gallery-ingredients.webp",
         "Ingredients",
         "Herbal Nutrient Capsule printed ingredient panel",
       ),
@@ -164,6 +197,7 @@ export const products: Product[] = [
   {
     id: "P-04",
     slug: "lip-o-gen-capsule",
+    cardImage: "/images/products/lip-o-gen/card.webp",
     name: "Lip-O-Gen Capsule",
     category: "capsules-granules",
     price: 999,
@@ -195,17 +229,27 @@ export const products: Product[] = [
       "This is a long-term suggestion printed on the pack. Consult a qualified practitioner before starting or continuing any regimen.",
     images: [
       P(
-        "lip-o-gen-front.jpg",
+        "lip-o-gen/original-enhanced-4x5.webp",
         "Front",
         "Lip-O-Gen Capsule pack, front view with heart illustration",
       ),
       P(
-        "lip-o-gen-pack-facts.jpg",
+        "lip-o-gen/studio.webp",
+        "Studio",
+        "Studio packshot of Lip-O-Gen Capsule on a warm ivory background",
+      ),
+      P(
+        "lip-o-gen/closeup.webp",
+        "Label detail",
+        "Close-up of the Lip-O-Gen Capsule front label",
+      ),
+      P(
+        "lip-o-gen/gallery-pack-facts.webp",
         "Pack details",
         "Lip-O-Gen Capsule back label showing net quantity and statutory details",
       ),
       P(
-        "lip-o-gen-ingredients.jpg",
+        "lip-o-gen/gallery-ingredients.webp",
         "Ingredients",
         "Lip-O-Gen Capsule printed ingredient and suggested-use panel",
       ),
@@ -215,6 +259,7 @@ export const products: Product[] = [
   {
     id: "P-05",
     slug: "ortho-gen-relax-pain-relief-oil",
+    cardImage: "/images/products/ortho-gen-oil/card.webp",
     name: "Ortho Gen Relax Pain Relief Oil",
     category: "oils-roll-ons",
     price: 300,
@@ -247,17 +292,27 @@ export const products: Product[] = [
       "For external use only. Do not apply on open wounds or sensitive skin. Discontinue if irritation occurs and consult a qualified practitioner.",
     images: [
       P(
-        "ortho-gen-relax-oil-front.jpg",
+        "ortho-gen-oil/original-enhanced-4x5.webp",
         "Front",
         "Ortho Gen Relax Pain Relief Oil bottle, front three-quarter view",
       ),
       P(
-        "ortho-gen-relax-oil-pack-facts.jpg",
+        "ortho-gen-oil/studio.webp",
+        "Studio",
+        "Studio packshot of Ortho Gen Relax Pain Relief Oil on a warm ivory background",
+      ),
+      P(
+        "ortho-gen-oil/closeup.webp",
+        "Label detail",
+        "Close-up of the Ortho Gen Relax Pain Relief Oil label",
+      ),
+      P(
+        "ortho-gen-oil/gallery-pack-facts.webp",
         "Pack details",
         "Ortho Gen Relax Pain Relief Oil back label showing net quantity and statutory details",
       ),
       P(
-        "ortho-gen-relax-oil-ingredients.jpg",
+        "ortho-gen-oil/gallery-ingredients.webp",
         "Ingredients",
         "Ortho Gen Relax Pain Relief Oil printed ingredient and direction panel",
       ),
@@ -267,6 +322,7 @@ export const products: Product[] = [
   {
     id: "P-06",
     slug: "moringa-capsules",
+    cardImage: "/images/products/moringa/card.webp",
     name: "Moringa Capsules",
     category: "capsules-granules",
     price: 999,
@@ -289,17 +345,27 @@ export const products: Product[] = [
       "Suggested use as printed on the pack. Consult a qualified practitioner before use.",
     images: [
       P(
-        "moringa-front.jpg",
+        "moringa/original-enhanced-4x5.webp",
         "Front",
         "Moringa Capsules pack, front view with gold band label",
       ),
       P(
-        "moringa-pack-facts.jpg",
+        "moringa/studio.webp",
+        "Studio",
+        "Studio packshot of Moringa Capsules on a warm ivory background",
+      ),
+      P(
+        "moringa/closeup.webp",
+        "Label detail",
+        "Close-up of the Moringa Capsules front label",
+      ),
+      P(
+        "moringa/gallery-pack-facts.webp",
         "Pack details",
         "Moringa Capsules back label showing net quantity and statutory details",
       ),
       P(
-        "moringa-benefits.jpg",
+        "moringa/gallery-benefits.webp",
         "Pack information",
         "Moringa Capsules printed information panel",
       ),
@@ -309,6 +375,7 @@ export const products: Product[] = [
   {
     id: "P-07",
     slug: "livi-kare-syrup",
+    cardImage: "/images/products/livi-kare/card.webp",
     name: "Livi Kare Syrup",
     category: "syrups",
     price: 399,
@@ -345,17 +412,27 @@ export const products: Product[] = [
       "Suggested use as printed on the pack. Consult a qualified practitioner before use.",
     images: [
       P(
-        "livi-kare-front.jpg",
+        "livi-kare/original-enhanced-4x5.webp",
         "Front",
         "Livi Kare Syrup bottle, front view",
       ),
       P(
-        "livi-kare-pack-facts.jpg",
+        "livi-kare/studio.webp",
+        "Studio",
+        "Studio packshot of Livi Kare Syrup on a warm ivory background",
+      ),
+      P(
+        "livi-kare/closeup.webp",
+        "Label detail",
+        "Close-up of the Livi Kare Syrup label",
+      ),
+      P(
+        "livi-kare/gallery-pack-facts.webp",
         "Pack details",
         "Livi Kare Syrup back label showing net quantity and statutory details",
       ),
       P(
-        "livi-kare-ingredients.jpg",
+        "livi-kare/gallery-ingredients.webp",
         "Ingredients",
         "Livi Kare Syrup printed ingredient panel",
       ),
@@ -365,6 +442,7 @@ export const products: Product[] = [
   {
     id: "P-08",
     slug: "ayur-nutri-more-energy-booster-powder",
+    cardImage: "/images/products/ayur-nutri-more/card.webp",
     name: "Ayur Nutri MORE Energy Booster Powder",
     category: "powders-teas",
     price: 999,
@@ -395,17 +473,27 @@ export const products: Product[] = [
       "Suggested use as printed on the pack. Consult a qualified practitioner before use.",
     images: [
       P(
-        "nutri-more-front.jpg",
+        "ayur-nutri-more/original-enhanced-4x5.webp",
         "Front",
         "Ayur Nutri MORE Energy Booster Powder tub, front view",
       ),
       P(
-        "nutri-more-pack-facts.jpg",
+        "ayur-nutri-more/studio.webp",
+        "Studio",
+        "Studio packshot of Ayur Nutri MORE Energy Booster Powder on a warm ivory background",
+      ),
+      P(
+        "ayur-nutri-more/closeup.webp",
+        "Label detail",
+        "Close-up of the Ayur Nutri MORE Energy Booster Powder label",
+      ),
+      P(
+        "ayur-nutri-more/gallery-pack-facts.webp",
         "Pack details",
         "Ayur Nutri MORE Energy Booster Powder back label showing net quantity and statutory details",
       ),
       P(
-        "nutri-more-supplement-facts.jpg",
+        "ayur-nutri-more/gallery-supplement-facts.webp",
         "Supplement facts",
         "Ayur Nutri MORE Energy Booster Powder printed supplement facts panel",
       ),
@@ -415,6 +503,7 @@ export const products: Product[] = [
   {
     id: "P-09",
     slug: "ortho-gen-deep-pain-relief-roll-on",
+    cardImage: "/images/products/ortho-gen-roll-on/card.webp",
     name: "Ortho Gen Deep Pain Relief Roll-On",
     category: "oils-roll-ons",
     price: 125,
@@ -434,12 +523,22 @@ export const products: Product[] = [
     dosagePending: true,
     images: [
       P(
-        "ortho-gen-roll-on-front.jpg",
+        "ortho-gen-roll-on/original-enhanced-4x5.webp",
         "Front",
         "Ortho Gen Deep Pain Relief Roll-On, front view",
       ),
       P(
-        "ortho-gen-roll-on-pack-facts.jpg",
+        "ortho-gen-roll-on/studio.webp",
+        "Studio",
+        "Studio packshot of Ortho Gen Deep Pain Relief Roll-On on a warm ivory background",
+      ),
+      P(
+        "ortho-gen-roll-on/closeup.webp",
+        "Label detail",
+        "Close-up of the Ortho Gen Deep Pain Relief Roll-On label",
+      ),
+      P(
+        "ortho-gen-roll-on/gallery-pack-facts.webp",
         "Pack details",
         "Ortho Gen Deep Pain Relief Roll-On back label showing net quantity and statutory details",
       ),
@@ -449,6 +548,7 @@ export const products: Product[] = [
   {
     id: "P-10",
     slug: "b-safe-syrup",
+    cardImage: "/images/products/b-safe/card.webp",
     name: "B-Safe Syrup",
     category: "syrups",
     price: 500,
@@ -486,27 +586,37 @@ export const products: Product[] = [
       "Suggested use as printed on the pack. Consult a qualified practitioner before use.",
     images: [
       P(
-        "b-safe-front.jpg",
+        "b-safe/original-enhanced-4x5.webp",
         "Front",
         "B-Safe Syrup carton, front view",
       ),
       P(
-        "b-safe-front-alt.jpg",
+        "b-safe/studio.webp",
+        "Studio",
+        "Studio packshot of B-Safe Syrup on a warm ivory background",
+      ),
+      P(
+        "b-safe/closeup.webp",
+        "Label detail",
+        "Close-up of the B-Safe Syrup carton front",
+      ),
+      P(
+        "b-safe/gallery-front-alt.webp",
         "Alternate front",
         "B-Safe Syrup carton at a slight angle on a grass surface",
       ),
       P(
-        "b-safe-pack-facts.jpg",
+        "b-safe/gallery-pack-facts.webp",
         "Pack details",
         "B-Safe Syrup back label showing net quantity and statutory details",
       ),
       P(
-        "b-safe-pack-facts-alt.jpg",
+        "b-safe/gallery-pack-facts-alt.webp",
         "Alternate pack details",
         "B-Safe Syrup back label photographed from a second angle",
       ),
       P(
-        "b-safe-ingredients.jpg",
+        "b-safe/gallery-ingredients.webp",
         "Ingredients",
         "B-Safe Syrup printed ingredient panel",
       ),
@@ -516,6 +626,7 @@ export const products: Product[] = [
   {
     id: "P-11",
     slug: "slim-tea",
+    cardImage: "/images/products/slim-tea/card.webp",
     name: "Slim Tea",
     category: "powders-teas",
     price: 1500,
@@ -546,17 +657,27 @@ export const products: Product[] = [
     dosagePending: true,
     images: [
       P(
-        "slim-tea-front.jpg",
+        "slim-tea/original-enhanced-4x5.webp",
         "Front",
         "Slim Tea tub with green label and the words A Blend of Herbs",
       ),
       P(
-        "slim-tea-composition.jpg",
+        "slim-tea/studio.webp",
+        "Studio",
+        "Studio packshot of Slim Tea on a warm ivory background",
+      ),
+      P(
+        "slim-tea/closeup.webp",
+        "Label detail",
+        "Close-up of the Slim Tea front label",
+      ),
+      P(
+        "slim-tea/gallery-composition.webp",
         "Composition",
         "Slim Tea printed composition panel",
       ),
       P(
-        "slim-tea-pack-facts.jpg",
+        "slim-tea/gallery-pack-facts.webp",
         "Pack details",
         "Slim Tea back label showing net quantity and statutory details",
       ),

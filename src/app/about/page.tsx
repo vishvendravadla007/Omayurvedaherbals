@@ -79,7 +79,7 @@ export default function AboutPage() {
             <figure className="relative overflow-hidden rounded-[2.5rem] border border-line/70 bg-ivory p-2.5 shadow-soft">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-sage-light">
                 <Image
-                  src="/images/products/moringa-front.jpg"
+                  src="/images/products/moringa/original-enhanced-4x5.webp"
                   alt="Moringa Capsules pack from OM Ayurveda Herbals, with its gold label"
                   fill
                   quality={85}

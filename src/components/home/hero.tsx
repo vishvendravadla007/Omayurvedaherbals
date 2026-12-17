@@ -58,7 +58,7 @@ export function Hero() {
           <figure className="relative overflow-hidden rounded-[2.7rem] border border-line/70 bg-ivory p-2.5 shadow-soft">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2.15rem] bg-sage-light">
               <Image
-                src="/images/products/ashwagandha-front.jpg"
+                src="/images/products/ashwagandha/original-enhanced-4x5.webp"
                 alt="Ashwagandha Capsules pack from OM Ayurveda Herbals, photographed on a grass surface"
                 fill
                 priority
