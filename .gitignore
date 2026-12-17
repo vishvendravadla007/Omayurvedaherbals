@@ -41,3 +41,11 @@ next-env.d.ts
 
 # local image caches
 /public/images/products/.optimized
+
+# local verification artefacts
+/screenshots/
+/verify-report.txt
+
+# python image-enhancement pipeline
+__pycache__/
+*.pyc

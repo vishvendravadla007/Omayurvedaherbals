@@ -36,7 +36,6 @@ export function StudyArtwork({
           alt={compact ? "" : product.image.alt}
           fill
           priority={priority}
-          loading={priority ? undefined : "eager"}
           sizes={sizes}
           className="object-contain transition-transform duration-200 group-hover:scale-[1.03]"
         />

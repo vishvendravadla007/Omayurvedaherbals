@@ -56,7 +56,7 @@ export const DEFAULT_HOMEPAGE_CMS: HomepageCmsContent = {
   headline: "Ayurvedic & Herbal Formulations for Everyday Care",
   supportingDescription:
     "Explore eleven Ayurvedic and herbal products across capsules, tablets, oils, syrups, and powders — presented in their original packaging with direct WhatsApp ordering.",
-  heroImageUrl: "/images/products/ashwagandha-capsules.webp",
+  heroImageUrl: "/images/products/ashwagandha/packshot.webp",
   heroImageAlt: "OM AYURVEDA HERBALS Ashwagandha Capsules bottle",
   brandIntroEyebrow: "About OM AYURVEDA HERBALS",
   brandIntroTitle: "Authentic Packaging & Direct Customer Care",

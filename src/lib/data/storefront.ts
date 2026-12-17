@@ -12,6 +12,10 @@ import {
 import { homeContent } from "@/content/home";
 import { CACHE_TAGS } from "@/lib/cache";
 import {
+  resolveCuratedCategoryImage,
+  resolveCuratedProductMedia,
+} from "@/lib/catalogue-media";
+import {
   DEFAULT_HOMEPAGE_CMS,
   type HomepageCmsContent,
   type SocialLinkItem,
@@ -314,10 +318,28 @@ const fetchCachedCatalogue = unstable_cache(
           alt: img.alt_text,
         }));
 
-        const primaryImage: CatalogueImage = mappedImages[0] ?? {
-          src: row.primary_image_url || "/images/products/ashwagandha-capsules.webp",
+        // Local catalogue rows (including the legacy flat cut-out paths) use
+        // the curated enhanced packshots, studio packshots and gallery panels.
+        // Admin-managed external images are left untouched.
+        const curatedMedia = resolveCuratedProductMedia(
+          row.slug,
+          row.primary_image_url,
+          mappedImages,
+        );
+
+        const storedPrimaryImage: CatalogueImage = mappedImages[0] ?? {
+          src:
+            row.primary_image_url ||
+            curatedMedia?.image.src ||
+            "/images/products/ashwagandha/packshot.webp",
           alt: row.name,
         };
+
+        const primaryImage: CatalogueImage =
+          curatedMedia?.image ?? storedPrimaryImage;
+        const galleryImages: CatalogueImage[] =
+          curatedMedia?.images ??
+          (mappedImages.length > 0 ? mappedImages : [storedPrimaryImage]);
 
         // Gather applicable offers + manual product.discounted_price
         const offerCandidates: ActiveOfferCandidate[] = [];
@@ -394,7 +416,8 @@ const fetchCachedCatalogue = unstable_cache(
           seoTitle: row.seo_title || undefined,
           seoDescription: row.seo_description || undefined,
           image: primaryImage,
-          images: mappedImages.length > 0 ? mappedImages : [primaryImage],
+          images: galleryImages,
+          cardImage: curatedMedia?.cardImage,
         };
       });
 
@@ -406,10 +429,11 @@ const fetchCachedCatalogue = unstable_cache(
           id: cat.slug,
           name: cat.name,
           description: cat.description ?? "",
-          imageSrc:
-            cat.image_url ||
-            firstProductImg ||
-            "/images/products/ashwagandha-capsules.webp",
+          imageSrc: resolveCuratedCategoryImage(
+            cat.image_url,
+            firstProductImg ??
+              "/images/products/ashwagandha/packshot.webp",
+          ),
         };
       });
 

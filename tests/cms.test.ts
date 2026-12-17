@@ -1,6 +1,16 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import path from "node:path";
 import test from "node:test";
 
+import {
+  catalogueContent,
+  legacyProductImagePaths,
+} from "@/content/catalogue";
+import {
+  resolveCuratedCategoryImage,
+  resolveCuratedProductMedia,
+} from "@/lib/catalogue-media";
 import {
   isAdminHostRequest,
   isLocalHostname,
@@ -205,4 +215,89 @@ test("enquiry and business settings validation enforce required business rules",
   });
 
   assert.equal(settings.whatsappNumber, "919848878029");
+});
+
+test("catalogue maps legacy local image paths to enhanced product media", () => {
+  const { products, categories } = catalogueContent;
+  assert.equal(products.length, 11);
+
+  for (const product of products) {
+    const legacyPath = legacyProductImagePaths[product.slug];
+    assert.ok(legacyPath, `legacy image mapping for ${product.slug}`);
+    assert.equal(
+      existsSync(path.join(process.cwd(), "public", legacyPath)),
+      true,
+      `legacy cut-out preserved for ${product.slug}`,
+    );
+
+    const folder = product.image.src.replace(/^\/images\/products\//, "").split("/")[0];
+    assert.equal(product.image.src, `/images/products/${folder}/packshot.webp`);
+
+    // Mirrors a Supabase row that still stores the flat local path, with or
+    // without product_images rows pointing at the same legacy asset.
+    for (const storedImages of [
+      [],
+      [{ src: legacyPath, alt: product.name }],
+    ]) {
+      const media = resolveCuratedProductMedia(
+        product.slug,
+        legacyPath,
+        storedImages,
+      );
+      assert.ok(media, `curated media resolved for ${product.slug}`);
+      assert.equal(media.image.src, `/images/products/${folder}/packshot.webp`);
+      assert.equal(
+        media.images[0]?.src,
+        `/images/products/${folder}/original-enhanced-4x5.webp`,
+      );
+      assert.equal(media.images[0]?.fit, "cover");
+      assert.equal(media.cardImage, `/images/products/${folder}/card.webp`);
+      assert.ok(
+        media.images.some((image) => image.src.endsWith("/studio.webp")),
+        `studio packshot in gallery for ${product.slug}`,
+      );
+      assert.ok(
+        media.images.some((image) => image.src.endsWith("/closeup.webp")),
+        `label close-up in gallery for ${product.slug}`,
+      );
+    }
+  }
+
+  // Every curated image referenced by the catalogue must exist on disk.
+  const referenced = new Set<string>();
+  for (const product of products) {
+    referenced.add(product.image.src);
+    if (product.cardImage) referenced.add(product.cardImage);
+    for (const image of product.images ?? []) referenced.add(image.src);
+  }
+  for (const category of categories) referenced.add(category.imageSrc);
+  for (const src of referenced) {
+    assert.equal(
+      existsSync(path.join(process.cwd(), "public", src)),
+      true,
+      `missing curated image ${src}`,
+    );
+  }
+});
+
+test("admin-managed external images are never overridden by curated media", () => {
+  const external = "https://res.cloudinary.com/demo/image/upload/v1/pack.webp";
+  assert.equal(
+    resolveCuratedProductMedia("ashwagandha-capsules", external, [
+      { src: external, alt: "Admin upload" },
+    ]),
+    null,
+  );
+  assert.equal(
+    resolveCuratedProductMedia("ashwagandha-capsules", external, []),
+    null,
+  );
+  assert.equal(resolveCuratedCategoryImage(external, "/fallback.webp"), external);
+  assert.equal(
+    resolveCuratedCategoryImage(
+      "/images/products/ashwagandha-capsules.webp",
+      "/fallback.webp",
+    ),
+    "/images/products/ashwagandha/packshot.webp",
+  );
 });

@@ -4,6 +4,11 @@
 -- Seeds verified categories, the eleven supplied products with real pack
 -- photographs, default homepage CMS copy, and verified Nizamabad business
 -- details without inventing unsupported claims, ingredients, or dosages.
+--
+-- Local product, category and hero image paths point at the enhanced
+-- packshots in public/images/products/<slug>/. Existing databases that still
+-- store the legacy flat /images/products/<file>.webp paths are mapped to the
+-- same enhanced media at read time by src/lib/catalogue-media.ts.
 -- ---------------------------------------------------------------------------
 
 -- Align earlier slug naming if the original seed ran previously.
@@ -12,11 +17,11 @@ update public.categories set slug = 'powders', name = 'Powders & Blends' where s
 
 insert into public.categories (name, slug, description, image_url, sort_order, is_published)
 values
-  ('Capsules', 'capsules', 'Botanical capsule formulations in sealed bottles.', '/images/products/ashwagandha-capsules.webp', 10, true),
-  ('Tablets', 'tablets', 'Traditional Ayurvedic tablet preparations.', '/images/products/yograj-guggul.webp', 20, true),
-  ('Oils & Roll-Ons', 'oils', 'Topical external-use oil and roll-on packs.', '/images/products/ortho-gen-relax-oil.webp', 30, true),
-  ('Syrups', 'syrups', 'Liquid herbal formulations in bottles and cartons.', '/images/products/b-safe-syrup.webp', 40, true),
-  ('Powders & Blends', 'powders', 'Powdered and herbal tea blends in tubs.', '/images/products/slim-tea.webp', 50, true)
+  ('Capsules', 'capsules', 'Botanical capsule formulations in sealed bottles.', '/images/products/ashwagandha/packshot.webp', 10, true),
+  ('Tablets', 'tablets', 'Traditional Ayurvedic tablet preparations.', '/images/products/yograj-guggul/packshot.webp', 20, true),
+  ('Oils & Roll-Ons', 'oils', 'Topical external-use oil and roll-on packs.', '/images/products/ortho-gen-oil/packshot.webp', 30, true),
+  ('Syrups', 'syrups', 'Liquid herbal formulations in bottles and cartons.', '/images/products/b-safe/packshot.webp', 40, true),
+  ('Powders & Blends', 'powders', 'Powdered and herbal tea blends in tubs.', '/images/products/slim-tea/packshot.webp', 50, true)
 on conflict (slug) do update set
   name = excluded.name,
   description = excluded.description,
@@ -68,7 +73,7 @@ from (
       '{"format":"Capsules","pack":"Bottle"}',
       true,
       10,
-      '/images/products/ashwagandha-capsules.webp',
+      '/images/products/ashwagandha/packshot.webp',
       'Ashwagandha Capsules',
       'Ashwagandha Capsules from OM AYURVEDA HERBALS (₹399). View product details and order directly on WhatsApp.'
     ),
@@ -83,7 +88,7 @@ from (
       '{"format":"Tablets / Granules","pack":"Bottle"}',
       false,
       20,
-      '/images/products/yograj-guggul.webp',
+      '/images/products/yograj-guggul/packshot.webp',
       'Yograj Guggul',
       'Yograj Guggul from OM AYURVEDA HERBALS (₹999). View product packaging and order via WhatsApp.'
     ),
@@ -98,7 +103,7 @@ from (
       '{"format":"Capsules","pack":"Bottle"}',
       false,
       30,
-      '/images/products/herbal-nutrient-capsule.webp',
+      '/images/products/herbal-nutrient/packshot.webp',
       'Herbal Nutrient Capsule',
       'Herbal Nutrient Capsule from OM AYURVEDA HERBALS (₹700). View pack details and enquire on WhatsApp.'
     ),
@@ -113,7 +118,7 @@ from (
       '{"format":"Capsules","pack":"Bottle"}',
       false,
       40,
-      '/images/products/lip-o-gen-capsule.webp',
+      '/images/products/lip-o-gen/packshot.webp',
       'Lip-O-Gen Capsule',
       'Lip-O-Gen Capsule from OM AYURVEDA HERBALS (₹999). View pack details and order on WhatsApp.'
     ),
@@ -128,7 +133,7 @@ from (
       '{"format":"External Oil","pack":"100 ml Bottle"}',
       true,
       50,
-      '/images/products/ortho-gen-relax-oil.webp',
+      '/images/products/ortho-gen-oil/packshot.webp',
       'Ortho Gen Relax Oil',
       'Ortho Gen Relax Oil from OM AYURVEDA HERBALS (₹300). External-use oil available to order via WhatsApp.'
     ),
@@ -143,7 +148,7 @@ from (
       '{"format":"Capsules","pack":"Bottle"}',
       true,
       60,
-      '/images/products/moringa-capsules.webp',
+      '/images/products/moringa/packshot.webp',
       'Moringa Capsules',
       'Moringa Capsules from OM AYURVEDA HERBALS (₹999). View packaging and order directly on WhatsApp.'
     ),
@@ -158,7 +163,7 @@ from (
       '{"format":"Powder","pack":"Tub"}',
       false,
       70,
-      '/images/products/ayur-nutri-more-energy-booster.webp',
+      '/images/products/ayur-nutri-more/packshot.webp',
       'Ayur Nutri More Energy Booster Powder',
       'Ayur Nutri More Energy Booster Powder from OM AYURVEDA HERBALS (₹999). View pack and order via WhatsApp.'
     ),
@@ -173,7 +178,7 @@ from (
       '{"format":"Syrup","pack":"Bottle"}',
       false,
       80,
-      '/images/products/livi-kare-syrup.webp',
+      '/images/products/livi-kare/packshot.webp',
       'Livi Kare Syrup',
       'Livi Kare Syrup from OM AYURVEDA HERBALS (₹400). View pack details and enquire on WhatsApp.'
     ),
@@ -188,7 +193,7 @@ from (
       '{"format":"Syrup","pack":"Carton"}',
       true,
       90,
-      '/images/products/b-safe-syrup.webp',
+      '/images/products/b-safe/packshot.webp',
       'B-Safe Syrup',
       'B-Safe Syrup from OM AYURVEDA HERBALS (₹500). View retail carton and order via WhatsApp.'
     ),
@@ -203,7 +208,7 @@ from (
       '{"format":"Herbal Blend","pack":"Tub"}',
       false,
       100,
-      '/images/products/slim-tea.webp',
+      '/images/products/slim-tea/packshot.webp',
       'Slim Tea',
       'Slim Tea herbal blend from OM AYURVEDA HERBALS (₹1,500). View pack details and order on WhatsApp.'
     ),
@@ -218,7 +223,7 @@ from (
       '{"format":"Roll-On","pack":"9 ml Roll-On"}',
       false,
       110,
-      '/images/products/ortho-gen-roll-on.webp',
+      '/images/products/ortho-gen-roll-on/packshot.webp',
       'Ortho Gen Roll-On',
       'Ortho Gen Roll-On (9 ml) from OM AYURVEDA HERBALS (₹125). Compact external-use roll-on available via WhatsApp.'
     )
@@ -249,7 +254,7 @@ values (
     "eyebrow": "OM AYURVEDA HERBALS",
     "headline": "Ayurvedic & Herbal Formulations for Everyday Care",
     "supportingDescription": "Explore eleven Ayurvedic and herbal products across capsules, tablets, oils, syrups, and powders — presented in their original packaging with direct WhatsApp ordering.",
-    "heroImageUrl": "/images/products/ashwagandha-capsules.webp",
+    "heroImageUrl": "/images/products/ashwagandha/packshot.webp",
     "heroImageAlt": "OM AYURVEDA HERBALS Ashwagandha Capsules bottle",
     "brandIntroEyebrow": "About OM AYURVEDA HERBALS",
     "brandIntroTitle": "Authentic Packaging & Direct Customer Care",

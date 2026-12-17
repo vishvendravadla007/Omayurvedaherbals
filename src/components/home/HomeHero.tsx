@@ -9,6 +9,16 @@ import type { StorefrontBusinessSettings } from "@/lib/data/storefront";
 import { getWhatsAppEnquiryLink } from "@/lib/whatsapp";
 
 /**
+ * Seed/default hero image values mean "use the three-pack arch collage".
+ * The legacy flat path is kept so existing Supabase content keeps rendering
+ * the collage until it is edited in the admin portal.
+ */
+const DEFAULT_HERO_IMAGE_URLS = new Set([
+  "/images/products/ashwagandha-capsules.webp",
+  "/images/products/ashwagandha/packshot.webp",
+]);
+
+/**
  * Commercial storefront hero: left value proposition + direct WhatsApp trigger,
  * right botanical green arch framing real OM AYURVEDA HERBALS packshots.
  */
@@ -31,7 +41,7 @@ export function HomeHero({
   const subheading = homepage?.supportingDescription || hero.subheading;
   const customHeroImage =
     homepage?.heroImageUrl &&
-    homepage.heroImageUrl !== "/images/products/ashwagandha-capsules.webp"
+    !DEFAULT_HERO_IMAGE_URLS.has(homepage.heroImageUrl)
       ? { src: homepage.heroImageUrl, alt: homepage.heroImageAlt || headline }
       : null;
 

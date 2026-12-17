@@ -396,7 +396,7 @@ export function ProductForm({
                   id="prod-fallback-img"
                   value={primaryImageUrl}
                   onChange={(e) => setPrimaryImageUrl(e.target.value)}
-                  placeholder="/images/products/ashwagandha-capsules.webp"
+                  placeholder="/images/products/ashwagandha/packshot.webp"
                 />
               </div>
 

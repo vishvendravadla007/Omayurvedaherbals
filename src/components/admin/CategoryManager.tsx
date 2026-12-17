@@ -330,7 +330,7 @@ export function CategoryManager({
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, imageUrl: e.target.value }))
                 }
-                placeholder="/images/products/ashwagandha-capsules.webp"
+                placeholder="/images/products/ashwagandha/packshot.webp"
               />
             </div>
 

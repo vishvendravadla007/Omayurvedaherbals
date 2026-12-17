@@ -16,6 +16,12 @@ export type CatalogueCategory = {
 export type CatalogueImage = {
   src: string;
   alt: string;
+  /**
+   * `cover` marks full-bleed 4:5 photographs (enhanced originals, studio
+   * packshots, label close-ups and gallery panels). When omitted, the image
+   * is treated as a transparent cut-out and fitted with `object-contain`.
+   */
+  fit?: "cover" | "contain";
 };
 
 export type CatalogueProduct = {
@@ -40,8 +46,38 @@ export type CatalogueProduct = {
   manufacturerInformation?: string;
   seoTitle?: string;
   seoDescription?: string;
+  /** Primary card/hero image (transparent cut-out on the redesigned storefront). */
   image: CatalogueImage;
+  /** Product-detail gallery; enhanced originals first, studio second, label detail third. */
   images?: CatalogueImage[];
+  /** 4:5 800×1000 card variant used for social/Open Graph previews. */
+  cardImage?: string;
+};
+
+/** Full-bleed 4:5 photograph shown with `object-cover` in the PDP gallery. */
+function productPhoto(src: string, alt: string): CatalogueImage {
+  return { src, alt, fit: "cover" };
+}
+
+/**
+ * Flat cut-out paths used by the catalogue before the enhanced per-product
+ * folders were introduced. Existing Supabase rows may still store these as
+ * `primary_image_url`; the storefront resolves them to the curated enhanced
+ * media instead of serving the unenhanced files.
+ */
+export const legacyProductImagePaths: Record<string, string> = {
+  "ashwagandha-capsules": "/images/products/ashwagandha-capsules.webp",
+  "yograj-guggul": "/images/products/yograj-guggul.webp",
+  "herbal-nutrient-capsule": "/images/products/herbal-nutrient-capsule.webp",
+  "lip-o-gen-capsule": "/images/products/lip-o-gen-capsule.webp",
+  "ortho-gen-relax-oil": "/images/products/ortho-gen-relax-oil.webp",
+  "moringa-capsules": "/images/products/moringa-capsules.webp",
+  "ayur-nutri-more-energy-booster":
+    "/images/products/ayur-nutri-more-energy-booster.webp",
+  "livi-kare-syrup": "/images/products/livi-kare-syrup.webp",
+  "b-safe-syrup": "/images/products/b-safe-syrup.webp",
+  "slim-tea": "/images/products/slim-tea.webp",
+  "ortho-gen-roll-on": "/images/products/ortho-gen-roll-on.webp",
 };
 
 export const catalogueContent = {
@@ -70,31 +106,31 @@ export const catalogueContent = {
       id: "capsules",
       name: "Capsules",
       description: "Botanical capsule formulations in sealed bottles.",
-      imageSrc: "/images/products/ashwagandha-capsules.webp",
+      imageSrc: "/images/products/ashwagandha/packshot.webp",
     },
     {
       id: "tablets",
       name: "Tablets",
       description: "Traditional Ayurvedic tablet preparations.",
-      imageSrc: "/images/products/yograj-guggul.webp",
+      imageSrc: "/images/products/yograj-guggul/packshot.webp",
     },
     {
       id: "oils",
       name: "Oils & Roll-Ons",
       description: "Topical external-use oil and roll-on packs.",
-      imageSrc: "/images/products/ortho-gen-relax-oil.webp",
+      imageSrc: "/images/products/ortho-gen-oil/packshot.webp",
     },
     {
       id: "syrups",
       name: "Syrups",
       description: "Liquid herbal formulations in bottles and cartons.",
-      imageSrc: "/images/products/b-safe-syrup.webp",
+      imageSrc: "/images/products/b-safe/packshot.webp",
     },
     {
       id: "powders",
       name: "Powders & Blends",
       description: "Powdered and herbal tea blends in tubs.",
-      imageSrc: "/images/products/slim-tea.webp",
+      imageSrc: "/images/products/slim-tea/packshot.webp",
     },
   ] as CatalogueCategory[],
 
@@ -112,9 +148,36 @@ export const catalogueContent = {
       seoDescription:
         "Ashwagandha Capsules from OM AYURVEDA HERBALS (₹399). View product details and order directly on WhatsApp.",
       image: {
-        src: "/images/products/ashwagandha-capsules.webp",
+        src: "/images/products/ashwagandha/packshot.webp",
         alt: "OM AYURVEDA HERBALS Ashwagandha Capsules bottle",
       },
+      cardImage: "/images/products/ashwagandha/card.webp",
+      images: [
+        productPhoto(
+          "/images/products/ashwagandha/original-enhanced-4x5.webp",
+          "Ashwagandha Capsules pack, front view with the brand logo and root illustration",
+        ),
+        productPhoto(
+          "/images/products/ashwagandha/studio.webp",
+          "Studio packshot of Ashwagandha Capsules on a warm ivory background",
+        ),
+        productPhoto(
+          "/images/products/ashwagandha/closeup.webp",
+          "Close-up of the Ashwagandha Capsules front label",
+        ),
+        productPhoto(
+          "/images/products/ashwagandha/gallery-front-sealed.webp",
+          "Sealed Ashwagandha Capsules pack photographed on a grass surface",
+        ),
+        productPhoto(
+          "/images/products/ashwagandha/gallery-pack-facts.webp",
+          "Ashwagandha Capsules back label showing pack quantity and statutory details",
+        ),
+        productPhoto(
+          "/images/products/ashwagandha/gallery-benefits.webp",
+          "Ashwagandha Capsules printed information panel",
+        ),
+      ],
     },
     {
       id: "yograj-guggul",
@@ -130,9 +193,32 @@ export const catalogueContent = {
       seoDescription:
         "Yograj Guggul from OM AYURVEDA HERBALS (₹999). View product packaging and order via WhatsApp.",
       image: {
-        src: "/images/products/yograj-guggul.webp",
+        src: "/images/products/yograj-guggul/packshot.webp",
         alt: "OM AYURVEDA HERBALS Yograj Guggul bottle",
       },
+      cardImage: "/images/products/yograj-guggul/card.webp",
+      images: [
+        productPhoto(
+          "/images/products/yograj-guggul/original-enhanced-4x5.webp",
+          "Yograj Guggul pack, front view with the OM Ayurveda Herbals logo",
+        ),
+        productPhoto(
+          "/images/products/yograj-guggul/studio.webp",
+          "Studio packshot of Yograj Guggul on a warm ivory background",
+        ),
+        productPhoto(
+          "/images/products/yograj-guggul/closeup.webp",
+          "Close-up of the Yograj Guggul front label",
+        ),
+        productPhoto(
+          "/images/products/yograj-guggul/gallery-pack-facts.webp",
+          "Yograj Guggul back label showing net quantity and statutory details",
+        ),
+        productPhoto(
+          "/images/products/yograj-guggul/gallery-benefits.webp",
+          "Yograj Guggul printed formulation information panel",
+        ),
+      ],
     },
     {
       id: "herbal-nutrient-capsule",
@@ -147,9 +233,36 @@ export const catalogueContent = {
       seoDescription:
         "Herbal Nutrient Capsule from OM AYURVEDA HERBALS (₹700). View pack details and enquire on WhatsApp.",
       image: {
-        src: "/images/products/herbal-nutrient-capsule.webp",
+        src: "/images/products/herbal-nutrient/packshot.webp",
         alt: "OM AYURVEDA HERBALS Herbal Nutrient Capsule bottle",
       },
+      cardImage: "/images/products/herbal-nutrient/card.webp",
+      images: [
+        productPhoto(
+          "/images/products/herbal-nutrient/original-enhanced-4x5.webp",
+          "Herbal Nutrient Capsule pack, front view",
+        ),
+        productPhoto(
+          "/images/products/herbal-nutrient/studio.webp",
+          "Studio packshot of Herbal Nutrient Capsule on a warm ivory background",
+        ),
+        productPhoto(
+          "/images/products/herbal-nutrient/closeup.webp",
+          "Close-up of the Herbal Nutrient Capsule front label",
+        ),
+        productPhoto(
+          "/images/products/herbal-nutrient/gallery-front-alt.webp",
+          "Herbal Nutrient Capsule pack at a three-quarter angle",
+        ),
+        productPhoto(
+          "/images/products/herbal-nutrient/gallery-pack-facts.webp",
+          "Herbal Nutrient Capsule back label showing net quantity and statutory details",
+        ),
+        productPhoto(
+          "/images/products/herbal-nutrient/gallery-ingredients.webp",
+          "Herbal Nutrient Capsule printed ingredient panel",
+        ),
+      ],
     },
     {
       id: "lip-o-gen-capsule",
@@ -164,9 +277,32 @@ export const catalogueContent = {
       seoDescription:
         "Lip-O-Gen Capsule from OM AYURVEDA HERBALS (₹999). View pack details and order on WhatsApp.",
       image: {
-        src: "/images/products/lip-o-gen-capsule.webp",
+        src: "/images/products/lip-o-gen/packshot.webp",
         alt: "OM AYURVEDA HERBALS Lip-O-Gen Capsule bottle",
       },
+      cardImage: "/images/products/lip-o-gen/card.webp",
+      images: [
+        productPhoto(
+          "/images/products/lip-o-gen/original-enhanced-4x5.webp",
+          "Lip-O-Gen Capsule pack, front view with heart illustration",
+        ),
+        productPhoto(
+          "/images/products/lip-o-gen/studio.webp",
+          "Studio packshot of Lip-O-Gen Capsule on a warm ivory background",
+        ),
+        productPhoto(
+          "/images/products/lip-o-gen/closeup.webp",
+          "Close-up of the Lip-O-Gen Capsule front label",
+        ),
+        productPhoto(
+          "/images/products/lip-o-gen/gallery-pack-facts.webp",
+          "Lip-O-Gen Capsule back label showing net quantity and statutory details",
+        ),
+        productPhoto(
+          "/images/products/lip-o-gen/gallery-ingredients.webp",
+          "Lip-O-Gen Capsule printed ingredient and suggested-use panel",
+        ),
+      ],
     },
     {
       id: "ortho-gen-relax-oil",
@@ -181,9 +317,32 @@ export const catalogueContent = {
       seoDescription:
         "Ortho Gen Relax Oil from OM AYURVEDA HERBALS (₹300). External-use oil available to order via WhatsApp.",
       image: {
-        src: "/images/products/ortho-gen-relax-oil.webp",
+        src: "/images/products/ortho-gen-oil/packshot.webp",
         alt: "OM AYURVEDA HERBALS Ortho Gen Relax Pain Relief Oil bottle",
       },
+      cardImage: "/images/products/ortho-gen-oil/card.webp",
+      images: [
+        productPhoto(
+          "/images/products/ortho-gen-oil/original-enhanced-4x5.webp",
+          "Ortho Gen Relax Pain Relief Oil bottle, front three-quarter view",
+        ),
+        productPhoto(
+          "/images/products/ortho-gen-oil/studio.webp",
+          "Studio packshot of Ortho Gen Relax Pain Relief Oil on a warm ivory background",
+        ),
+        productPhoto(
+          "/images/products/ortho-gen-oil/closeup.webp",
+          "Close-up of the Ortho Gen Relax Pain Relief Oil label",
+        ),
+        productPhoto(
+          "/images/products/ortho-gen-oil/gallery-pack-facts.webp",
+          "Ortho Gen Relax Pain Relief Oil back label showing net quantity and statutory details",
+        ),
+        productPhoto(
+          "/images/products/ortho-gen-oil/gallery-ingredients.webp",
+          "Ortho Gen Relax Pain Relief Oil printed ingredient and direction panel",
+        ),
+      ],
     },
     {
       id: "moringa-capsules",
@@ -198,9 +357,32 @@ export const catalogueContent = {
       seoDescription:
         "Moringa Capsules from OM AYURVEDA HERBALS (₹999). View packaging and order directly on WhatsApp.",
       image: {
-        src: "/images/products/moringa-capsules.webp",
+        src: "/images/products/moringa/packshot.webp",
         alt: "OM AYURVEDA HERBALS Moringa Capsules bottle",
       },
+      cardImage: "/images/products/moringa/card.webp",
+      images: [
+        productPhoto(
+          "/images/products/moringa/original-enhanced-4x5.webp",
+          "Moringa Capsules pack, front view with gold band label",
+        ),
+        productPhoto(
+          "/images/products/moringa/studio.webp",
+          "Studio packshot of Moringa Capsules on a warm ivory background",
+        ),
+        productPhoto(
+          "/images/products/moringa/closeup.webp",
+          "Close-up of the Moringa Capsules front label",
+        ),
+        productPhoto(
+          "/images/products/moringa/gallery-pack-facts.webp",
+          "Moringa Capsules back label showing net quantity and statutory details",
+        ),
+        productPhoto(
+          "/images/products/moringa/gallery-benefits.webp",
+          "Moringa Capsules printed information panel",
+        ),
+      ],
     },
     {
       id: "ayur-nutri-more-energy-booster",
@@ -215,9 +397,32 @@ export const catalogueContent = {
       seoDescription:
         "Ayur Nutri More Energy Booster Powder from OM AYURVEDA HERBALS (₹999). View pack and order via WhatsApp.",
       image: {
-        src: "/images/products/ayur-nutri-more-energy-booster.webp",
+        src: "/images/products/ayur-nutri-more/packshot.webp",
         alt: "OM AYURVEDA HERBALS Ayur Nutri More Energy Booster Powder tub",
       },
+      cardImage: "/images/products/ayur-nutri-more/card.webp",
+      images: [
+        productPhoto(
+          "/images/products/ayur-nutri-more/original-enhanced-4x5.webp",
+          "Ayur Nutri MORE Energy Booster Powder tub, front view",
+        ),
+        productPhoto(
+          "/images/products/ayur-nutri-more/studio.webp",
+          "Studio packshot of Ayur Nutri MORE Energy Booster Powder on a warm ivory background",
+        ),
+        productPhoto(
+          "/images/products/ayur-nutri-more/closeup.webp",
+          "Close-up of the Ayur Nutri MORE Energy Booster Powder label",
+        ),
+        productPhoto(
+          "/images/products/ayur-nutri-more/gallery-pack-facts.webp",
+          "Ayur Nutri MORE Energy Booster Powder back label showing net quantity and statutory details",
+        ),
+        productPhoto(
+          "/images/products/ayur-nutri-more/gallery-supplement-facts.webp",
+          "Ayur Nutri MORE Energy Booster Powder printed supplement facts panel",
+        ),
+      ],
     },
     {
       id: "livi-kare-syrup",
@@ -232,9 +437,32 @@ export const catalogueContent = {
       seoDescription:
         "Livi Kare Syrup from OM AYURVEDA HERBALS (₹400). View pack details and enquire on WhatsApp.",
       image: {
-        src: "/images/products/livi-kare-syrup.webp",
+        src: "/images/products/livi-kare/packshot.webp",
         alt: "OM AYURVEDA HERBALS Livi Kare Syrup bottle",
       },
+      cardImage: "/images/products/livi-kare/card.webp",
+      images: [
+        productPhoto(
+          "/images/products/livi-kare/original-enhanced-4x5.webp",
+          "Livi Kare Syrup bottle, front view",
+        ),
+        productPhoto(
+          "/images/products/livi-kare/studio.webp",
+          "Studio packshot of Livi Kare Syrup on a warm ivory background",
+        ),
+        productPhoto(
+          "/images/products/livi-kare/closeup.webp",
+          "Close-up of the Livi Kare Syrup label",
+        ),
+        productPhoto(
+          "/images/products/livi-kare/gallery-pack-facts.webp",
+          "Livi Kare Syrup back label showing net quantity and statutory details",
+        ),
+        productPhoto(
+          "/images/products/livi-kare/gallery-ingredients.webp",
+          "Livi Kare Syrup printed ingredient panel",
+        ),
+      ],
     },
     {
       id: "b-safe-syrup",
@@ -249,9 +477,40 @@ export const catalogueContent = {
       seoDescription:
         "B-Safe Syrup from OM AYURVEDA HERBALS (₹500). View retail carton and order via WhatsApp.",
       image: {
-        src: "/images/products/b-safe-syrup.webp",
+        src: "/images/products/b-safe/packshot.webp",
         alt: "OM AYURVEDA HERBALS B-Safe Syrup carton",
       },
+      cardImage: "/images/products/b-safe/card.webp",
+      images: [
+        productPhoto(
+          "/images/products/b-safe/original-enhanced-4x5.webp",
+          "B-Safe Syrup carton, front view",
+        ),
+        productPhoto(
+          "/images/products/b-safe/studio.webp",
+          "Studio packshot of B-Safe Syrup on a warm ivory background",
+        ),
+        productPhoto(
+          "/images/products/b-safe/closeup.webp",
+          "Close-up of the B-Safe Syrup carton front",
+        ),
+        productPhoto(
+          "/images/products/b-safe/gallery-front-alt.webp",
+          "B-Safe Syrup carton at a slight angle on a grass surface",
+        ),
+        productPhoto(
+          "/images/products/b-safe/gallery-pack-facts.webp",
+          "B-Safe Syrup back label showing net quantity and statutory details",
+        ),
+        productPhoto(
+          "/images/products/b-safe/gallery-pack-facts-alt.webp",
+          "B-Safe Syrup back label photographed from a second angle",
+        ),
+        productPhoto(
+          "/images/products/b-safe/gallery-ingredients.webp",
+          "B-Safe Syrup printed ingredient panel",
+        ),
+      ],
     },
     {
       id: "slim-tea",
@@ -266,9 +525,32 @@ export const catalogueContent = {
       seoDescription:
         "Slim Tea herbal blend from OM AYURVEDA HERBALS (₹1,500). View pack details and order on WhatsApp.",
       image: {
-        src: "/images/products/slim-tea.webp",
+        src: "/images/products/slim-tea/packshot.webp",
         alt: "Slim Tea herbal blend tub marketed by OM AYURVEDA HERBALS",
       },
+      cardImage: "/images/products/slim-tea/card.webp",
+      images: [
+        productPhoto(
+          "/images/products/slim-tea/original-enhanced-4x5.webp",
+          "Slim Tea tub with green label and the words A Blend of Herbs",
+        ),
+        productPhoto(
+          "/images/products/slim-tea/studio.webp",
+          "Studio packshot of Slim Tea on a warm ivory background",
+        ),
+        productPhoto(
+          "/images/products/slim-tea/closeup.webp",
+          "Close-up of the Slim Tea front label",
+        ),
+        productPhoto(
+          "/images/products/slim-tea/gallery-composition.webp",
+          "Slim Tea printed composition panel",
+        ),
+        productPhoto(
+          "/images/products/slim-tea/gallery-pack-facts.webp",
+          "Slim Tea back label showing net quantity and statutory details",
+        ),
+      ],
     },
     {
       id: "ortho-gen-roll-on",
@@ -283,9 +565,28 @@ export const catalogueContent = {
       seoDescription:
         "Ortho Gen Roll-On (9 ml) from OM AYURVEDA HERBALS (₹125). Compact external-use roll-on available via WhatsApp.",
       image: {
-        src: "/images/products/ortho-gen-roll-on.webp",
+        src: "/images/products/ortho-gen-roll-on/packshot.webp",
         alt: "OM AYURVEDA HERBALS Ortho Gen Deep Pain Relief 9 ml Roll-On",
       },
+      cardImage: "/images/products/ortho-gen-roll-on/card.webp",
+      images: [
+        productPhoto(
+          "/images/products/ortho-gen-roll-on/original-enhanced-4x5.webp",
+          "Ortho Gen Deep Pain Relief Roll-On, front view",
+        ),
+        productPhoto(
+          "/images/products/ortho-gen-roll-on/studio.webp",
+          "Studio packshot of Ortho Gen Deep Pain Relief Roll-On on a warm ivory background",
+        ),
+        productPhoto(
+          "/images/products/ortho-gen-roll-on/closeup.webp",
+          "Close-up of the Ortho Gen Deep Pain Relief Roll-On label",
+        ),
+        productPhoto(
+          "/images/products/ortho-gen-roll-on/gallery-pack-facts.webp",
+          "Ortho Gen Deep Pain Relief Roll-On back label showing net quantity and statutory details",
+        ),
+      ],
     },
   ] as CatalogueProduct[],
 

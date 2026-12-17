@@ -35,15 +35,31 @@ export async function generateMetadata({
     return { title: "Product not found" };
   }
 
+  const description =
+    product.seoDescription ??
+    `${product.name} from OM AYURVEDA HERBALS, listed at ${formatPrice(
+      product.promotionalPrice ?? product.price,
+    )}. View product packaging and order via WhatsApp.`;
+
   return {
     title: product.seoTitle ?? product.name,
-    description:
-      product.seoDescription ??
-      `${product.name} from OM AYURVEDA HERBALS, listed at ${formatPrice(
-        product.promotionalPrice ?? product.price,
-      )}. View product packaging and order via WhatsApp.`,
+    description,
     alternates: {
       canonical: `/products/${product.slug}`,
+    },
+    openGraph: {
+      title: product.seoTitle ?? product.name,
+      description,
+      url: `/products/${product.slug}`,
+      type: "website",
+      images: [
+        {
+          url: product.cardImage ?? product.image.src,
+          width: product.cardImage ? 800 : undefined,
+          height: product.cardImage ? 1000 : undefined,
+          alt: product.image.alt,
+        },
+      ],
     },
   };
 }

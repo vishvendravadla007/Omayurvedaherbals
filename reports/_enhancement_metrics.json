@@ -1,0 +1,574 @@
+[
+  {
+    "slug": "ashwagandha",
+    "source": "WhatsApp Image 2026-12-11 at 8.43.30 AM.jpeg",
+    "source_size": [
+      715,
+      1600
+    ],
+    "source_kb": 182.2,
+    "before": {
+      "sharpness": 259.5,
+      "noise": 7.5,
+      "mean_luma": 111.9,
+      "contrast": 61.5,
+      "colorfulness": 55.1
+    },
+    "after": {
+      "sharpness": 288.7,
+      "noise": 1.0,
+      "mean_luma": 117.6,
+      "contrast": 63.0,
+      "colorfulness": 53.0
+    },
+    "outputs": {
+      "original-enhanced.webp": {
+        "w": 2000,
+        "h": 4476,
+        "kb": 782.9
+      },
+      "original-enhanced-4x5.webp": {
+        "w": 1600,
+        "h": 2000,
+        "kb": 259.1
+      },
+      "studio.webp": {
+        "w": 2000,
+        "h": 2500,
+        "kb": 94.2
+      },
+      "closeup.webp": {
+        "w": 1600,
+        "h": 2000,
+        "kb": 121.6
+      },
+      "card.webp": {
+        "w": 800,
+        "h": 1000,
+        "kb": 103.7
+      }
+    },
+    "gallery_count": 3,
+    "gallery_kb": 438.0
+  },
+  {
+    "slug": "yograj-guggul",
+    "source": "WhatsApp Image 2026-12-11 at 8.43.31 AM.jpeg",
+    "source_size": [
+      715,
+      1600
+    ],
+    "source_kb": 183.9,
+    "before": {
+      "sharpness": 303.5,
+      "noise": 8.0,
+      "mean_luma": 113.5,
+      "contrast": 51.3,
+      "colorfulness": 66.4
+    },
+    "after": {
+      "sharpness": 299.9,
+      "noise": 0.9,
+      "mean_luma": 115.4,
+      "contrast": 54.4,
+      "colorfulness": 64.2
+    },
+    "outputs": {
+      "original-enhanced.webp": {
+        "w": 2000,
+        "h": 4476,
+        "kb": 782.5
+      },
+      "original-enhanced-4x5.webp": {
+        "w": 1600,
+        "h": 2000,
+        "kb": 259.5
+      },
+      "studio.webp": {
+        "w": 2000,
+        "h": 2500,
+        "kb": 101.9
+      },
+      "closeup.webp": {
+        "w": 1600,
+        "h": 2000,
+        "kb": 136.0
+      },
+      "card.webp": {
+        "w": 800,
+        "h": 1000,
+        "kb": 103.7
+      }
+    },
+    "gallery_count": 2,
+    "gallery_kb": 308.5
+  },
+  {
+    "slug": "herbal-nutrient",
+    "source": "WhatsApp Image 2026-12-11 at 8.43.33 AM.jpeg",
+    "source_size": [
+      715,
+      1600
+    ],
+    "source_kb": 163.4,
+    "before": {
+      "sharpness": 184.6,
+      "noise": 6.2,
+      "mean_luma": 105.4,
+      "contrast": 56.5,
+      "colorfulness": 61.2
+    },
+    "after": {
+      "sharpness": 215.2,
+      "noise": 0.8,
+      "mean_luma": 113.2,
+      "contrast": 59.6,
+      "colorfulness": 58.6
+    },
+    "outputs": {
+      "original-enhanced.webp": {
+        "w": 2000,
+        "h": 4476,
+        "kb": 652.0
+      },
+      "original-enhanced-4x5.webp": {
+        "w": 1600,
+        "h": 2000,
+        "kb": 250.1
+      },
+      "studio.webp": {
+        "w": 2000,
+        "h": 2500,
+        "kb": 124.9
+      },
+      "closeup.webp": {
+        "w": 1600,
+        "h": 2000,
+        "kb": 180.4
+      },
+      "card.webp": {
+        "w": 800,
+        "h": 1000,
+        "kb": 101.5
+      }
+    },
+    "gallery_count": 3,
+    "gallery_kb": 498.9
+  },
+  {
+    "slug": "lip-o-gen",
+    "source": "WhatsApp Image 2026-12-11 at 8.43.36 AM (1).jpeg",
+    "source_size": [
+      715,
+      1600
+    ],
+    "source_kb": 151.3,
+    "before": {
+      "sharpness": 169.7,
+      "noise": 6.3,
+      "mean_luma": 102.1,
+      "contrast": 56.8,
+      "colorfulness": 58.5
+    },
+    "after": {
+      "sharpness": 191.8,
+      "noise": 0.7,
+      "mean_luma": 110.4,
+      "contrast": 60.1,
+      "colorfulness": 56.4
+    },
+    "outputs": {
+      "original-enhanced.webp": {
+        "w": 2000,
+        "h": 4476,
+        "kb": 607.4
+      },
+      "original-enhanced-4x5.webp": {
+        "w": 1600,
+        "h": 2000,
+        "kb": 226.8
+      },
+      "studio.webp": {
+        "w": 2000,
+        "h": 2500,
+        "kb": 103.6
+      },
+      "closeup.webp": {
+        "w": 1600,
+        "h": 2000,
+        "kb": 135.1
+      },
+      "card.webp": {
+        "w": 800,
+        "h": 1000,
+        "kb": 87.9
+      }
+    },
+    "gallery_count": 2,
+    "gallery_kb": 288.7
+  },
+  {
+    "slug": "ortho-gen-oil",
+    "source": "WhatsApp Image 2026-12-11 at 8.43.39 AM.jpeg",
+    "source_size": [
+      715,
+      1600
+    ],
+    "source_kb": 161.9,
+    "before": {
+      "sharpness": 181.3,
+      "noise": 6.4,
+      "mean_luma": 115.2,
+      "contrast": 48.9,
+      "colorfulness": 74.2
+    },
+    "after": {
+      "sharpness": 201.6,
+      "noise": 0.8,
+      "mean_luma": 121.0,
+      "contrast": 54.3,
+      "colorfulness": 70.5
+    },
+    "outputs": {
+      "original-enhanced.webp": {
+        "w": 2000,
+        "h": 4476,
+        "kb": 626.9
+      },
+      "original-enhanced-4x5.webp": {
+        "w": 1600,
+        "h": 2000,
+        "kb": 263.8
+      },
+      "studio.webp": {
+        "w": 2000,
+        "h": 2500,
+        "kb": 101.9
+      },
+      "closeup.webp": {
+        "w": 1600,
+        "h": 2000,
+        "kb": 205.2
+      },
+      "card.webp": {
+        "w": 800,
+        "h": 1000,
+        "kb": 105.9
+      }
+    },
+    "gallery_count": 2,
+    "gallery_kb": 332.4
+  },
+  {
+    "slug": "moringa",
+    "source": "WhatsApp Image 2026-12-11 at 8.43.40 AM (1).jpeg",
+    "source_size": [
+      715,
+      1600
+    ],
+    "source_kb": 144.5,
+    "before": {
+      "sharpness": 150.7,
+      "noise": 5.9,
+      "mean_luma": 98.7,
+      "contrast": 55.5,
+      "colorfulness": 54.6
+    },
+    "after": {
+      "sharpness": 164.1,
+      "noise": 0.7,
+      "mean_luma": 106.0,
+      "contrast": 57.8,
+      "colorfulness": 52.3
+    },
+    "outputs": {
+      "original-enhanced.webp": {
+        "w": 2000,
+        "h": 4476,
+        "kb": 572.1
+      },
+      "original-enhanced-4x5.webp": {
+        "w": 1600,
+        "h": 2000,
+        "kb": 204.1
+      },
+      "studio.webp": {
+        "w": 2000,
+        "h": 2500,
+        "kb": 94.0
+      },
+      "closeup.webp": {
+        "w": 1600,
+        "h": 2000,
+        "kb": 124.8
+      },
+      "card.webp": {
+        "w": 800,
+        "h": 1000,
+        "kb": 81.4
+      }
+    },
+    "gallery_count": 2,
+    "gallery_kb": 280.9
+  },
+  {
+    "slug": "livi-kare",
+    "source": "WhatsApp Image 2026-12-11 at 8.43.42 AM.jpeg",
+    "source_size": [
+      715,
+      1600
+    ],
+    "source_kb": 174.7,
+    "before": {
+      "sharpness": 320.3,
+      "noise": 8.1,
+      "mean_luma": 118.3,
+      "contrast": 56.6,
+      "colorfulness": 68.7
+    },
+    "after": {
+      "sharpness": 372.0,
+      "noise": 1.0,
+      "mean_luma": 126.0,
+      "contrast": 62.2,
+      "colorfulness": 65.8
+    },
+    "outputs": {
+      "original-enhanced.webp": {
+        "w": 2000,
+        "h": 4476,
+        "kb": 714.6
+      },
+      "original-enhanced-4x5.webp": {
+        "w": 1600,
+        "h": 2000,
+        "kb": 300.9
+      },
+      "studio.webp": {
+        "w": 2000,
+        "h": 2500,
+        "kb": 124.0
+      },
+      "closeup.webp": {
+        "w": 1600,
+        "h": 2000,
+        "kb": 243.6
+      },
+      "card.webp": {
+        "w": 800,
+        "h": 1000,
+        "kb": 123.2
+      }
+    },
+    "gallery_count": 2,
+    "gallery_kb": 278.3
+  },
+  {
+    "slug": "ayur-nutri-more",
+    "source": "WhatsApp Image 2026-12-11 at 8.43.42 AM (2).jpeg",
+    "source_size": [
+      715,
+      1600
+    ],
+    "source_kb": 183.8,
+    "before": {
+      "sharpness": 372.7,
+      "noise": 8.8,
+      "mean_luma": 131.0,
+      "contrast": 62.7,
+      "colorfulness": 54.6
+    },
+    "after": {
+      "sharpness": 439.1,
+      "noise": 1.2,
+      "mean_luma": 137.2,
+      "contrast": 64.3,
+      "colorfulness": 53.4
+    },
+    "outputs": {
+      "original-enhanced.webp": {
+        "w": 2000,
+        "h": 4476,
+        "kb": 811.3
+      },
+      "original-enhanced-4x5.webp": {
+        "w": 1600,
+        "h": 2000,
+        "kb": 178.5
+      },
+      "studio.webp": {
+        "w": 2000,
+        "h": 2500,
+        "kb": 100.7
+      },
+      "closeup.webp": {
+        "w": 1600,
+        "h": 2000,
+        "kb": 172.4
+      },
+      "card.webp": {
+        "w": 800,
+        "h": 1000,
+        "kb": 75.2
+      }
+    },
+    "gallery_count": 2,
+    "gallery_kb": 325.7
+  },
+  {
+    "slug": "ortho-gen-roll-on",
+    "source": "WhatsApp Image 2026-12-11 at 8.43.45 AM.jpeg",
+    "source_size": [
+      715,
+      1600
+    ],
+    "source_kb": 262.2,
+    "before": {
+      "sharpness": 611.3,
+      "noise": 11.6,
+      "mean_luma": 108.2,
+      "contrast": 43.9,
+      "colorfulness": 73.0
+    },
+    "after": {
+      "sharpness": 771.1,
+      "noise": 1.9,
+      "mean_luma": 115.9,
+      "contrast": 51.0,
+      "colorfulness": 67.8
+    },
+    "outputs": {
+      "original-enhanced.webp": {
+        "w": 2000,
+        "h": 4476,
+        "kb": 1306.1
+      },
+      "original-enhanced-4x5.webp": {
+        "w": 1600,
+        "h": 2000,
+        "kb": 542.9
+      },
+      "studio.webp": {
+        "w": 2000,
+        "h": 2500,
+        "kb": 69.3
+      },
+      "closeup.webp": {
+        "w": 1600,
+        "h": 2000,
+        "kb": 248.1
+      },
+      "card.webp": {
+        "w": 800,
+        "h": 1000,
+        "kb": 220.2
+      }
+    },
+    "gallery_count": 1,
+    "gallery_kb": 323.0
+  },
+  {
+    "slug": "b-safe",
+    "source": "WhatsApp Image 2026-12-11 at 8.43.47 AM.jpeg",
+    "source_size": [
+      715,
+      1600
+    ],
+    "source_kb": 177.4,
+    "before": {
+      "sharpness": 430.6,
+      "noise": 8.9,
+      "mean_luma": 134.9,
+      "contrast": 60.6,
+      "colorfulness": 73.2
+    },
+    "after": {
+      "sharpness": 526.9,
+      "noise": 1.1,
+      "mean_luma": 146.8,
+      "contrast": 65.6,
+      "colorfulness": 70.1
+    },
+    "outputs": {
+      "original-enhanced.webp": {
+        "w": 2000,
+        "h": 4476,
+        "kb": 737.6
+      },
+      "original-enhanced-4x5.webp": {
+        "w": 1600,
+        "h": 2000,
+        "kb": 310.8
+      },
+      "studio.webp": {
+        "w": 2000,
+        "h": 2500,
+        "kb": 148.1
+      },
+      "closeup.webp": {
+        "w": 1600,
+        "h": 2000,
+        "kb": 291.7
+      },
+      "card.webp": {
+        "w": 800,
+        "h": 1000,
+        "kb": 124.3
+      }
+    },
+    "gallery_count": 4,
+    "gallery_kb": 797.9
+  },
+  {
+    "slug": "slim-tea",
+    "source": "WhatsApp Image 2026-12-11 at 8.43.47 AM (1).jpeg",
+    "source_size": [
+      715,
+      1600
+    ],
+    "source_kb": 157.4,
+    "before": {
+      "sharpness": 228.7,
+      "noise": 6.8,
+      "mean_luma": 112.3,
+      "contrast": 57.0,
+      "colorfulness": 55.2
+    },
+    "after": {
+      "sharpness": 277.0,
+      "noise": 0.9,
+      "mean_luma": 122.3,
+      "contrast": 60.1,
+      "colorfulness": 53.4
+    },
+    "outputs": {
+      "original-enhanced.webp": {
+        "w": 2000,
+        "h": 4476,
+        "kb": 655.4
+      },
+      "original-enhanced-4x5.webp": {
+        "w": 1600,
+        "h": 2000,
+        "kb": 214.9
+      },
+      "studio.webp": {
+        "w": 2000,
+        "h": 2500,
+        "kb": 117.1
+      },
+      "closeup.webp": {
+        "w": 1600,
+        "h": 2000,
+        "kb": 218.0
+      },
+      "card.webp": {
+        "w": 800,
+        "h": 1000,
+        "kb": 84.2
+      }
+    },
+    "gallery_count": 2,
+    "gallery_kb": 255.0
+  }
+]

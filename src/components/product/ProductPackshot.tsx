@@ -25,6 +25,9 @@ export function ProductPackshot({
   const [zoomOpen, setZoomOpen] = useState(false);
 
   const activeImage = images[selectedIndex] ?? images[0];
+  // Enhanced product photography fills the 4:5 frame edge to edge; transparent
+  // cut-outs and CMS-managed images keep the padded contain presentation.
+  const isPhotoGallery = images.every((image) => image.fit === "cover");
 
   useEffect(() => {
     setSelectedIndex(0);
@@ -43,14 +46,19 @@ export function ProductPackshot({
   return (
     <figure className="space-y-3">
       <div className="relative overflow-hidden rounded-lg border border-forest/12 bg-white p-4 sm:p-5">
-        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-md bg-sage-light p-6 sm:p-8">
+        <div
+          className={cn(
+            "relative aspect-[4/5] w-full overflow-hidden rounded-md bg-sage-light",
+            !isPhotoGallery && "p-6 sm:p-8",
+          )}
+        >
           <Image
             src={activeImage.src}
             alt={activeImage.alt}
             fill
             priority={priority}
             sizes="(min-width: 1024px) 440px, (min-width: 640px) 500px, 92vw"
-            className="object-contain"
+            className={isPhotoGallery ? "object-cover" : "object-contain"}
           />
         </div>
 
@@ -80,7 +88,8 @@ export function ProductPackshot({
                 aria-label={`Show image ${index + 1} of ${product.name}`}
                 aria-pressed={active}
                 className={cn(
-                  "relative aspect-square overflow-hidden rounded-md border bg-sage-light p-1.5 transition-colors",
+                  "relative overflow-hidden rounded-md border bg-sage-light transition-colors",
+                  isPhotoGallery ? "aspect-[4/5]" : "aspect-square p-1.5",
                   active
                     ? "border-forest ring-2 ring-forest/20"
                     : "border-forest/15 hover:border-forest/40",
@@ -91,7 +100,7 @@ export function ProductPackshot({
                   alt={img.alt}
                   fill
                   sizes="96px"
-                  className="object-contain p-1"
+                  className={isPhotoGallery ? "object-cover" : "object-contain p-1"}
                 />
               </button>
             );
@@ -128,13 +137,18 @@ export function ProductPackshot({
                 <X className="size-4" aria-hidden="true" />
               </button>
             </div>
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-md bg-sage-light p-6">
+            <div
+              className={cn(
+                "relative aspect-[4/5] w-full overflow-hidden rounded-md bg-sage-light",
+                !isPhotoGallery && "p-6",
+              )}
+            >
               <Image
                 src={activeImage.src}
                 alt={activeImage.alt}
                 fill
                 sizes="(min-width: 640px) 540px, 90vw"
-                className="object-contain"
+                className={isPhotoGallery ? "object-cover" : "object-contain"}
               />
             </div>
           </div>
