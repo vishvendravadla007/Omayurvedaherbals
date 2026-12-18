@@ -55,7 +55,7 @@ function OrderConfirmation({
   const { order, email } = result;
   const finalTotalLabel = formatPrice(order.totals.finalTotal);
   const summaryText = email.text ?? "";
-  const inboxEmail = email.bcc ?? fallbackEmail;
+  const inboxEmail = email.to || fallbackEmail;
 
   const mailtoHref = `mailto:${encodeURIComponent(
     inboxEmail,
@@ -112,16 +112,14 @@ function OrderConfirmation({
               <Mail className="mt-0.5 size-5 shrink-0 text-forest" aria-hidden="true" />
               <div className="text-sm leading-relaxed text-ink">
                 <p className="font-medium text-forest-deep">
-                  Order summary emailed to {email.to}
+                  Order details emailed to our team at {email.to}
                 </p>
-                {email.bcc ? (
-                  <p className="mt-0.5 text-xs text-ink-muted">
-                    A copy was sent to {email.bcc}.
-                  </p>
-                ) : null}
                 <p className="mt-0.5 text-xs text-ink-muted">
-                  If it does not arrive within a few minutes, check your spam or
-                  promotions folder.
+                  We&apos;ll reply to{" "}
+                  <strong className="font-medium text-ink">
+                    {email.replyTo ?? "your email"}
+                  </strong>{" "}
+                  to confirm batch availability, shipping and payment.
                 </p>
               </div>
             </div>
@@ -140,7 +138,7 @@ function OrderConfirmation({
                 <p className="mt-1 text-xs leading-relaxed text-ink-muted">
                   {email.status === "failed" && email.error
                     ? `${email.error} Send the summary below directly to ${inboxEmail} to confirm your order.`
-                    : `No email was sent because RESEND_API_KEY is missing. Use the buttons below to send this summary to ${inboxEmail} or to our team on WhatsApp.`}
+                    : `No email was sent because RESEND_API_KEY is missing. Use the buttons below to send this summary to our team at ${inboxEmail} or on WhatsApp.`}
                 </p>
               </div>
             </div>
@@ -543,7 +541,7 @@ export function CheckoutForm({
                 </span>
               ) : (
                 <span className="mt-1 block text-xs text-ink-muted">
-                  Your order summary is sent to this address.
+                  We&apos;ll use this address to contact you about your order.
                 </span>
               )}
             </label>
@@ -730,8 +728,8 @@ export function CheckoutForm({
 
         <p className="mt-3 text-xs leading-relaxed text-ink-muted">
           No payment is taken online. Submitting calculates your final total and
-          emails an order summary; our team then confirms stock, shipping and
-          payment with you.
+          emails the order details to our team; we then confirm stock, shipping
+          and payment with you.
         </p>
 
         <div className="mt-5 border-t border-forest/10 pt-4">

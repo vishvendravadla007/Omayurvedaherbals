@@ -109,10 +109,10 @@ Copy `.env.example` to `.env.local`. Nothing is required for the current design 
 | `CLOUDINARY_API_KEY` | Cloudinary API key (server-only) |
 | `CLOUDINARY_API_SECRET` | Cloudinary API secret (server-only) |
 | `CLOUDINARY_UPLOAD_FOLDER` | Upload folder; defaults to `omayurveda/products` |
-| `RESEND_API_KEY` | Resend key for checkout order-summary email (optional locally) |
-| `CHECKOUT_FROM_EMAIL` | Verified checkout sender; defaults to Resend's test sender |
-| `CHECKOUT_NOTIFICATION_EMAIL` | Store inbox for a BCC copy of each checkout summary |
-| `CONTACT_FORM_TO_EMAIL` | Contact form recipient; fallback for checkout notifications |
+| `RESEND_API_KEY` | Resend key for order-detail notification emails (optional locally) |
+| `CHECKOUT_FROM_EMAIL` | Verified sender for order notifications; defaults to Resend's test sender |
+| `CHECKOUT_NOTIFICATION_EMAIL` | Store inbox that receives every order request |
+| `CONTACT_FORM_TO_EMAIL` | Contact form recipient; fallback store inbox for order notifications |
 | `CHECKOUT_TEST_EMAIL` | Local/test only: prefills the checkout email field |
 
 Full setup and failure behaviour: [`docs/ENVIRONMENT.md`](./docs/ENVIRONMENT.md). The public site runs without any Supabase or Cloudinary value; admin routes fail closed with an explanatory notice instead of exposing an unprotected dashboard.
@@ -375,21 +375,28 @@ totals.
 
 `POST /api/checkout` validates the customer details and cart with Zod, checks
 same-origin and rate limits, recalculates the final total server-side (client
-prices are ignored), and builds the order summary. When `RESEND_API_KEY` is
-set, the summary is emailed to the customer with a BCC copy to
-`CHECKOUT_NOTIFICATION_EMAIL` (falling back to `CONTACT_FORM_TO_EMAIL`). When
-the key is missing, no email is sent and no order is persisted; the confirmation
-screen shows the full summary with `mailto:`, copy and WhatsApp fallbacks.
+prices are ignored), and builds the order notification email. When
+`RESEND_API_KEY` is set, every order request (customer name, email, phone,
+delivery address, line items, quantities, savings and final total) is emailed
+to the store inbox in `CHECKOUT_NOTIFICATION_EMAIL` (falling back to
+`CONTACT_FORM_TO_EMAIL`, then the public site email). The email's `Reply-To` is
+set to the customer's address so the store can reply directly. When the key is
+missing, no email is sent and no order is persisted; the confirmation screen
+shows the full summary with `mailto:`, copy and WhatsApp fallbacks.
 
 For a local delivery test:
 
-1. Create a free Resend account using the destination inbox (for example
+1. Create a free Resend account using the store inbox (for example
    `enjoybaap6@gmail.com`) and create an API key.
-2. Add `RESEND_API_KEY=re_...` to `.env.local`, restart the production server,
-   then submit a test checkout. In Resend test mode the default
-   `onboarding@resend.dev` sender only delivers to the account owner's address.
-3. For a real store sender, verify a domain in Resend and set
+2. Add `RESEND_API_KEY=re_...` and
+   `CHECKOUT_NOTIFICATION_EMAIL=enjoybaap6@gmail.com` to `.env.local`, restart
+   the production server, then submit a test checkout. Because the email is
+   addressed to the account owner, Resend test mode with the default
+   `onboarding@resend.dev` sender delivers it without verifying a domain.
+3. For a branded sender, verify a domain in Resend and set
    `CHECKOUT_FROM_EMAIL` to an address on that domain.
 
-No online payment is collected and no order record is written to Supabase yet;
-the store confirms stock, shipping and payment with the customer directly.
+On Vercel, add the same two variables in Project Settings → Environment
+Variables and redeploy. No online payment is collected and no order record is
+written to Supabase yet; the store confirms stock, shipping and payment with
+the customer directly.

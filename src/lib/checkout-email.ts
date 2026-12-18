@@ -48,7 +48,7 @@ export function buildCheckoutEmail(input: CheckoutEmailInput) {
   const placedLabel = formatOrderDate(input.placedAt);
   const finalTotalLabel = formatPrice(totals.finalTotal);
 
-  const subject = `Order ${orderId} — final total ${finalTotalLabel} | ${business.name}`;
+  const subject = `New order ${orderId} — final total ${finalTotalLabel} | ${business.name}`;
 
   const itemRowsText = lines.map(
     (line) =>
@@ -64,7 +64,7 @@ export function buildCheckoutEmail(input: CheckoutEmailInput) {
   );
 
   const text = [
-    `${business.name} — Order summary`,
+    `${business.name} — New order request`,
     "",
     `Order reference: ${orderId}`,
     `Placed: ${placedLabel} (IST)`,
@@ -86,7 +86,8 @@ export function buildCheckoutEmail(input: CheckoutEmailInput) {
       : []),
     `FINAL CHECKOUT TOTAL: ${finalTotalLabel}`,
     "",
-    "No online payment has been collected. Our team will confirm batch availability, shipping and payment details with you directly.",
+    "No online payment has been collected. Confirm batch availability, shipping and payment with the customer directly.",
+    "Reply to this email to contact the customer.",
     `Contact: ${business.phoneDisplay} | ${business.email} | WhatsApp +${business.whatsappNumber}`,
     business.websiteUrl,
   ].join("\n");
@@ -139,7 +140,7 @@ export function buildCheckoutEmail(input: CheckoutEmailInput) {
           <div style="font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#e6d7ae;">${escapeHtml(
             business.name,
           )}</div>
-          <div style="font-size:22px;font-weight:600;margin-top:6px;">Order summary</div>
+          <div style="font-size:22px;font-weight:600;margin-top:6px;">New order request</div>
           <div style="font-size:13px;margin-top:6px;color:#e6efe4;">Order reference: ${escapeHtml(
             orderId,
           )} · ${escapeHtml(placedLabel)} IST</div>
@@ -180,7 +181,7 @@ export function buildCheckoutEmail(input: CheckoutEmailInput) {
       <tr>
         <td style="padding:12px 28px 24px;">
           <p style="margin:0 0 10px;font-size:13px;line-height:1.6;color:#5c6359;">
-            No online payment has been collected. Our team will confirm batch availability, shipping and payment details with you directly.
+            No online payment has been collected. Confirm batch availability, shipping and payment with the customer directly. Reply to this email to contact the customer.
           </p>
           <p style="margin:0;font-size:12px;line-height:1.6;color:#6b7268;">
             ${escapeHtml(business.name)} · ${escapeHtml(business.phoneDisplay)} · ${escapeHtml(

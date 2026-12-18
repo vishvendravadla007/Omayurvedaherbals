@@ -226,15 +226,17 @@ test("checkout email includes final price, items, savings and escapes HTML", () 
   });
 
   assert.equal(email.totals.finalTotal, 1723);
-  assert.match(email.subject, /OM-20261217-ABC123/);
+  assert.match(email.subject, /New order OM-20261217-ABC123/);
   assert.match(email.subject, /₹1,723/);
 
+  assert.match(email.text, /New order request/);
   assert.match(email.text, /FINAL CHECKOUT TOTAL: ₹1,723/);
   assert.match(email.text, /Promo Product \(60 Capsules\) × 2 — ₹1,598/);
   assert.match(email.text, /saved ₹400/);
   assert.match(email.text, /Regular subtotal: ₹2,123/);
   assert.match(email.text, /Discount savings: -₹400/);
   assert.match(email.text, /enjoybaap6@gmail\.com/);
+  assert.match(email.text, /Reply to this email to contact the customer\./);
   assert.match(email.text, /No online payment has been collected/);
 
   assert.match(email.html, /₹1,723/);

@@ -50,8 +50,10 @@ export type CheckoutResponse = {
   };
   email: {
     status: CheckoutEmailStatus;
+    /** Store inbox that receives the order details. */
     to: string;
-    bcc: string | null;
+    /** Customer address used as Reply-To so the store can respond directly. */
+    replyTo: string | null;
     subject: string;
     error?: string;
     text?: string;

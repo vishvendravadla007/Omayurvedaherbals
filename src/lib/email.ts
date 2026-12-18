@@ -7,7 +7,6 @@ export type SendEmailResult =
 
 type SendCheckoutEmailInput = {
   to: string;
-  bcc?: string;
   subject: string;
   html: string;
   text: string;
@@ -38,9 +37,6 @@ export async function sendCheckoutSummaryEmail(
     html: input.html,
     text: input.text,
   };
-  if (input.bcc && input.bcc.toLowerCase() !== input.to.toLowerCase()) {
-    payload.bcc = [input.bcc];
-  }
   if (input.replyTo) {
     payload.reply_to = input.replyTo;
   }

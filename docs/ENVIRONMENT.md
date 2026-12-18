@@ -35,10 +35,10 @@ the same names in the project’s environment settings.
 
 | Variable | Required | Public | Purpose |
 | --- | --- | --- | --- |
-| `RESEND_API_KEY` | For email | **No** | Resend API key used for checkout order-summary emails. Without it, checkout still calculates the final total and offers email/WhatsApp fallbacks. |
-| `CHECKOUT_FROM_EMAIL` | No | **No** | Verified sender, e.g. `OM AYURVEDA HERBALS <orders@yourdomain.com>`. Defaults to `onboarding@resend.dev`, which in Resend test mode only delivers to the account owner. |
-| `CHECKOUT_NOTIFICATION_EMAIL` | No | **No** | Store inbox that receives a BCC copy of each checkout summary (when different from the customer email). |
-| `CONTACT_FORM_TO_EMAIL` | No | **No** | Store inbox for contact/enquiry copies; used as a fallback for `CHECKOUT_NOTIFICATION_EMAIL`. |
+| `RESEND_API_KEY` | For email | **No** | Resend API key used for order-detail notification emails. Without it, checkout still calculates the final total and offers email/WhatsApp fallbacks. |
+| `CHECKOUT_FROM_EMAIL` | No | **No** | Verified sender, e.g. `OM AYURVEDA HERBALS <orders@yourdomain.com>`. Defaults to `onboarding@resend.dev`, which in Resend test mode delivers only to the account owner's address. |
+| `CHECKOUT_NOTIFICATION_EMAIL` | No | **No** | Store inbox that receives every order request (customer details, items, totals). The customer's email is set as `Reply-To`. Falls back to `CONTACT_FORM_TO_EMAIL`, then the public site email. |
+| `CONTACT_FORM_TO_EMAIL` | No | **No** | Store inbox for contact/enquiry copies; fallback for `CHECKOUT_NOTIFICATION_EMAIL`. |
 | `CHECKOUT_TEST_EMAIL` | No | **No** | Local/test convenience only: prefills the checkout email field. Leave empty in production. |
 
 ## 2. Behaviour when values are missing
@@ -125,8 +125,10 @@ Recommended order:
   - signing in with a non-admin account returns `?error=forbidden`;
   - `/cart` and `/checkout` return 200 with `noindex`, and a test checkout
     shows the calculated final total;
-  - when `RESEND_API_KEY` is set, the checkout confirmation reports that the
-    summary email was sent and the store inbox receives the BCC copy.
+  - when `RESEND_API_KEY` is set and `CHECKOUT_NOTIFICATION_EMAIL` is the
+    Resend account owner's inbox, a test checkout reports that the order
+    details were emailed and the inbox receives the customer details, items and
+    final total (with Reply-To set to the customer).
 
 ## 7. Security rules
 

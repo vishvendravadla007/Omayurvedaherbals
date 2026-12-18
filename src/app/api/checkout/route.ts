@@ -121,24 +121,19 @@ export async function POST(request: NextRequest) {
     },
   });
 
-  const notifyEmail = (
-    process.env.CHECKOUT_NOTIFICATION_EMAIL ??
-    process.env.CONTACT_FORM_TO_EMAIL ??
-    ""
-  ).trim();
-  const bcc =
-    notifyEmail &&
-    notifyEmail.toLowerCase() !== parsed.data.email.toLowerCase()
-      ? notifyEmail
-      : null;
+  const notifyEmail =
+    process.env.CHECKOUT_NOTIFICATION_EMAIL?.trim() ||
+    process.env.CONTACT_FORM_TO_EMAIL?.trim() ||
+    settings.email?.trim() ||
+    parsed.data.email;
+  const replyTo = parsed.data.email;
 
   const sendResult = await sendCheckoutSummaryEmail({
-    to: parsed.data.email,
-    bcc: bcc ?? undefined,
+    to: notifyEmail,
+    replyTo,
     subject: emailContent.subject,
     html: emailContent.html,
     text: emailContent.text,
-    replyTo: settings.email,
   });
 
   if (sendResult.status === "failed") {
@@ -161,8 +156,8 @@ export async function POST(request: NextRequest) {
     },
     email: {
       status: sendResult.status,
-      to: parsed.data.email,
-      bcc,
+      to: notifyEmail,
+      replyTo,
       subject: emailContent.subject,
       ...(sendResult.status === "failed" ? { error: sendResult.error } : {}),
       ...(sendResult.status !== "sent" ? { text: emailContent.text } : {}),

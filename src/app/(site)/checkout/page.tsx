@@ -81,8 +81,8 @@ export default async function CheckoutPage() {
           </h1>
           <p className="mt-2.5 max-w-2xl text-[0.9375rem] leading-relaxed text-ink-muted sm:text-base">
             Enter your delivery details to see the final checkout price. We
-            calculate the total from the live catalogue and email an order
-            summary — no online payment is collected.
+            calculate the total from the live catalogue and email the order
+            details to our team — no online payment is collected.
           </p>
         </div>
       </section>
