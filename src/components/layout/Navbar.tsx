@@ -33,14 +33,23 @@ export function Navbar({
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+
+  // Apply the active navigation state only after hydration so the prerendered
+  // HTML and the first client render always produce identical markup.
+  const activePathname = mounted ? pathname : null;
 
   const whatsapp = getWhatsAppEnquiryLink({
     context: "your Ayurvedic and herbal products",
     whatsappNumber,
     businessName,
   });
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 12);
@@ -102,7 +111,9 @@ export function Navbar({
           className="hidden items-center gap-6 md:flex lg:gap-8"
         >
           {mainNavigation.map((item) => {
-            const active = isActiveRoute(pathname, item.href);
+            const active =
+              activePathname !== null &&
+              isActiveRoute(activePathname, item.href);
             return (
               <Link
                 key={item.href}
@@ -169,7 +180,9 @@ export function Navbar({
           <nav aria-label="Mobile navigation">
             <ul className="divide-y divide-forest/10 border-y border-forest/10">
               {mainNavigation.map((item) => {
-                const active = isActiveRoute(pathname, item.href);
+                const active =
+                  activePathname !== null &&
+                  isActiveRoute(activePathname, item.href);
                 return (
                   <li key={item.href}>
                     <Link
