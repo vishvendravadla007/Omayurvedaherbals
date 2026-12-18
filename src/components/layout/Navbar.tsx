@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { Logo } from "@/components/brand/Logo";
+import { CartLink } from "@/components/cart/CartLink";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { ButtonLink } from "@/components/ui/Button";
 import { isActiveRoute, mainNavigation } from "@/config/navigation";
@@ -127,6 +128,8 @@ export function Navbar({
         </nav>
 
         <div className="flex items-center gap-2.5">
+          <CartLink />
+
           <ButtonLink
             href={whatsapp.href}
             external={whatsapp.external}
@@ -190,6 +193,26 @@ export function Navbar({
           </nav>
 
           <div className="mt-8 space-y-3 border-t border-forest/10 pt-5">
+            <div className="grid grid-cols-2 gap-2.5">
+              <ButtonLink
+                href="/cart"
+                variant="outline"
+                size="lg"
+                className="w-full"
+                onClick={() => setOpen(false)}
+              >
+                View Cart
+              </ButtonLink>
+              <ButtonLink
+                href="/checkout"
+                variant="gold"
+                size="lg"
+                className="w-full"
+                onClick={() => setOpen(false)}
+              >
+                Checkout
+              </ButtonLink>
+            </div>
             <ButtonLink
               href={whatsapp.href}
               external={whatsapp.external}

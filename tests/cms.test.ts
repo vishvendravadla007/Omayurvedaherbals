@@ -248,14 +248,15 @@ test("catalogue maps legacy local image paths to enhanced product media", () => 
       assert.equal(media.image.src, `/images/products/${folder}/packshot.webp`);
       assert.equal(
         media.images[0]?.src,
-        `/images/products/${folder}/original-enhanced-4x5.webp`,
+        `/images/products/${folder}/studio.webp`,
       );
       assert.equal(media.images[0]?.fit, "cover");
-      assert.equal(media.cardImage, `/images/products/${folder}/card.webp`);
-      assert.ok(
-        media.images.some((image) => image.src.endsWith("/studio.webp")),
-        `studio packshot in gallery for ${product.slug}`,
+      assert.equal(
+        media.images[1]?.src,
+        `/images/products/${folder}/original-enhanced-4x5.webp`,
       );
+      assert.equal(media.images[1]?.fit, "cover");
+      assert.equal(media.cardImage, `/images/products/${folder}/card.webp`);
       assert.ok(
         media.images.some((image) => image.src.endsWith("/closeup.webp")),
         `label close-up in gallery for ${product.slug}`,

@@ -1,6 +1,7 @@
 import { ChevronRight, Phone } from "lucide-react";
 import Link from "next/link";
 
+import { ProductAddToCart } from "@/components/cart/ProductAddToCart";
 import { ProductPackshot } from "@/components/product/ProductPackshot";
 import { ButtonLink } from "@/components/ui/Button";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
@@ -109,18 +110,15 @@ export function ProductHero({
 
             <div className="border-y border-forest/12 py-4">
               <div className="flex flex-wrap items-baseline gap-3">
-                <p className="font-display text-3xl font-semibold text-forest">
+                <p className="font-sans text-3xl font-semibold tracking-tight tabular-nums text-forest">
                   <span className="sr-only">Price: </span>
                   {formattedEffective}
                 </p>
                 {hasPromo ? (
-                  <p className="font-display text-lg text-ink-muted line-through tabular-nums">
+                  <p className="font-sans text-base font-medium text-ink-muted line-through tabular-nums">
                     {formattedRegular}
                   </p>
                 ) : null}
-                <span className="text-xs font-medium uppercase tracking-wider text-ink-muted">
-                  INR
-                </span>
               </div>
               <p className="mt-1 text-xs text-ink-muted">
                 {isOutOfStock
@@ -147,12 +145,20 @@ export function ProductHero({
               ))}
             </dl>
 
-            <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">
-              {isOutOfStock ? (
+            {isOutOfStock ? (
+              <div className="pt-1">
                 <span className="inline-flex min-h-11 items-center justify-center rounded-md border border-border bg-cream-deep px-6 text-sm font-medium text-ink-muted">
                   Currently Out of Stock
                 </span>
-              ) : (
+              </div>
+            ) : (
+              <div className="pt-1">
+                <ProductAddToCart slug={product.slug} name={product.name} />
+              </div>
+            )}
+
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              {isOutOfStock ? null : (
                 <WhatsAppButton
                   productName={product.name}
                   price={formattedEffective}
@@ -160,7 +166,7 @@ export function ProductHero({
                   businessName={settings?.businessName}
                   label={detail.whatsappLabel}
                   ariaLabel={`${detail.whatsappLabel} for ${product.name}`}
-                  variant="forest"
+                  variant="outline"
                   size="lg"
                 />
               )}

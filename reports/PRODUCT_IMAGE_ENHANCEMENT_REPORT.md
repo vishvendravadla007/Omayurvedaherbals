@@ -413,6 +413,7 @@ Committed for reproducibility under `scripts/image-enhancement/`:
 | `enhance_gallery.py` | Enhanced 4:5 derivatives of secondary gallery photographs |
 | `studio.py` | Studio packshot compositor |
 | `packshot.py` | Enhanced transparent RGBA packshots for the redesigned hero, category and card surfaces |
+| `refresh_studio.py` | Rebuilds `packshot.webp`, `studio.webp` and `card.webp` from the 2026-12-17 studio renders |
 
 Working files (cutouts, full-resolution intermediates, review contact sheets) live outside the
 repository at `C:\Users\vishv\AppData\Local\Temp\opencode\om-ayurveda-images\`. `packshot.py`
@@ -421,7 +422,61 @@ reads the cutouts from that work directory; outputs were copied into
 
 ---
 
-## 13. Recommendations
+## 13. Refreshed studio renders (17 December 2026)
+
+Eleven new square studio renders (1254×1254 PNG, white/grey seamless background, no alpha) were
+supplied by the store owner at the workspace root. Exact PNG copies are preserved in
+`product-image-backups/2026-12-17/new-product-photos/`; quality-95 WebP reference copies are
+committed under `assets/product-photography/source-2026-12-17/`. The pre-refresh public assets
+were backed up to `product-image-backups/2026-12-17/public-products/` (103 files).
+
+### What changed
+
+| File | Source | Result |
+|---|---|---|
+| `<slug>/packshot.webp` | deterministic `rembg` (`isnet-general-use`) cut-out of the new render | RGBA, trimmed, 3% margin, 1662 px tall |
+| `<slug>/studio.webp` | centre 4:5 crop of the new render | 1003×1254, now the first PDP gallery image |
+| `<slug>/card.webp` | 800×1000 resize of the same render | Open Graph / card variant |
+
+Regenerate with:
+
+```
+python scripts/image-enhancement/refresh_studio.py --source-dir assets/product-photography/source-2026-12-17
+```
+
+Untouched and hash-verified against the 2026-12-17 backup: every `original-enhanced.webp`,
+`original-enhanced-4x5.webp`, `closeup.webp` and `gallery-*.webp`. Gallery order in
+`src/content/catalogue.ts` is now refreshed studio first, enhanced original second, close-up and
+secondary photographs after. The legacy path resolver and Supabase fallback are unchanged.
+
+### Review notes on the supplied renders
+
+The new renders are clean white-background studio visuals, but several labels differ from the
+original packaging photographs:
+
+- **Lip-O-Gen:** front label reads "Cholesterol Controler" (single "l" typo).
+- **Ortho Gen Oil:** new bottle reads "PAIN RELIEF OIL" while the storefront product name is
+  "Ortho Gen Relax Oil".
+- **B-Safe:** carton reads "BLOOD PURIFIER"; original enhanced photo remains second in the gallery.
+- **Herbal Nutrient:** side panel text "IMMUNITY AND MULTI VITAMIN".
+- **Ayur Nutri More:** tub includes a shirtless male figure; **Slim Tea:** tub includes a woman in a
+  green dress.
+
+These were supplied as the desired product photos, so they were integrated as the lead visuals
+without editing label text, and the authentic enhanced originals remain in each gallery and on the
+product detail pages. Flagged here so the store owner can approve or request corrected renders.
+
+### Verification
+
+- `npm run lint`, `npm run typecheck`, `npm test` (8/8), `npm run build` all pass.
+- Playwright check across `/`, `/products`, `/products/ashwagandha-capsules` and
+  `/products/slim-tea` at 1440×900 and 390×844: zero failed requests, zero pending/broken images
+  after full-page scroll, zero horizontal overflow. Screenshots are in `screenshots/preview/`
+  (`photos-*.png`).
+
+---
+
+## 14. Recommendations
 
 1. **Re-shoot at higher resolution if print or zoom use is planned.** The current 715 × 1600 px
    WhatsApp sources are the hard ceiling on fine statutory text.

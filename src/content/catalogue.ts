@@ -48,7 +48,7 @@ export type CatalogueProduct = {
   seoDescription?: string;
   /** Primary card/hero image (transparent cut-out on the redesigned storefront). */
   image: CatalogueImage;
-  /** Product-detail gallery; enhanced originals first, studio second, label detail third. */
+  /** Product-detail gallery; refreshed studio first, enhanced original second, label detail third. */
   images?: CatalogueImage[];
   /** 4:5 800×1000 card variant used for social/Open Graph previews. */
   cardImage?: string;
@@ -154,12 +154,12 @@ export const catalogueContent = {
       cardImage: "/images/products/ashwagandha/card.webp",
       images: [
         productPhoto(
-          "/images/products/ashwagandha/original-enhanced-4x5.webp",
-          "Ashwagandha Capsules pack, front view with the brand logo and root illustration",
+          "/images/products/ashwagandha/studio.webp",
+          "Studio product photograph of Ashwagandha Capsules on a white background",
         ),
         productPhoto(
-          "/images/products/ashwagandha/studio.webp",
-          "Studio packshot of Ashwagandha Capsules on a warm ivory background",
+          "/images/products/ashwagandha/original-enhanced-4x5.webp",
+          "Ashwagandha Capsules pack, front view with the brand logo and root illustration",
         ),
         productPhoto(
           "/images/products/ashwagandha/closeup.webp",
@@ -199,12 +199,12 @@ export const catalogueContent = {
       cardImage: "/images/products/yograj-guggul/card.webp",
       images: [
         productPhoto(
-          "/images/products/yograj-guggul/original-enhanced-4x5.webp",
-          "Yograj Guggul pack, front view with the OM Ayurveda Herbals logo",
+          "/images/products/yograj-guggul/studio.webp",
+          "Studio product photograph of Yograj Guggul on a white background",
         ),
         productPhoto(
-          "/images/products/yograj-guggul/studio.webp",
-          "Studio packshot of Yograj Guggul on a warm ivory background",
+          "/images/products/yograj-guggul/original-enhanced-4x5.webp",
+          "Yograj Guggul pack, front view with the OM Ayurveda Herbals logo",
         ),
         productPhoto(
           "/images/products/yograj-guggul/closeup.webp",
@@ -239,12 +239,12 @@ export const catalogueContent = {
       cardImage: "/images/products/herbal-nutrient/card.webp",
       images: [
         productPhoto(
-          "/images/products/herbal-nutrient/original-enhanced-4x5.webp",
-          "Herbal Nutrient Capsule pack, front view",
+          "/images/products/herbal-nutrient/studio.webp",
+          "Studio product photograph of Herbal Nutrient Capsule on a white background",
         ),
         productPhoto(
-          "/images/products/herbal-nutrient/studio.webp",
-          "Studio packshot of Herbal Nutrient Capsule on a warm ivory background",
+          "/images/products/herbal-nutrient/original-enhanced-4x5.webp",
+          "Herbal Nutrient Capsule pack, front view",
         ),
         productPhoto(
           "/images/products/herbal-nutrient/closeup.webp",
@@ -283,12 +283,12 @@ export const catalogueContent = {
       cardImage: "/images/products/lip-o-gen/card.webp",
       images: [
         productPhoto(
-          "/images/products/lip-o-gen/original-enhanced-4x5.webp",
-          "Lip-O-Gen Capsule pack, front view with heart illustration",
+          "/images/products/lip-o-gen/studio.webp",
+          "Studio product photograph of Lip-O-Gen Capsule on a white background",
         ),
         productPhoto(
-          "/images/products/lip-o-gen/studio.webp",
-          "Studio packshot of Lip-O-Gen Capsule on a warm ivory background",
+          "/images/products/lip-o-gen/original-enhanced-4x5.webp",
+          "Lip-O-Gen Capsule pack, front view with heart illustration",
         ),
         productPhoto(
           "/images/products/lip-o-gen/closeup.webp",
@@ -323,12 +323,12 @@ export const catalogueContent = {
       cardImage: "/images/products/ortho-gen-oil/card.webp",
       images: [
         productPhoto(
-          "/images/products/ortho-gen-oil/original-enhanced-4x5.webp",
-          "Ortho Gen Relax Pain Relief Oil bottle, front three-quarter view",
+          "/images/products/ortho-gen-oil/studio.webp",
+          "Studio product photograph of Ortho Gen Relax Pain Relief Oil on a white background",
         ),
         productPhoto(
-          "/images/products/ortho-gen-oil/studio.webp",
-          "Studio packshot of Ortho Gen Relax Pain Relief Oil on a warm ivory background",
+          "/images/products/ortho-gen-oil/original-enhanced-4x5.webp",
+          "Ortho Gen Relax Pain Relief Oil bottle, front three-quarter view",
         ),
         productPhoto(
           "/images/products/ortho-gen-oil/closeup.webp",
@@ -363,12 +363,12 @@ export const catalogueContent = {
       cardImage: "/images/products/moringa/card.webp",
       images: [
         productPhoto(
-          "/images/products/moringa/original-enhanced-4x5.webp",
-          "Moringa Capsules pack, front view with gold band label",
+          "/images/products/moringa/studio.webp",
+          "Studio product photograph of Moringa Capsules on a white background",
         ),
         productPhoto(
-          "/images/products/moringa/studio.webp",
-          "Studio packshot of Moringa Capsules on a warm ivory background",
+          "/images/products/moringa/original-enhanced-4x5.webp",
+          "Moringa Capsules pack, front view with gold band label",
         ),
         productPhoto(
           "/images/products/moringa/closeup.webp",
@@ -403,12 +403,12 @@ export const catalogueContent = {
       cardImage: "/images/products/ayur-nutri-more/card.webp",
       images: [
         productPhoto(
-          "/images/products/ayur-nutri-more/original-enhanced-4x5.webp",
-          "Ayur Nutri MORE Energy Booster Powder tub, front view",
+          "/images/products/ayur-nutri-more/studio.webp",
+          "Studio product photograph of Ayur Nutri MORE Energy Booster Powder on a white background",
         ),
         productPhoto(
-          "/images/products/ayur-nutri-more/studio.webp",
-          "Studio packshot of Ayur Nutri MORE Energy Booster Powder on a warm ivory background",
+          "/images/products/ayur-nutri-more/original-enhanced-4x5.webp",
+          "Ayur Nutri MORE Energy Booster Powder tub, front view",
         ),
         productPhoto(
           "/images/products/ayur-nutri-more/closeup.webp",
@@ -443,12 +443,12 @@ export const catalogueContent = {
       cardImage: "/images/products/livi-kare/card.webp",
       images: [
         productPhoto(
-          "/images/products/livi-kare/original-enhanced-4x5.webp",
-          "Livi Kare Syrup bottle, front view",
+          "/images/products/livi-kare/studio.webp",
+          "Studio product photograph of Livi Kare Syrup on a white background",
         ),
         productPhoto(
-          "/images/products/livi-kare/studio.webp",
-          "Studio packshot of Livi Kare Syrup on a warm ivory background",
+          "/images/products/livi-kare/original-enhanced-4x5.webp",
+          "Livi Kare Syrup bottle, front view",
         ),
         productPhoto(
           "/images/products/livi-kare/closeup.webp",
@@ -483,12 +483,12 @@ export const catalogueContent = {
       cardImage: "/images/products/b-safe/card.webp",
       images: [
         productPhoto(
-          "/images/products/b-safe/original-enhanced-4x5.webp",
-          "B-Safe Syrup carton, front view",
+          "/images/products/b-safe/studio.webp",
+          "Studio product photograph of B-Safe Syrup on a white background",
         ),
         productPhoto(
-          "/images/products/b-safe/studio.webp",
-          "Studio packshot of B-Safe Syrup on a warm ivory background",
+          "/images/products/b-safe/original-enhanced-4x5.webp",
+          "B-Safe Syrup carton, front view",
         ),
         productPhoto(
           "/images/products/b-safe/closeup.webp",
@@ -531,12 +531,12 @@ export const catalogueContent = {
       cardImage: "/images/products/slim-tea/card.webp",
       images: [
         productPhoto(
-          "/images/products/slim-tea/original-enhanced-4x5.webp",
-          "Slim Tea tub with green label and the words A Blend of Herbs",
+          "/images/products/slim-tea/studio.webp",
+          "Studio product photograph of Slim Tea on a white background",
         ),
         productPhoto(
-          "/images/products/slim-tea/studio.webp",
-          "Studio packshot of Slim Tea on a warm ivory background",
+          "/images/products/slim-tea/original-enhanced-4x5.webp",
+          "Slim Tea tub with green label and the words A Blend of Herbs",
         ),
         productPhoto(
           "/images/products/slim-tea/closeup.webp",
@@ -571,12 +571,12 @@ export const catalogueContent = {
       cardImage: "/images/products/ortho-gen-roll-on/card.webp",
       images: [
         productPhoto(
-          "/images/products/ortho-gen-roll-on/original-enhanced-4x5.webp",
-          "Ortho Gen Deep Pain Relief Roll-On, front view",
+          "/images/products/ortho-gen-roll-on/studio.webp",
+          "Studio product photograph of Ortho Gen Deep Pain Relief Roll-On on a white background",
         ),
         productPhoto(
-          "/images/products/ortho-gen-roll-on/studio.webp",
-          "Studio packshot of Ortho Gen Deep Pain Relief Roll-On on a warm ivory background",
+          "/images/products/ortho-gen-roll-on/original-enhanced-4x5.webp",
+          "Ortho Gen Deep Pain Relief Roll-On, front view",
         ),
         productPhoto(
           "/images/products/ortho-gen-roll-on/closeup.webp",

@@ -12,7 +12,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --import ./tests/register-alias.mjs --test tests/cms.test.ts"
+    "test": "node --import ./tests/register-alias.mjs --test tests/cms.test.ts tests/checkout.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",

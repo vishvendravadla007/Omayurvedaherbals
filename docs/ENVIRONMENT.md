@@ -31,12 +31,15 @@ the same names in the project’s environment settings.
 | `CLOUDINARY_API_SECRET` | For uploads | **No** | Never send to the browser. |
 | `CLOUDINARY_UPLOAD_FOLDER` | No | **No** | Defaults to `omayurveda/products`. |
 
-### Email (not used in Phase 1)
+### Email and checkout notifications
 
 | Variable | Required | Public | Purpose |
 | --- | --- | --- | --- |
-| `CONTACT_FORM_TO_EMAIL` | No | **No** | Reserved for transactional enquiry email. |
-| `RESEND_API_KEY` | No | **No** | Reserved for the email provider. |
+| `RESEND_API_KEY` | For email | **No** | Resend API key used for checkout order-summary emails. Without it, checkout still calculates the final total and offers email/WhatsApp fallbacks. |
+| `CHECKOUT_FROM_EMAIL` | No | **No** | Verified sender, e.g. `OM AYURVEDA HERBALS <orders@yourdomain.com>`. Defaults to `onboarding@resend.dev`, which in Resend test mode only delivers to the account owner. |
+| `CHECKOUT_NOTIFICATION_EMAIL` | No | **No** | Store inbox that receives a BCC copy of each checkout summary (when different from the customer email). |
+| `CONTACT_FORM_TO_EMAIL` | No | **No** | Store inbox for contact/enquiry copies; used as a fallback for `CHECKOUT_NOTIFICATION_EMAIL`. |
+| `CHECKOUT_TEST_EMAIL` | No | **No** | Local/test convenience only: prefills the checkout email field. Leave empty in production. |
 
 ## 2. Behaviour when values are missing
 
@@ -52,6 +55,9 @@ The public site is designed to run without any secret:
   Cloudinary. The upload helper throws a clear server-side error instead of
   attempting an unsigned upload.
 - **No WhatsApp number** — enquiry buttons link to `/contact`.
+- **No `RESEND_API_KEY`** — checkout validates the cart, recalculates the final
+  total on the server and shows the complete order summary with `mailto:` and
+  WhatsApp fallbacks. No email is sent and no order is persisted.
 
 Never replace a missing secret with a placeholder value in production. A
 placeholder URL or key produces confusing runtime failures and can send data to
@@ -116,7 +122,11 @@ Recommended order:
   - `/admin` redirects to `/admin/login` when signed out;
   - `/admin/login` returns 200 with `noindex`;
   - signing in with an admin account reaches `/admin`;
-  - signing in with a non-admin account returns `?error=forbidden`.
+  - signing in with a non-admin account returns `?error=forbidden`;
+  - `/cart` and `/checkout` return 200 with `noindex`, and a test checkout
+    shows the calculated final total;
+  - when `RESEND_API_KEY` is set, the checkout confirmation reports that the
+    summary email was sent and the store inbox receives the BCC copy.
 
 ## 7. Security rules
 

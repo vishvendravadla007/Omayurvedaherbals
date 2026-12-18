@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { AddToCartButton } from "@/components/cart/AddToCartButton";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import {
   catalogueContent,
@@ -84,15 +85,12 @@ export function CatalogueCard({
         </h3>
 
         <div className="mt-1.5 flex flex-wrap items-baseline gap-2">
-          <p className="font-display text-lg font-semibold text-forest">
+          <p className="font-sans text-lg font-semibold tracking-tight tabular-nums text-forest">
             <span className="sr-only">Price: </span>
             {formattedEffective}
-            <span className="ml-1 font-sans text-xs font-normal text-ink-muted">
-              INR
-            </span>
           </p>
           {hasPromo ? (
-            <p className="text-xs text-ink-muted line-through tabular-nums">
+            <p className="font-sans text-xs font-medium text-ink-muted line-through tabular-nums">
               {formattedRegular}
             </p>
           ) : null}
@@ -108,17 +106,25 @@ export function CatalogueCard({
               Currently Out of Stock
             </span>
           ) : (
-            <WhatsAppButton
-              productName={product.name}
-              price={formattedEffective}
-              whatsappNumber={whatsappNumber}
-              businessName={businessName}
-              label={browser.cardOrderLabel}
-              ariaLabel={`${browser.cardOrderLabel}: ${product.name}`}
-              variant="forest"
-              size="sm"
-              className="w-full"
-            />
+            <>
+              <AddToCartButton
+                slug={product.slug}
+                name={product.name}
+                size="sm"
+                className="w-full"
+              />
+              <WhatsAppButton
+                productName={product.name}
+                price={formattedEffective}
+                whatsappNumber={whatsappNumber}
+                businessName={businessName}
+                label={browser.cardOrderLabel}
+                ariaLabel={`${browser.cardOrderLabel}: ${product.name}`}
+                variant="whatsapp"
+                size="sm"
+                className="w-full"
+              />
+            </>
           )}
           <Link
             href={href}

@@ -109,8 +109,11 @@ Copy `.env.example` to `.env.local`. Nothing is required for the current design 
 | `CLOUDINARY_API_KEY` | Cloudinary API key (server-only) |
 | `CLOUDINARY_API_SECRET` | Cloudinary API secret (server-only) |
 | `CLOUDINARY_UPLOAD_FOLDER` | Upload folder; defaults to `omayurveda/products` |
-| `CONTACT_FORM_TO_EMAIL` | Contact form recipient (Phase 5) |
-| `RESEND_API_KEY` | Transactional email (Phase 5) |
+| `RESEND_API_KEY` | Resend key for checkout order-summary email (optional locally) |
+| `CHECKOUT_FROM_EMAIL` | Verified checkout sender; defaults to Resend's test sender |
+| `CHECKOUT_NOTIFICATION_EMAIL` | Store inbox for a BCC copy of each checkout summary |
+| `CONTACT_FORM_TO_EMAIL` | Contact form recipient; fallback for checkout notifications |
+| `CHECKOUT_TEST_EMAIL` | Local/test only: prefills the checkout email field |
 
 Full setup and failure behaviour: [`docs/ENVIRONMENT.md`](./docs/ENVIRONMENT.md). The public site runs without any Supabase or Cloudinary value; admin routes fail closed with an explanatory notice instead of exposing an unprotected dashboard.
 
@@ -359,3 +362,34 @@ Deferred, with reasons:
 | RLS behaviour | Verified: anon sees only published rows and cannot set enquiry status; customers cannot write catalogue or read other profiles; admin reads/writes succeed; audit log cannot be updated |
 
 These results are recorded in [`PHASE1_IMPLEMENTATION_REPORT.md`](./PHASE1_IMPLEMENTATION_REPORT.md), including the limitations of the local database check.
+
+## 16. Test checkout and order-summary email
+
+The storefront now has a localStorage-backed cart, `/cart` and `/checkout`.
+Prices are always recalculated from the live catalogue: the effective unit price
+is `promotionalPrice` when it is a valid value below `price`, otherwise `price`.
+Duplicate slugs are merged, quantities are capped at 99, and unknown or
+out-of-stock products are rejected. No shipping or tax rules are applied because
+none have been supplied; the final total is the sum of the catalogue line
+totals.
+
+`POST /api/checkout` validates the customer details and cart with Zod, checks
+same-origin and rate limits, recalculates the final total server-side (client
+prices are ignored), and builds the order summary. When `RESEND_API_KEY` is
+set, the summary is emailed to the customer with a BCC copy to
+`CHECKOUT_NOTIFICATION_EMAIL` (falling back to `CONTACT_FORM_TO_EMAIL`). When
+the key is missing, no email is sent and no order is persisted; the confirmation
+screen shows the full summary with `mailto:`, copy and WhatsApp fallbacks.
+
+For a local delivery test:
+
+1. Create a free Resend account using the destination inbox (for example
+   `enjoybaap6@gmail.com`) and create an API key.
+2. Add `RESEND_API_KEY=re_...` to `.env.local`, restart the production server,
+   then submit a test checkout. In Resend test mode the default
+   `onboarding@resend.dev` sender only delivers to the account owner's address.
+3. For a real store sender, verify a domain in Resend and set
+   `CHECKOUT_FROM_EMAIL` to an address on that domain.
+
+No online payment is collected and no order record is written to Supabase yet;
+the store confirms stock, shipping and payment with the customer directly.
