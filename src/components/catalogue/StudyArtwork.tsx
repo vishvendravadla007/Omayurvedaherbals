@@ -35,6 +35,7 @@ export function StudyArtwork({
           src={product.image.src}
           alt={compact ? "" : product.image.alt}
           fill
+          quality={90}
           priority={priority}
           sizes={sizes}
           className="object-contain transition-transform duration-200 group-hover:scale-[1.03]"

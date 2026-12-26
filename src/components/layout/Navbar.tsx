@@ -103,12 +103,12 @@ export function Navbar({
         scrolled && "shadow-sm",
       )}
     >
-      <div className="container-site flex h-16 items-center justify-between gap-4 sm:h-[4.5rem]">
+      <div className="container-site flex h-16 items-center justify-between gap-2 sm:h-[4.5rem] sm:gap-4">
         <Logo size="sm" priority src={logoUrl} alt={businessName} />
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-6 md:flex lg:gap-8"
+          className="hidden items-center gap-6 lg:flex xl:gap-8"
         >
           {mainNavigation.map((item) => {
             const active =
@@ -120,7 +120,7 @@ export function Navbar({
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative py-2 text-sm font-medium transition-colors duration-150",
+                  "relative whitespace-nowrap py-2 text-sm font-medium transition-colors duration-150",
                   active
                     ? "text-forest"
                     : "text-ink/80 hover:text-forest",
@@ -148,7 +148,7 @@ export function Navbar({
             size="sm"
             icon={<WhatsAppIcon className="size-4" />}
             aria-label="Order on WhatsApp"
-            className="hidden sm:inline-flex"
+            className="hidden whitespace-nowrap sm:inline-flex"
           >
             Order on WhatsApp
           </ButtonLink>
@@ -160,7 +160,7 @@ export function Navbar({
             aria-expanded={open}
             aria-controls="mobile-navigation"
             aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex size-10 items-center justify-center rounded-md border border-forest/20 bg-white text-forest transition-colors hover:border-forest md:hidden"
+            className="inline-flex size-10 shrink-0 items-center justify-center rounded-md border border-forest/20 bg-white text-forest transition-colors hover:border-forest lg:hidden"
           >
             {open ? (
               <X className="size-5" aria-hidden="true" strokeWidth={1.75} />
@@ -175,7 +175,7 @@ export function Navbar({
         <div
           id="mobile-navigation"
           ref={menuRef}
-          className="fixed inset-x-0 top-16 z-40 flex h-[calc(100svh-4rem)] flex-col justify-between overflow-y-auto border-t border-forest/10 bg-cream px-5 py-6 sm:top-[4.5rem] sm:h-[calc(100svh-4.5rem)] md:hidden"
+          className="fixed inset-x-0 top-16 z-40 flex h-[calc(100svh-4rem)] flex-col justify-between overflow-y-auto border-t border-forest/10 bg-cream px-5 py-6 sm:top-[4.5rem] sm:h-[calc(100svh-4.5rem)] lg:hidden"
         >
           <nav aria-label="Mobile navigation">
             <ul className="divide-y divide-forest/10 border-y border-forest/10">

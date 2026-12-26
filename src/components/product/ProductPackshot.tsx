@@ -56,8 +56,9 @@ export function ProductPackshot({
             src={activeImage.src}
             alt={activeImage.alt}
             fill
+            quality={95}
             priority={priority}
-            sizes="(min-width: 1024px) 440px, (min-width: 640px) 500px, 92vw"
+            sizes="(min-width: 1024px) 520px, (min-width: 640px) 560px, 95vw"
             className={isPhotoGallery ? "object-cover" : "object-contain"}
           />
         </div>
@@ -147,7 +148,8 @@ export function ProductPackshot({
                 src={activeImage.src}
                 alt={activeImage.alt}
                 fill
-                sizes="(min-width: 640px) 540px, 90vw"
+                quality={95}
+                sizes="(min-width: 640px) 640px, 95vw"
                 className={isPhotoGallery ? "object-cover" : "object-contain"}
               />
             </div>
