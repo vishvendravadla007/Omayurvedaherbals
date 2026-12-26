@@ -7,27 +7,23 @@ import { useEffect, useRef, useState } from "react";
 
 import { Logo } from "@/components/brand/Logo";
 import { CartLink } from "@/components/cart/CartLink";
-import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { ButtonLink } from "@/components/ui/Button";
 import { isActiveRoute, mainNavigation } from "@/config/navigation";
-import { getWhatsAppEnquiryLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
 type NavbarProps = {
   businessName?: string;
   logoUrl?: string;
-  whatsappNumber?: string;
   phoneDisplay?: string;
 };
 
 /**
  * Clean commercial sticky header: OM AYURVEDA HERBALS logo, core navigation
- * links, and direct WhatsApp ordering trigger (no member/franchise logins).
+ * links, and shopping cart shortcut.
  */
 export function Navbar({
   businessName,
   logoUrl,
-  whatsappNumber,
   phoneDisplay = "+91 98488 78029",
 }: NavbarProps = {}) {
   const pathname = usePathname();
@@ -40,12 +36,6 @@ export function Navbar({
   // Apply the active navigation state only after hydration so the prerendered
   // HTML and the first client render always produce identical markup.
   const activePathname = mounted ? pathname : null;
-
-  const whatsapp = getWhatsAppEnquiryLink({
-    context: "your Ayurvedic and herbal products",
-    whatsappNumber,
-    businessName,
-  });
 
   useEffect(() => {
     setMounted(true);
@@ -141,18 +131,6 @@ export function Navbar({
         <div className="flex items-center gap-2.5">
           <CartLink />
 
-          <ButtonLink
-            href={whatsapp.href}
-            external={whatsapp.external}
-            variant="forest"
-            size="sm"
-            icon={<WhatsAppIcon className="size-4" />}
-            aria-label="Order on WhatsApp"
-            className="hidden whitespace-nowrap sm:inline-flex"
-          >
-            Order on WhatsApp
-          </ButtonLink>
-
           <button
             ref={triggerRef}
             type="button"
@@ -226,19 +204,8 @@ export function Navbar({
                 Checkout
               </ButtonLink>
             </div>
-            <ButtonLink
-              href={whatsapp.href}
-              external={whatsapp.external}
-              variant="forest"
-              size="lg"
-              icon={<WhatsAppIcon className="size-4" />}
-              className="w-full"
-              onClick={() => setOpen(false)}
-            >
-              Order on WhatsApp
-            </ButtonLink>
             <p className="text-center text-xs text-ink-muted">
-              Direct WhatsApp orders &amp; product enquiries: {phoneDisplay}
+              Orders &amp; product enquiries: {phoneDisplay}
             </p>
           </div>
         </div>

@@ -3,10 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { CartView } from "@/components/cart/CartView";
-import {
-  getStorefrontBusinessSettings,
-  getStorefrontCatalogue,
-} from "@/lib/data/storefront";
+import { getStorefrontCatalogue } from "@/lib/data/storefront";
 
 export const metadata: Metadata = {
   title: "Shopping Cart",
@@ -22,10 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default async function CartPage() {
-  const [catalogue, settings] = await Promise.all([
-    getStorefrontCatalogue(),
-    getStorefrontBusinessSettings(),
-  ]);
+  const catalogue = await getStorefrontCatalogue();
 
   return (
     <>
@@ -68,11 +62,7 @@ export default async function CartPage() {
 
       <section className="bg-cream py-section">
         <div className="container-site">
-          <CartView
-            products={catalogue.products}
-            whatsappNumber={settings.whatsappNumber}
-            businessName={settings.businessName}
-          />
+          <CartView products={catalogue.products} />
         </div>
       </section>
     </>

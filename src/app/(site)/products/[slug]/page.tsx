@@ -41,8 +41,8 @@ export async function generateMetadata({
     (effectivePrice > 0
       ? `${product.name} from OM AYURVEDA HERBALS, listed at ${formatPrice(
           effectivePrice,
-        )}. View product packaging and order via WhatsApp.`
-      : `${product.name} from OM AYURVEDA HERBALS. View product packaging and enquire on WhatsApp for pricing.`);
+        )}. View product packaging and add to cart.`
+      : `${product.name} from OM AYURVEDA HERBALS. View product packaging and contact us for pricing.`);
 
   return {
     title: product.seoTitle ?? product.name,
@@ -95,7 +95,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         product={product}
         products={catalogue.products}
         categories={catalogue.categories}
-        settings={settings}
       />
     </>
   );

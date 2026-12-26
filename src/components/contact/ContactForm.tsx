@@ -10,7 +10,6 @@ import {
   type CatalogueProduct,
 } from "@/content/catalogue";
 import { enquirySchema } from "@/lib/validations/enquiry";
-import { getWhatsAppNumber } from "@/lib/whatsapp";
 
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -24,14 +23,12 @@ const topics = [
 
 export function ContactForm({
   products = catalogueContent.products,
-  whatsappNumber,
   phoneDisplay = "+91 98488 78029",
-  businessName = "OM AYURVEDA HERBALS",
+  emailDisplay = "omayurvedah@gmail.com",
 }: {
   products?: CatalogueProduct[];
-  whatsappNumber?: string;
   phoneDisplay?: string;
-  businessName?: string;
+  emailDisplay?: string;
 } = {}) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -41,8 +38,8 @@ export function ContactForm({
   const [message, setMessage] = useState("");
   const [validationError, setValidationError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [submittedWhatsappUrl, setSubmittedWhatsappUrl] = useState<
-    string | null
+  const [submittedState, setSubmittedState] = useState<
+    "saved" | "not_persisted" | null
   >(null);
 
   const availableProducts = products.filter(
@@ -52,30 +49,10 @@ export function ContactForm({
     (product) => product.slug === productSlug,
   );
 
-  const selectedEffectivePrice =
-    selectedProduct && selectedProduct.price > 0
-      ? selectedProduct.promotionalPrice ?? selectedProduct.price
-      : null;
-
-  const composed = [
-    `Hello ${businessName}, my name is ${name.trim()}.`,
-    `Topic: ${topic}.`,
-    selectedProduct
-      ? selectedEffectivePrice !== null
-        ? `Product: ${selectedProduct.name} (${formatPrice(selectedEffectivePrice)} INR).`
-        : `Product: ${selectedProduct.name} (price enquiry).`
-      : null,
-    phone.trim() ? `Callback phone: ${phone.trim()}.` : null,
-    email.trim() ? `Email: ${email.trim()}.` : null,
-    message.trim() ? `\n${message.trim()}` : null,
-  ]
-    .filter(Boolean)
-    .join(" ");
-
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setValidationError(null);
-    setSubmittedWhatsappUrl(null);
+    setSubmittedState(null);
 
     const candidateMessage = selectedProduct
       ? `[${topic} — ${selectedProduct.name}] ${message.trim()}`
@@ -108,21 +85,29 @@ export function ContactForm({
         body: JSON.stringify(parsed.data),
       });
 
+      const payload = (await response.json().catch(() => ({}))) as {
+        error?: string;
+        persisted?: boolean;
+      };
+
       if (!response.ok) {
-        const payload = (await response.json().catch(() => ({}))) as {
-          error?: string;
-        };
         setValidationError(
-          payload.error ?? "Unable to submit enquiry. Please try WhatsApp directly.",
+          payload.error ??
+            `Unable to submit enquiry. Please call ${phoneDisplay} or email ${emailDisplay}.`,
         );
         return;
       }
 
-      const url = `https://wa.me/${getWhatsAppNumber(
-        whatsappNumber,
-      )}?text=${encodeURIComponent(composed)}`;
-      setSubmittedWhatsappUrl(url);
-      window.open(url, "_blank", "noopener,noreferrer");
+      if (payload.persisted === false) {
+        setSubmittedState("not_persisted");
+      } else {
+        setSubmittedState("saved");
+        setName("");
+        setPhone("");
+        setEmail("");
+        setProductSlug("");
+        setMessage("");
+      }
     } catch {
       setValidationError("Network error while sending enquiry. Please try again.");
     } finally {
@@ -141,22 +126,16 @@ export function ContactForm({
         </div>
       ) : null}
 
-      {submittedWhatsappUrl ? (
+      {submittedState ? (
         <div
           role="status"
           className="rounded-md border border-forest/20 bg-cream px-4 py-3 text-sm text-forest-deep"
         >
           <p className="font-medium">
-            Your enquiry has been recorded and prepared for WhatsApp.
+            {submittedState === "saved"
+              ? "Thank you — your enquiry has been saved. Our team will get back to you soon."
+              : `Online enquiry storage is temporarily unavailable. Please call ${phoneDisplay} or email ${emailDisplay}.`}
           </p>
-          <a
-            href={submittedWhatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-1 inline-block font-semibold text-forest underline decoration-gold underline-offset-4"
-          >
-            Open WhatsApp Chat
-          </a>
         </div>
       ) : null}
 
@@ -276,7 +255,7 @@ export function ContactForm({
 
       <div className="flex flex-col gap-3 border-t border-forest/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-ink-muted">
-          Saves your enquiry and opens WhatsApp ({phoneDisplay}) with your message prepared.
+          Our team responds by phone ({phoneDisplay}) or email ({emailDisplay}).
         </p>
         <Button
           type="submit"
@@ -285,7 +264,7 @@ export function ContactForm({
           disabled={submitting}
           icon={<Send className="size-4" aria-hidden="true" />}
         >
-          {submitting ? "Sending…" : "Send Enquiry & Open WhatsApp"}
+          {submitting ? "Sending…" : "Send Enquiry"}
         </Button>
       </div>
     </form>

@@ -5,14 +5,13 @@ import { CatalogueBrowser } from "@/components/catalogue/CatalogueBrowser";
 import { OffersBanner } from "@/components/home/OffersBanner";
 import { catalogueContent } from "@/content/catalogue";
 import {
-  getStorefrontBusinessSettings,
   getStorefrontCatalogue,
 } from "@/lib/data/storefront";
 
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "Browse OM AYURVEDA HERBALS products across capsules, tablets, oils and roll-ons, syrups, and powders and blends. Order directly on WhatsApp.",
+    "Browse OM AYURVEDA HERBALS products across capsules, tablets, oils and roll-ons, syrups, and powders and blends. Add products to your cart to submit an order request.",
   alternates: {
     canonical: "/products",
   },
@@ -20,10 +19,7 @@ export const metadata: Metadata = {
 
 export default async function ProductsPage() {
   const { hero } = catalogueContent;
-  const [catalogue, settings] = await Promise.all([
-    getStorefrontCatalogue(),
-    getStorefrontBusinessSettings(),
-  ]);
+  const catalogue = await getStorefrontCatalogue();
 
   return (
     <>
@@ -67,8 +63,6 @@ export default async function ProductsPage() {
             <CatalogueBrowser
               categories={catalogue.categories}
               products={catalogue.products}
-              whatsappNumber={settings.whatsappNumber}
-              businessName={settings.businessName}
             />
           </Suspense>
         </div>

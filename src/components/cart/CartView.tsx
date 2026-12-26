@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { ButtonLink, buttonStyles } from "@/components/ui/Button";
-import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import {
   formatPrice,
   type CatalogueProduct,
@@ -20,12 +19,8 @@ import { useCart } from "./CartProvider";
 
 export function CartView({
   products,
-  whatsappNumber,
-  businessName,
 }: {
   products: CatalogueProduct[];
-  whatsappNumber?: string;
-  businessName?: string;
 }) {
   const { items, hydrated, setQuantity, removeItem } = useCart();
 
@@ -54,17 +49,10 @@ export function CartView({
           Add products from the catalogue to review your final price and place
           an order request.
         </p>
-        <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+        <div className="mt-6 flex justify-center">
           <ButtonLink href="/products" variant="forest" size="md" showArrow>
             Browse Products
           </ButtonLink>
-          <WhatsAppButton
-            context="your Ayurvedic and herbal products"
-            whatsappNumber={whatsappNumber}
-            businessName={businessName}
-            variant="outline"
-            size="md"
-          />
         </div>
       </div>
     );

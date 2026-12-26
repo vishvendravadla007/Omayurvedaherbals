@@ -10,8 +10,7 @@ export type ButtonVariant =
   | "light"
   | "outline"
   | "outlineLight"
-  | "ghost"
-  | "whatsapp";
+  | "ghost";
 
 export type ButtonSize = "sm" | "md" | "lg";
 
@@ -43,8 +42,6 @@ export function buttonStyles({
       "border border-forest/25 bg-white text-forest hover:border-forest hover:bg-cream-deep",
     variant === "ghost" &&
       "h-auto rounded-none px-0 text-current hover:text-forest-deep",
-    variant === "whatsapp" &&
-      "border border-forest/30 bg-white text-forest hover:border-forest hover:bg-forest hover:text-cream",
     className,
   );
 }

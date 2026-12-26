@@ -1,7 +1,6 @@
 import Link from "next/link";
 
 import { AddToCartButton } from "@/components/cart/AddToCartButton";
-import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import {
   catalogueContent,
   formatPrice,
@@ -18,8 +17,6 @@ const { browser } = catalogueContent;
 type CatalogueCardProps = {
   product: CatalogueProduct;
   categories?: CatalogueCategory[];
-  whatsappNumber?: string;
-  businessName?: string;
   priority?: boolean;
   className?: string;
 };
@@ -27,13 +24,11 @@ type CatalogueCardProps = {
 /**
  * Commercial product card: consistent 4:5 photo container, readable title,
  * regular & active promotional pricing in INR, availability state, and
- * direct WhatsApp order + View Details actions.
+ * Add to Cart + View Details actions.
  */
 export function CatalogueCard({
   product,
   categories,
-  whatsappNumber,
-  businessName,
   priority = false,
   className,
 }: CatalogueCardProps) {
@@ -106,29 +101,14 @@ export function CatalogueCard({
             <span className="inline-flex min-h-9 w-full items-center justify-center rounded-md border border-border bg-cream px-3 text-xs font-medium text-ink-muted">
               Currently Out of Stock
             </span>
-          ) : (
-            <>
-              {hasPrice ? (
-                <AddToCartButton
-                  slug={product.slug}
-                  name={product.name}
-                  size="sm"
-                  className="w-full"
-                />
-              ) : null}
-              <WhatsAppButton
-                productName={product.name}
-                price={hasPrice ? formattedEffective : undefined}
-                whatsappNumber={whatsappNumber}
-                businessName={businessName}
-                label={hasPrice ? browser.cardOrderLabel : "Enquire on WhatsApp"}
-                ariaLabel={`${hasPrice ? browser.cardOrderLabel : "Enquire on WhatsApp"}: ${product.name}`}
-                variant="whatsapp"
-                size="sm"
-                className="w-full"
-              />
-            </>
-          )}
+          ) : hasPrice ? (
+            <AddToCartButton
+              slug={product.slug}
+              name={product.name}
+              size="sm"
+              className="w-full"
+            />
+          ) : null}
           <Link
             href={href}
             className="inline-flex min-h-9 w-full items-center justify-center rounded-md border border-forest/25 bg-white px-3 text-xs font-medium text-forest transition-colors hover:border-forest hover:bg-cream-deep"

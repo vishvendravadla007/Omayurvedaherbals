@@ -9,18 +9,15 @@ import {
 } from "@/content/catalogue";
 import { homeContent } from "@/content/home";
 import type { HomepageCmsContent } from "@/lib/data/admin";
-import type { StorefrontBusinessSettings } from "@/lib/data/storefront";
 
 export function CollectionPreview({
   products = catalogueContent.products,
   categories = catalogueContent.categories,
   homepage,
-  settings,
 }: {
   products?: CatalogueProduct[];
   categories?: CatalogueCategory[];
   homepage?: HomepageCmsContent;
-  settings?: StorefrontBusinessSettings;
 }) {
   const { collection } = homeContent;
 
@@ -83,8 +80,6 @@ export function CollectionPreview({
               key={product.id}
               product={product}
               categories={categories}
-              whatsappNumber={settings?.whatsappNumber}
-              businessName={settings?.businessName}
               priority={index < 2}
             />
           ))}

@@ -4,8 +4,8 @@ export type NavItem = {
 };
 
 /**
- * Primary storefront navigation — no member or franchise login links;
- * customer orders and enquiries go directly through WhatsApp or Contact Us.
+ * Primary storefront navigation — customer orders go through Cart/Checkout
+ * and enquiries go through Contact Us.
  */
 export const mainNavigation: NavItem[] = [
   { label: "Home", href: "/" },
@@ -20,10 +20,6 @@ export const footerNavigation = {
     { label: "Products", href: "/products" },
     { label: "About Us", href: "/about" },
     { label: "Contact Us", href: "/contact" },
-  ],
-  policies: [
-    { label: "Privacy Policy", href: "/privacy" },
-    { label: "Terms & Disclaimer", href: "/terms" },
   ],
 };
 

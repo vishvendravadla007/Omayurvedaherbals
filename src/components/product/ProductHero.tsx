@@ -4,7 +4,6 @@ import Link from "next/link";
 import { ProductAddToCart } from "@/components/cart/ProductAddToCart";
 import { ProductPackshot } from "@/components/product/ProductPackshot";
 import { ButtonLink } from "@/components/ui/Button";
-import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { siteConfig } from "@/config/site";
 import {
   catalogueContent,
@@ -125,8 +124,8 @@ export function ProductHero({
                 {isOutOfStock
                   ? "This formulation is currently out of stock. Contact us by phone for expected restock timing."
                   : hasPrice
-                    ? "Order directly via WhatsApp or phone for current batch availability and shipping details."
-                    : "Enquire on WhatsApp or call us to confirm the current selling price, batch availability, and shipping details."}
+                    ? "Add to cart to submit an order request, or call us for current batch availability and shipping details."
+                    : "Call or email us to confirm the current selling price, batch availability, and shipping details."}
               </p>
             </div>
 
@@ -161,18 +160,6 @@ export function ProductHero({
             ) : null}
 
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              {isOutOfStock ? null : (
-                <WhatsAppButton
-                  productName={product.name}
-                  price={hasPrice ? formattedEffective : undefined}
-                  whatsappNumber={settings?.whatsappNumber}
-                  businessName={settings?.businessName}
-                  label={hasPrice ? detail.whatsappLabel : "Enquire on WhatsApp"}
-                  ariaLabel={`${hasPrice ? detail.whatsappLabel : "Enquire on WhatsApp"} for ${product.name}`}
-                  variant={hasPrice ? "outline" : "whatsapp"}
-                  size="lg"
-                />
-              )}
               <ButtonLink
                 href={phoneHref}
                 variant="outline"

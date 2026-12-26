@@ -75,7 +75,7 @@ from (
       10,
       '/images/products/ashwagandha/packshot.webp',
       'Ashwagandha Capsules',
-      'Ashwagandha Capsules from OM AYURVEDA HERBALS (₹999). View product details and order directly on WhatsApp.'
+      'Ashwagandha Capsules from OM AYURVEDA HERBALS (₹999). View product details and order online via our cart.'
     ),
     (
       'tablets',
@@ -90,7 +90,7 @@ from (
       20,
       '/images/products/yograj-guggul/packshot.webp',
       'Yograj Guggul',
-      'Yograj Guggul from OM AYURVEDA HERBALS (₹999). View product packaging and order via WhatsApp.'
+      'Yograj Guggul from OM AYURVEDA HERBALS (₹999). View product packaging and order online via our cart.'
     ),
     (
       'capsules',
@@ -105,7 +105,7 @@ from (
       30,
       '/images/products/herbal-nutrient/packshot.webp',
       'Herbal Nutrient Capsule',
-      'Herbal Nutrient Capsule from OM AYURVEDA HERBALS (₹700). View pack details and enquire on WhatsApp.'
+      'Herbal Nutrient Capsule from OM AYURVEDA HERBALS (₹700). View pack details and contact us for details.'
     ),
     (
       'capsules',
@@ -120,7 +120,7 @@ from (
       40,
       '/images/products/lip-o-gen/packshot.webp',
       'Lip-O-Gen Capsule',
-      'Lip-O-Gen Capsule from OM AYURVEDA HERBALS (₹999). View pack details and order on WhatsApp.'
+      'Lip-O-Gen Capsule from OM AYURVEDA HERBALS (₹999). View pack details and order online via our cart.'
     ),
     (
       'oils',
@@ -135,7 +135,7 @@ from (
       50,
       '/images/products/ortho-gen-oil/packshot.webp',
       'Ortho Gen Relax Oil',
-      'Ortho Gen Relax Oil from OM AYURVEDA HERBALS (₹300). External-use oil available to order via WhatsApp.'
+      'Ortho Gen Relax Oil from OM AYURVEDA HERBALS (₹300). External-use oil available to order online via our cart.'
     ),
     (
       'capsules',
@@ -150,7 +150,7 @@ from (
       60,
       '/images/products/moringa/packshot.webp',
       'Moringa Capsules',
-      'Moringa Capsules from OM AYURVEDA HERBALS (₹999). View packaging and order directly on WhatsApp.'
+      'Moringa Capsules from OM AYURVEDA HERBALS (₹999). View packaging and order online via our cart.'
     ),
     (
       'powders',
@@ -165,7 +165,7 @@ from (
       70,
       '/images/products/ayur-nutri-more/packshot.webp',
       'Ayur Nutri More Energy Booster Powder',
-      'Ayur Nutri More Energy Booster Powder from OM AYURVEDA HERBALS (₹999). View pack and order via WhatsApp.'
+      'Ayur Nutri More Energy Booster Powder from OM AYURVEDA HERBALS (₹999). View pack and order online via our cart.'
     ),
     (
       'syrups',
@@ -180,7 +180,7 @@ from (
       80,
       '/images/products/livi-kare/packshot.webp',
       'Livi Kare Syrup',
-      'Livi Kare Syrup from OM AYURVEDA HERBALS (₹400). View pack details and enquire on WhatsApp.'
+      'Livi Kare Syrup from OM AYURVEDA HERBALS (₹400). View pack details and contact us for details.'
     ),
     (
       'syrups',
@@ -195,7 +195,7 @@ from (
       90,
       '/images/products/b-safe/packshot.webp',
       'B-Safe Syrup',
-      'B-Safe Syrup from OM AYURVEDA HERBALS (₹500). View retail carton and order via WhatsApp.'
+      'B-Safe Syrup from OM AYURVEDA HERBALS (₹500). View retail carton and order online via our cart.'
     ),
     (
       'powders',
@@ -210,7 +210,7 @@ from (
       100,
       '/images/products/slim-tea/packshot.webp',
       'Slim Tea',
-      'Slim Tea herbal blend from OM AYURVEDA HERBALS (₹1,500). View pack details and order on WhatsApp.'
+      'Slim Tea herbal blend from OM AYURVEDA HERBALS (₹1,500). View pack details and order online via our cart.'
     ),
     (
       'oils',
@@ -225,7 +225,7 @@ from (
       110,
       '/images/products/ortho-gen-roll-on/packshot.webp',
       'Ortho Gen Roll-On',
-      'Ortho Gen Roll-On (9 ml) from OM AYURVEDA HERBALS (₹125). Compact external-use roll-on available via WhatsApp.'
+      'Ortho Gen Roll-On (9 ml) from OM AYURVEDA HERBALS (₹125). Compact external-use roll-on available to order online.'
     ),
     (
       'powders',
@@ -240,7 +240,7 @@ from (
       120,
       '/images/products/nirgundi-powder/packshot.webp',
       'Nirgundi Powder',
-      'Nirgundi Powder (Vitex Negundo Leaf Powder, 100 g) from OM AYURVEDA HERBALS (₹999). View pack details and order directly on WhatsApp.'
+      'Nirgundi Powder (Vitex Negundo Leaf Powder, 100 g) from OM AYURVEDA HERBALS (₹999). View pack details and order online via our cart.'
     ),
     (
       'powders',
@@ -255,7 +255,7 @@ from (
       130,
       '/images/products/long-pepper-powder/packshot.webp',
       'Long Pepper Powder',
-      'Long Pepper Powder (100 g) from OM AYURVEDA HERBALS (₹999). View pack details and order directly on WhatsApp.'
+      'Long Pepper Powder (100 g) from OM AYURVEDA HERBALS (₹999). View pack details and order online via our cart.'
     ),
     (
       'powders',
@@ -270,7 +270,7 @@ from (
       140,
       '/images/products/triphala-powder/packshot.webp',
       'Triphala Powder',
-      'Triphala Powder (Amalaki, Haritaki, Bibhitaki, 100 g) from OM AYURVEDA HERBALS (₹499). View pack details and order directly on WhatsApp.'
+      'Triphala Powder (Amalaki, Haritaki, Bibhitaki, 100 g) from OM AYURVEDA HERBALS (₹499). View pack details and order online via our cart.'
     ),
     (
       'powders',
@@ -285,7 +285,7 @@ from (
       150,
       '/images/products/mahabira-ginjalu/packshot.webp',
       'Mahabira Ginjalu',
-      'Mahabira Ginjalu (100 g) from OM AYURVEDA HERBALS (₹499). View pack details and order directly on WhatsApp.'
+      'Mahabira Ginjalu (100 g) from OM AYURVEDA HERBALS (₹499). View pack details and order online via our cart.'
     ),
     (
       'powders',
@@ -300,7 +300,7 @@ from (
       160,
       '/images/products/punarnava-powder/packshot.webp',
       'Punarnava Powder',
-      'Punarnava Powder (Boerhavia Diffusa, 100 g) from OM AYURVEDA HERBALS (₹999). View pack details and order directly on WhatsApp.'
+      'Punarnava Powder (Boerhavia Diffusa, 100 g) from OM AYURVEDA HERBALS (₹999). View pack details and order online via our cart.'
     ),
     (
       'powders',
@@ -315,7 +315,7 @@ from (
       170,
       '/images/products/shankhapushpi-powder/packshot.webp',
       'Shankhapushpi Powder',
-      'Shankhapushpi Powder (Convolvulus Pluricaulis, 100 g) from OM AYURVEDA HERBALS (₹999). View pack details and order directly on WhatsApp.'
+      'Shankhapushpi Powder (Convolvulus Pluricaulis, 100 g) from OM AYURVEDA HERBALS (₹999). View pack details and order online via our cart.'
     ),
     (
       'powders',
@@ -330,7 +330,7 @@ from (
       180,
       '/images/products/arjuna-powder/packshot.webp',
       'Arjuna Powder',
-      'Arjuna Powder (Terminalia Arjuna Bark Powder, 100 g) from OM AYURVEDA HERBALS (₹999). View pack details and order directly on WhatsApp.'
+      'Arjuna Powder (Terminalia Arjuna Bark Powder, 100 g) from OM AYURVEDA HERBALS (₹999). View pack details and order online via our cart.'
     )
 ) as v(
   category_slug,
@@ -358,12 +358,12 @@ values (
   '{
     "eyebrow": "OM AYURVEDA HERBALS",
     "headline": "Ayurvedic & Herbal Formulations for Everyday Care",
-    "supportingDescription": "Explore eighteen Ayurvedic and herbal products across capsules, tablets, oils, syrups, and powders — presented in their original packaging with direct WhatsApp ordering.",
+    "supportingDescription": "Explore eighteen Ayurvedic and herbal products across capsules, tablets, oils, syrups, and powders — presented in their original packaging with simple online ordering.",
     "heroImageUrl": "/images/products/ashwagandha/packshot.webp",
     "heroImageAlt": "OM AYURVEDA HERBALS Ashwagandha Capsules bottle",
     "brandIntroEyebrow": "About OM AYURVEDA HERBALS",
     "brandIntroTitle": "Authentic Packaging & Direct Customer Care",
-    "brandIntroBody": "Based in Nizamabad, Telangana, OM AYURVEDA HERBALS offers a range of capsules, tablets, external-use oils, syrups, and herbal blends. Every product on our website is shown with its real packaging photograph, clear pricing in INR, and direct WhatsApp ordering.",
+    "brandIntroBody": "Based in Nizamabad, Telangana, OM AYURVEDA HERBALS offers a range of capsules, tablets, external-use oils, syrups, and herbal blends. Every product on our website is shown with its real packaging photograph, clear pricing in INR, and simple online ordering.",
     "promotionalBannerEnabled": true,
     "promotionalBannerText": "",
     "showCategories": true,

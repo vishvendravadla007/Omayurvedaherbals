@@ -86,7 +86,7 @@ export async function POST(request: NextRequest) {
   if (error) {
     console.error("Failed to save customer enquiry:", error);
     return NextResponse.json(
-      { error: "Unable to save your enquiry right now. Please try WhatsApp directly." },
+      { error: "Unable to save your enquiry right now. Please call or email us directly." },
       { status: 500 },
     );
   }

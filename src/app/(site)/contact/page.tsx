@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 
 import { ContactForm } from "@/components/contact/ContactForm";
-import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { ButtonLink } from "@/components/ui/Button";
 import {
   getStorefrontBusinessSettings,
   getStorefrontCatalogue,
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     absolute: "Contact OM AYURVEDA HERBALS | Nizamabad, Telangana",
   },
   description:
-    "Contact OM AYURVEDA HERBALS at +91 98488 78029 or omayurvedah@gmail.com. Visit Kanteshwar, Near TRS Bhavan, Nizamabad, Telangana - 503002, or order directly on WhatsApp.",
+    "Contact OM AYURVEDA HERBALS at +91 98488 78029 or omayurvedah@gmail.com. Visit Kanteshwar, Near TRS Bhavan, Nizamabad, Telangana - 503002, or send an enquiry online.",
   alternates: {
     canonical: "/contact",
   },
@@ -36,8 +36,8 @@ export default async function ContactPage() {
             Get in Touch with {settings.businessName}
           </h1>
           <p className="mt-2.5 max-w-xl text-[0.9375rem] leading-relaxed text-ink-muted sm:text-base">
-            Reach us directly by phone, email, or WhatsApp for product orders,
-            pricing, and packaging details.
+            Reach us directly by phone, email, or the enquiry form below for
+            product orders, pricing, and packaging details.
           </p>
         </div>
       </section>
@@ -56,7 +56,7 @@ export default async function ContactPage() {
                 {settings.businessName}
               </h2>
               <p className="mt-1.5 text-sm text-ink-muted">
-                Order directly on WhatsApp or contact our office.
+                Call, email, or visit our office for product enquiries.
               </p>
 
               <ul className="mt-5 divide-y divide-forest/10 border-t border-forest/10">
@@ -129,33 +129,32 @@ export default async function ContactPage() {
               </ul>
 
               <div className="mt-5 border-t border-forest/10 pt-5">
-                <WhatsAppButton
-                  label="Order or Enquire on WhatsApp"
-                  context="your Ayurvedic and herbal products"
-                  whatsappNumber={settings.whatsappNumber}
-                  businessName={settings.businessName}
+                <ButtonLink
+                  href={settings.phoneHref}
                   variant="forest"
                   size="lg"
                   className="w-full"
-                />
+                  icon={<Phone className="size-4" aria-hidden="true" />}
+                >
+                  Call {settings.phoneDisplay}
+                </ButtonLink>
               </div>
             </div>
           </div>
 
           <div className="rounded-lg border border-forest/12 bg-white p-6 sm:p-8">
             <h2 className="font-display text-2xl text-forest-deep">
-              Send an Enquiry on WhatsApp
+              Send an Enquiry
             </h2>
             <p className="mt-1.5 text-sm text-ink-muted">
-              Fill in your details below to save your enquiry and open a
-              prepared WhatsApp message ({settings.phoneDisplay}).
+              Fill in your details below and our team will respond by phone or
+              email.
             </p>
             <div className="mt-6">
               <ContactForm
                 products={catalogue.products}
-                whatsappNumber={settings.whatsappNumber}
                 phoneDisplay={settings.phoneDisplay}
-                businessName={settings.businessName}
+                emailDisplay={settings.email}
               />
             </div>
           </div>

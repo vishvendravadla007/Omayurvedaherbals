@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { ButtonLink } from "@/components/ui/Button";
 import { siteConfig } from "@/config/site";
 
 export function AboutQuality() {
@@ -20,15 +20,12 @@ export function AboutQuality() {
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-ink-muted">
               For product orders, pack specifications, or bulk enquiries, reach
-              our team in Nizamabad directly via WhatsApp, phone, or email.
+              our team in Nizamabad directly by phone or email.
             </p>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <WhatsAppButton
-                label="Order on WhatsApp"
-                context="your Ayurvedic and herbal products"
-                variant="forest"
-                size="md"
-              />
+              <ButtonLink href="/contact" variant="forest" size="md">
+                Contact Us
+              </ButtonLink>
               <Link
                 href="/products"
                 className="inline-flex min-h-10 items-center justify-center rounded-md border border-forest/30 bg-white px-5 text-sm font-medium text-forest transition-colors hover:border-forest hover:bg-cream-deep"

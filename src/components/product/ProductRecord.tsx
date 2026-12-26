@@ -39,8 +39,8 @@ export function ProductRecord({
               >
                 {phoneDisplay}
               </a>{" "}
-              or message us on WhatsApp if you would like current label photos
-              before ordering.
+              or reach us via our contact page if you would like current label
+              photos before ordering.
             </p>
           </div>
         </div>

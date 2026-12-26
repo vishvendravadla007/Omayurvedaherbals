@@ -55,13 +55,13 @@ export const DEFAULT_HOMEPAGE_CMS: HomepageCmsContent = {
   eyebrow: "OM AYURVEDA HERBALS",
   headline: "Ayurvedic & Herbal Formulations for Everyday Care",
   supportingDescription:
-    "Explore eighteen Ayurvedic and herbal products across capsules, tablets, oils, syrups, and powders — presented in their original packaging with direct WhatsApp ordering.",
+    "Explore eighteen Ayurvedic and herbal products across capsules, tablets, oils, syrups, and powders — presented in their original packaging with clear INR pricing and simple online ordering.",
   heroImageUrl: "/images/products/ashwagandha/packshot.webp",
   heroImageAlt: "OM AYURVEDA HERBALS Ashwagandha Capsules bottle",
   brandIntroEyebrow: "About OM AYURVEDA HERBALS",
   brandIntroTitle: "Authentic Packaging & Direct Customer Care",
   brandIntroBody:
-    "Based in Nizamabad, Telangana, OM AYURVEDA HERBALS offers a range of capsules, tablets, external-use oils, syrups, and herbal blends. Every product on our website is shown with its real packaging photograph, clear pricing in INR, and direct WhatsApp ordering.",
+    "Based in Nizamabad, Telangana, OM AYURVEDA HERBALS offers a range of capsules, tablets, external-use oils, syrups, and herbal blends. Every product on our website is shown with its packaging photograph, clear pricing in INR, and simple online ordering.",
   promotionalBannerEnabled: true,
   promotionalBannerText: "",
   featuredProductIds: [],

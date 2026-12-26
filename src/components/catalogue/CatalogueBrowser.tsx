@@ -52,13 +52,9 @@ function FilterButton({ label, count, active, onClick }: FilterButtonProps) {
 export function CatalogueBrowser({
   categories = catalogueContent.categories,
   products = catalogueContent.products,
-  whatsappNumber,
-  businessName,
 }: {
   categories?: CatalogueCategory[];
   products?: CatalogueProduct[];
-  whatsappNumber?: string;
-  businessName?: string;
 } = {}) {
   const searchParams = useSearchParams();
   const initialCategoryParam = searchParams.get("category") ?? "all";
@@ -211,8 +207,6 @@ export function CatalogueBrowser({
                 key={product.id}
                 product={product}
                 categories={categories}
-                whatsappNumber={whatsappNumber}
-                businessName={businessName}
                 priority={index < 3}
               />
             ))}

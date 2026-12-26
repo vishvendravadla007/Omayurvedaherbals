@@ -16,7 +16,7 @@ export const aboutContent = {
     lead: "We believe Ayurvedic and herbal products should be presented honestly — with clear packaging photographs, transparent pricing, and direct communication.",
     paragraphs: [
       "From our office in Kanteshwar, Nizamabad, OM AYURVEDA HERBALS supplies eighteen herbal formulations across five formats: capsules, tablets, topical oils and roll-ons, syrups, and herbal powders & blends.",
-      "Every product on our website is photographed directly from its physical bottle, carton, or tub and listed with its price in Indian rupees. Customers can browse the full range online and place orders or ask label questions directly over WhatsApp or phone.",
+      "Every product on our website is photographed from its bottle, carton, or jar and listed with its price in Indian rupees. Customers can browse the full range online, submit order requests through the cart, or ask questions by phone or email.",
     ],
   },
 
@@ -54,8 +54,8 @@ export const aboutContent = {
         body: "Selling prices in INR are clearly shown across all eighteen products before you enquire or order.",
       },
       {
-        title: "Direct WhatsApp Support",
-        body: "Orders and product questions go straight to our team on WhatsApp or by phone at +91 98488 78029.",
+        title: "Direct Customer Support",
+        body: "Orders and product questions go straight to our team by email or phone at +91 98488 78029.",
       },
     ],
   },

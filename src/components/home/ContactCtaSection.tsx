@@ -1,7 +1,6 @@
 import { Mail, MapPin, Phone } from "lucide-react";
-import Link from "next/link";
 
-import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { ButtonLink } from "@/components/ui/Button";
 import { siteConfig } from "@/config/site";
 import { homeContent } from "@/content/home";
 import type { StorefrontBusinessSettings } from "@/lib/data/storefront";
@@ -42,20 +41,16 @@ export function ContactCtaSection({
               </p>
 
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <WhatsAppButton
-                  label="Order on WhatsApp"
-                  context="your Ayurvedic and herbal products"
-                  whatsappNumber={settings?.whatsappNumber}
-                  businessName={businessName}
-                  variant="forest"
-                  size="lg"
-                />
-                <Link
-                  href="/contact"
-                  className="inline-flex min-h-11 items-center justify-center rounded-md border border-forest/30 bg-white px-6 text-sm font-medium text-forest transition-colors hover:border-forest hover:bg-cream-deep"
-                >
+                <ButtonLink href="/contact" variant="forest" size="lg">
                   Contact Us
-                </Link>
+                </ButtonLink>
+                <a
+                  href={phoneHref}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-forest/30 bg-white px-6 text-sm font-medium text-forest transition-colors hover:border-forest hover:bg-cream-deep"
+                >
+                  <Phone className="size-4" aria-hidden="true" />
+                  <span>Call {phoneDisplay}</span>
+                </a>
               </div>
             </div>
 

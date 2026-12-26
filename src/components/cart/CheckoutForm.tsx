@@ -15,7 +15,6 @@ import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
 import { useCart } from "@/components/cart/CartProvider";
-import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { formatPrice, type CatalogueProduct } from "@/content/catalogue";
 import {
@@ -24,7 +23,6 @@ import {
   type CheckoutResponse,
 } from "@/lib/checkout";
 import { checkoutSchema } from "@/lib/validations/checkout";
-import { getWhatsAppNumber } from "@/lib/whatsapp";
 
 type FieldName = "name" | "email" | "phone" | "address";
 type FieldErrors = Partial<Record<FieldName, string>>;
@@ -44,11 +42,9 @@ function formatOrderDate(iso: string): string {
 
 function OrderConfirmation({
   result,
-  whatsappNumber,
   fallbackEmail,
 }: {
   result: CheckoutResponse;
-  whatsappNumber?: string;
   fallbackEmail: string;
 }) {
   const [copied, setCopied] = useState(false);
@@ -62,9 +58,6 @@ function OrderConfirmation({
   )}?subject=${encodeURIComponent(email.subject)}&body=${encodeURIComponent(
     summaryText,
   )}`;
-  const whatsappHref = `https://wa.me/${getWhatsAppNumber(
-    whatsappNumber,
-  )}?text=${encodeURIComponent(summaryText)}`;
 
   async function handleCopy() {
     try {
@@ -138,7 +131,7 @@ function OrderConfirmation({
                 <p className="mt-1 text-xs leading-relaxed text-ink-muted">
                   {email.status === "failed" && email.error
                     ? `${email.error} Send the summary below directly to ${inboxEmail} to confirm your order.`
-                    : `No email was sent because RESEND_API_KEY is missing. Use the buttons below to send this summary to our team at ${inboxEmail} or on WhatsApp.`}
+                    : `Automatic email delivery is unavailable right now. Use the buttons below to send this summary directly to our team at ${inboxEmail}.`}
                 </p>
               </div>
             </div>
@@ -201,47 +194,34 @@ function OrderConfirmation({
         </div>
 
         <div className="mt-6 space-y-3 border-t border-forest/10 pt-5">
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
-            {email.status !== "sent" && summaryText ? (
-              <>
-                <ButtonLink
-                  href={mailtoHref}
-                  external={false}
-                  variant="forest"
-                  size="md"
-                  icon={<Mail className="size-4" aria-hidden="true" />}
-                >
-                  Email order summary
-                </ButtonLink>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="md"
-                  icon={
-                    copied ? (
-                      <ClipboardCheck className="size-4" aria-hidden="true" />
-                    ) : (
-                      <Clipboard className="size-4" aria-hidden="true" />
-                    )
-                  }
-                  onClick={handleCopy}
-                >
-                  {copied ? "Copied" : "Copy summary"}
-                </Button>
-              </>
-            ) : null}
-            {summaryText ? (
+          {email.status !== "sent" && summaryText ? (
+            <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
               <ButtonLink
-                href={whatsappHref}
-                external
-                variant="whatsapp"
+                href={mailtoHref}
+                external={false}
+                variant="forest"
                 size="md"
-                icon={<WhatsAppIcon className="size-4" />}
+                icon={<Mail className="size-4" aria-hidden="true" />}
               >
-                Send summary on WhatsApp
+                Email order summary
               </ButtonLink>
-            ) : null}
-          </div>
+              <Button
+                type="button"
+                variant="outline"
+                size="md"
+                icon={
+                  copied ? (
+                    <ClipboardCheck className="size-4" aria-hidden="true" />
+                  ) : (
+                    <Clipboard className="size-4" aria-hidden="true" />
+                  )
+                }
+                onClick={handleCopy}
+              >
+                {copied ? "Copied" : "Copy summary"}
+              </Button>
+            </div>
+          ) : null}
 
           <p className="text-xs leading-relaxed text-ink-muted">
             No online payment has been collected. Our team will confirm batch
@@ -277,12 +257,10 @@ export function CheckoutForm({
   products,
   defaultEmail = "",
   summaryInbox,
-  whatsappNumber,
 }: {
   products: CatalogueProduct[];
   defaultEmail?: string;
   summaryInbox: string;
-  whatsappNumber?: string;
 }) {
   const { items, hydrated, clearCart } = useCart();
   const [name, setName] = useState("");
@@ -300,11 +278,7 @@ export function CheckoutForm({
 
   if (result) {
     return (
-      <OrderConfirmation
-        result={result}
-        whatsappNumber={whatsappNumber}
-        fallbackEmail={summaryInbox}
-      />
+      <OrderConfirmation result={result} fallbackEmail={summaryInbox} />
     );
   }
 
@@ -403,7 +377,7 @@ export function CheckoutForm({
       if (!response.ok || !payload || !("ok" in payload) || !payload.ok) {
         setFormError(
           (payload && "error" in payload && payload.error) ||
-            "We could not submit your order request. Please try again or order on WhatsApp.",
+            "We could not submit your order request. Please try again or call us directly.",
         );
         return;
       }

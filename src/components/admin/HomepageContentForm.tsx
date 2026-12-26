@@ -93,8 +93,8 @@ export function HomepageContentForm({
     },
     {
       key: "showContact",
-      label: "Order & WhatsApp Contact Section",
-      description: "Displays phone, WhatsApp, and contact CTA block",
+      label: "Order & Contact Section",
+      description: "Displays phone, email, address, and contact CTA block",
     },
   ];
 

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     absolute: "About OM AYURVEDA HERBALS | Nizamabad, Telangana",
   },
   description:
-    "Learn about OM AYURVEDA HERBALS in Nizamabad, Telangana — our product range across capsules, tablets, oils, syrups, and herbal blends, and direct WhatsApp ordering.",
+    "Learn about OM AYURVEDA HERBALS in Nizamabad, Telangana — our product range across capsules, tablets, oils, syrups, and herbal blends, and direct customer care.",
   alternates: {
     canonical: "/about",
   },

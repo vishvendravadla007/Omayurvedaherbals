@@ -85,7 +85,7 @@ export const catalogueContent = {
     eyebrow: "Product Catalogue",
     title: "Ayurvedic & Herbal Formulations",
     description:
-      "Browse all eighteen OM AYURVEDA HERBALS products across capsules, tablets, oils and roll-ons, syrups, and herbal powders & blends. Select any product to view details or order directly on WhatsApp.",
+      "Browse all eighteen OM AYURVEDA HERBALS products across capsules, tablets, oils and roll-ons, syrups, and herbal powders & blends. Select any product to view details or add it to your cart.",
   },
 
   browser: {
@@ -98,7 +98,6 @@ export const catalogueContent = {
     emptyBody: "Try another keyword or clear your filter to see all products.",
     resetLabel: "Show All Products",
     cardViewLabel: "View Details",
-    cardOrderLabel: "Order on WhatsApp",
   },
 
   categories: [
@@ -146,7 +145,7 @@ export const catalogueContent = {
       summary:
         "Ashwagandha capsules presented in a sealed bottle with original OM AYURVEDA HERBALS labelling.",
       seoDescription:
-        "Ashwagandha Capsules from OM AYURVEDA HERBALS (₹999). View product details and order directly on WhatsApp.",
+        "Ashwagandha Capsules from OM AYURVEDA HERBALS (₹999). View product details and order online via our cart.",
       image: {
         src: "/images/products/ashwagandha/packshot.webp",
         alt: "OM AYURVEDA HERBALS Ashwagandha Capsules bottle",
@@ -191,7 +190,7 @@ export const catalogueContent = {
         "Yograj Guggul vata balancing formula in a sealed bottle for traditional daily support.",
       seoTitle: "Yograj Guggul",
       seoDescription:
-        "Yograj Guggul from OM AYURVEDA HERBALS (₹999). View product packaging and order via WhatsApp.",
+        "Yograj Guggul from OM AYURVEDA HERBALS (₹999). View product packaging and order online via our cart.",
       image: {
         src: "/images/products/yograj-guggul/packshot.webp",
         alt: "OM AYURVEDA HERBALS Yograj Guggul bottle",
@@ -231,7 +230,7 @@ export const catalogueContent = {
       summary:
         "Herbal Nutrient Capsule formulation packaged in a sealed bottle.",
       seoDescription:
-        "Herbal Nutrient Capsule from OM AYURVEDA HERBALS (₹700). View pack details and enquire on WhatsApp.",
+        "Herbal Nutrient Capsule from OM AYURVEDA HERBALS (₹700). View pack details and contact us for details.",
       image: {
         src: "/images/products/herbal-nutrient/packshot.webp",
         alt: "OM AYURVEDA HERBALS Herbal Nutrient Capsule bottle",
@@ -275,7 +274,7 @@ export const catalogueContent = {
       summary:
         "Lip-O-Gen Capsule preparation in a sealed green-labelled bottle.",
       seoDescription:
-        "Lip-O-Gen Capsule from OM AYURVEDA HERBALS (₹999). View pack details and order on WhatsApp.",
+        "Lip-O-Gen Capsule from OM AYURVEDA HERBALS (₹999). View pack details and order online via our cart.",
       image: {
         src: "/images/products/lip-o-gen/packshot.webp",
         alt: "OM AYURVEDA HERBALS Lip-O-Gen Capsule bottle",
@@ -315,7 +314,7 @@ export const catalogueContent = {
       summary:
         "External-use herbal oil in a 100 ml bottle from the Ortho Gen range.",
       seoDescription:
-        "Ortho Gen Relax Oil from OM AYURVEDA HERBALS (₹300). External-use oil available to order via WhatsApp.",
+        "Ortho Gen Relax Oil from OM AYURVEDA HERBALS (₹300). External-use oil available to order online via our cart.",
       image: {
         src: "/images/products/ortho-gen-oil/packshot.webp",
         alt: "OM AYURVEDA HERBALS Ortho Gen Relax Pain Relief Oil bottle",
@@ -355,7 +354,7 @@ export const catalogueContent = {
       summary:
         "Moringa capsules presented in a sealed gold-banded OM AYURVEDA HERBALS bottle.",
       seoDescription:
-        "Moringa Capsules from OM AYURVEDA HERBALS (₹999). View packaging and order directly on WhatsApp.",
+        "Moringa Capsules from OM AYURVEDA HERBALS (₹999). View packaging and order online via our cart.",
       image: {
         src: "/images/products/moringa/packshot.webp",
         alt: "OM AYURVEDA HERBALS Moringa Capsules bottle",
@@ -395,7 +394,7 @@ export const catalogueContent = {
       summary:
         "Herbal energy booster powder preparation supplied in a sealed tub.",
       seoDescription:
-        "Ayur Nutri More Energy Booster Powder from OM AYURVEDA HERBALS (₹999). View pack and order via WhatsApp.",
+        "Ayur Nutri More Energy Booster Powder from OM AYURVEDA HERBALS (₹999). View pack and order online via our cart.",
       image: {
         src: "/images/products/ayur-nutri-more/packshot.webp",
         alt: "OM AYURVEDA HERBALS Ayur Nutri More Energy Booster Powder tub",
@@ -435,7 +434,7 @@ export const catalogueContent = {
       summary:
         "Liquid herbal syrup presented in a dark amber bottle.",
       seoDescription:
-        "Livi Kare Syrup from OM AYURVEDA HERBALS (₹400). View pack details and enquire on WhatsApp.",
+        "Livi Kare Syrup from OM AYURVEDA HERBALS (₹400). View pack details and contact us for details.",
       image: {
         src: "/images/products/livi-kare/packshot.webp",
         alt: "OM AYURVEDA HERBALS Livi Kare Syrup bottle",
@@ -475,7 +474,7 @@ export const catalogueContent = {
       summary:
         "Liquid herbal syrup supplied in its original green-and-red retail carton.",
       seoDescription:
-        "B-Safe Syrup from OM AYURVEDA HERBALS (₹500). View retail carton and order via WhatsApp.",
+        "B-Safe Syrup from OM AYURVEDA HERBALS (₹500). View retail carton and order online via our cart.",
       image: {
         src: "/images/products/b-safe/packshot.webp",
         alt: "OM AYURVEDA HERBALS B-Safe Syrup carton",
@@ -523,7 +522,7 @@ export const catalogueContent = {
       summary:
         "A blend of herbs packaged in a sealed green tub, marketed by OM AYURVEDA HERBALS.",
       seoDescription:
-        "Slim Tea herbal blend from OM AYURVEDA HERBALS (₹1,500). View pack details and order on WhatsApp.",
+        "Slim Tea herbal blend from OM AYURVEDA HERBALS (₹1,500). View pack details and order online via our cart.",
       image: {
         src: "/images/products/slim-tea/packshot.webp",
         alt: "Slim Tea herbal blend tub marketed by OM AYURVEDA HERBALS",
@@ -563,7 +562,7 @@ export const catalogueContent = {
       summary:
         "Compact 9 ml external-use deep pain relief roll-on pack.",
       seoDescription:
-        "Ortho Gen Roll-On (9 ml) from OM AYURVEDA HERBALS (₹125). Compact external-use roll-on available via WhatsApp.",
+        "Ortho Gen Roll-On (9 ml) from OM AYURVEDA HERBALS (₹125). Compact external-use roll-on available to order online.",
       image: {
         src: "/images/products/ortho-gen-roll-on/packshot.webp",
         alt: "OM AYURVEDA HERBALS Ortho Gen Deep Pain Relief 9 ml Roll-On",
@@ -600,7 +599,7 @@ export const catalogueContent = {
         "Pure Nirgundi (Vitex Negundo) leaf powder supplied in a sealed 100 g jar.",
       seoTitle: "Nirgundi Powder",
       seoDescription:
-        "Nirgundi Powder (Vitex Negundo Leaf Powder, 100 g) from OM AYURVEDA HERBALS (₹999). View pack details and order directly on WhatsApp.",
+        "Nirgundi Powder (Vitex Negundo Leaf Powder, 100 g) from OM AYURVEDA HERBALS (₹999). View pack details and order online via our cart.",
       image: {
         src: "/images/products/nirgundi-powder/packshot.webp",
         alt: "OM AYURVEDA HERBALS Nirgundi Powder 100 g jar",
@@ -629,7 +628,7 @@ export const catalogueContent = {
         "Traditional long pepper herbal dietary powder supplied in a sealed 100 g jar.",
       seoTitle: "Long Pepper Powder",
       seoDescription:
-        "Long Pepper Powder (100 g) from OM AYURVEDA HERBALS (₹999). View pack details and order directly on WhatsApp.",
+        "Long Pepper Powder (100 g) from OM AYURVEDA HERBALS (₹999). View pack details and order online via our cart.",
       image: {
         src: "/images/products/long-pepper-powder/packshot.webp",
         alt: "OM AYURVEDA HERBALS Long Pepper Powder 100 g jar",
@@ -658,7 +657,7 @@ export const catalogueContent = {
         "Triphala herbal dietary powder blend (Amalaki, Haritaki, Bibhitaki) supplied in a sealed 100 g jar.",
       seoTitle: "Triphala Powder",
       seoDescription:
-        "Triphala Powder (Amalaki, Haritaki, Bibhitaki, 100 g) from OM AYURVEDA HERBALS (₹499). View pack details and order directly on WhatsApp.",
+        "Triphala Powder (Amalaki, Haritaki, Bibhitaki, 100 g) from OM AYURVEDA HERBALS (₹499). View pack details and order online via our cart.",
       image: {
         src: "/images/products/triphala-powder/packshot.webp",
         alt: "OM AYURVEDA HERBALS Triphala Powder 100 g jar",
@@ -687,7 +686,7 @@ export const catalogueContent = {
         "Mahabira Ginjalu traditional Ayurvedic herbal preparation supplied in a sealed 100 g jar.",
       seoTitle: "Mahabira Ginjalu",
       seoDescription:
-        "Mahabira Ginjalu (100 g) from OM AYURVEDA HERBALS (₹499). View pack details and order directly on WhatsApp.",
+        "Mahabira Ginjalu (100 g) from OM AYURVEDA HERBALS (₹499). View pack details and order online via our cart.",
       image: {
         src: "/images/products/mahabira-ginjalu/packshot.webp",
         alt: "OM AYURVEDA HERBALS Mahabira Ginjalu 100 g jar",
@@ -716,7 +715,7 @@ export const catalogueContent = {
         "Pure Punarnava (Boerhavia Diffusa) herbal dietary powder supplied in a sealed 100 g jar.",
       seoTitle: "Punarnava Powder",
       seoDescription:
-        "Punarnava Powder (Boerhavia Diffusa, 100 g) from OM AYURVEDA HERBALS (₹999). View pack details and order directly on WhatsApp.",
+        "Punarnava Powder (Boerhavia Diffusa, 100 g) from OM AYURVEDA HERBALS (₹999). View pack details and order online via our cart.",
       image: {
         src: "/images/products/punarnava-powder/packshot.webp",
         alt: "OM AYURVEDA HERBALS Punarnava Powder 100 g jar",
@@ -745,7 +744,7 @@ export const catalogueContent = {
         "Pure Shankhapushpi (Convolvulus Pluricaulis) herbal dietary powder supplied in a sealed 100 g jar.",
       seoTitle: "Shankhapushpi Powder",
       seoDescription:
-        "Shankhapushpi Powder (Convolvulus Pluricaulis, 100 g) from OM AYURVEDA HERBALS (₹999). View pack details and order directly on WhatsApp.",
+        "Shankhapushpi Powder (Convolvulus Pluricaulis, 100 g) from OM AYURVEDA HERBALS (₹999). View pack details and order online via our cart.",
       image: {
         src: "/images/products/shankhapushpi-powder/packshot.webp",
         alt: "OM AYURVEDA HERBALS Shankhapushpi Powder 100 g jar",
@@ -774,7 +773,7 @@ export const catalogueContent = {
         "Pure Arjuna bark (Terminalia Arjuna) herbal dietary powder supplied in a sealed 100 g jar.",
       seoTitle: "Arjuna Powder",
       seoDescription:
-        "Arjuna Powder (Terminalia Arjuna Bark Powder, 100 g) from OM AYURVEDA HERBALS (₹999). View pack details and order directly on WhatsApp.",
+        "Arjuna Powder (Terminalia Arjuna Bark Powder, 100 g) from OM AYURVEDA HERBALS (₹999). View pack details and order online via our cart.",
       image: {
         src: "/images/products/arjuna-powder/packshot.webp",
         alt: "OM AYURVEDA HERBALS Arjuna Powder 100 g jar",
@@ -795,7 +794,6 @@ export const catalogueContent = {
 
   detail: {
     breadcrumb: "Products",
-    whatsappLabel: "Order on WhatsApp",
     relatedTitle: "Related Products",
     relatedBody: "Explore more formulations from our collection.",
     pager: {

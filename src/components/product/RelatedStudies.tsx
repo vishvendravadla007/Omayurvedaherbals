@@ -5,7 +5,6 @@ import {
   type CatalogueCategory,
   type CatalogueProduct,
 } from "@/content/catalogue";
-import type { StorefrontBusinessSettings } from "@/lib/data/storefront";
 
 const { detail } = catalogueContent;
 
@@ -13,12 +12,10 @@ export function RelatedStudies({
   product,
   products,
   categories,
-  settings,
 }: {
   product: CatalogueProduct;
   products?: CatalogueProduct[];
   categories?: CatalogueCategory[];
-  settings?: StorefrontBusinessSettings;
 }) {
   const related = getRelatedProducts(product, 3, products);
 
@@ -48,8 +45,6 @@ export function RelatedStudies({
               key={relatedProduct.id}
               product={relatedProduct}
               categories={categories}
-              whatsappNumber={settings?.whatsappNumber}
-              businessName={settings?.businessName}
             />
           ))}
         </div>

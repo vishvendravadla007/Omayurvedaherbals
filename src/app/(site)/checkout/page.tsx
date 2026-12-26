@@ -93,7 +93,6 @@ export default async function CheckoutPage() {
             products={catalogue.products}
             defaultEmail={defaultEmail}
             summaryInbox={summaryInbox}
-            whatsappNumber={settings.whatsappNumber}
           />
         </div>
       </section>

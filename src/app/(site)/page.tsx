@@ -48,11 +48,7 @@ export default async function HomePage() {
         />
       ) : null}
 
-      <HomeHero
-        homepage={homepage}
-        products={catalogue.products}
-        settings={settings}
-      />
+      <HomeHero homepage={homepage} products={catalogue.products} />
 
       {homepage.showCategories ? (
         <CategoryStrip
@@ -66,7 +62,6 @@ export default async function HomePage() {
           products={catalogue.products}
           categories={catalogue.categories}
           homepage={homepage}
-          settings={settings}
         />
       ) : null}
 

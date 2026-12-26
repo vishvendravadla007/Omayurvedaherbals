@@ -26,7 +26,6 @@ export async function SiteShell({ children }: { children: ReactNode }) {
         <Navbar
           businessName={settings.businessName}
           logoUrl={settings.logoUrl}
-          whatsappNumber={settings.whatsappNumber}
           phoneDisplay={settings.phoneDisplay}
         />
 

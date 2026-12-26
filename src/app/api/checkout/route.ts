@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
   if (!limit.allowed) {
     return NextResponse.json(
       {
-        error: `Too many checkout attempts. Please wait ${limit.retryAfterSeconds} seconds or order on WhatsApp.`,
+        error: `Too many checkout attempts. Please wait ${limit.retryAfterSeconds} seconds or call us directly.`,
       },
       {
         status: 429,

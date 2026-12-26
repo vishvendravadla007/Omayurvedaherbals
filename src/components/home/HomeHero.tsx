@@ -1,12 +1,9 @@
 import Image from "next/image";
 
-import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { ButtonLink } from "@/components/ui/Button";
 import { getProductBySlug, type CatalogueProduct } from "@/content/catalogue";
 import { homeContent } from "@/content/home";
 import type { HomepageCmsContent } from "@/lib/data/admin";
-import type { StorefrontBusinessSettings } from "@/lib/data/storefront";
-import { getWhatsAppEnquiryLink } from "@/lib/whatsapp";
 
 /**
  * Seed/default hero image values mean "use the three-pack arch collage".
@@ -19,17 +16,15 @@ const DEFAULT_HERO_IMAGE_URLS = new Set([
 ]);
 
 /**
- * Commercial storefront hero: left value proposition + direct WhatsApp trigger,
+ * Commercial storefront hero: left value proposition + catalogue CTA,
  * right botanical green arch framing real OM AYURVEDA HERBALS packshots.
  */
 export function HomeHero({
   homepage,
   products,
-  settings,
 }: {
   homepage?: HomepageCmsContent;
   products?: CatalogueProduct[];
-  settings?: StorefrontBusinessSettings;
 }) {
   const { hero } = homeContent;
   const centerProduct = getProductBySlug("ashwagandha-capsules", products);
@@ -44,12 +39,6 @@ export function HomeHero({
     !DEFAULT_HERO_IMAGE_URLS.has(homepage.heroImageUrl)
       ? { src: homepage.heroImageUrl, alt: homepage.heroImageAlt || headline }
       : null;
-
-  const whatsapp = getWhatsAppEnquiryLink({
-    context: "your Ayurvedic and herbal products",
-    whatsappNumber: settings?.whatsappNumber,
-    businessName: settings?.businessName,
-  });
 
   return (
     <section
@@ -81,16 +70,6 @@ export function HomeHero({
               showArrow
             >
               {hero.primaryCta.label}
-            </ButtonLink>
-
-            <ButtonLink
-              href={whatsapp.href}
-              external={whatsapp.external}
-              variant="whatsapp"
-              size="lg"
-              icon={<WhatsAppIcon className="size-4" />}
-            >
-              {hero.secondaryCtaLabel}
             </ButtonLink>
           </div>
         </div>
