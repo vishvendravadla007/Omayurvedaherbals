@@ -56,10 +56,10 @@ export function Logo({
         image
       )}
       {showWordmark ? (
-        <span className="flex flex-col text-left leading-tight">
+        <span className="flex flex-nowrap items-baseline gap-x-1.5 whitespace-nowrap text-left leading-tight">
           <span
             className={cn(
-              "font-display text-base font-semibold tracking-tight sm:text-lg",
+              "font-display text-sm font-semibold tracking-tight sm:text-lg",
               tone === "light" ? "text-cream" : "text-forest-deep",
             )}
           >
@@ -67,11 +67,11 @@ export function Logo({
           </span>
           <span
             className={cn(
-              "text-[0.6875rem] font-semibold uppercase tracking-[0.16em]",
+              "font-display text-sm font-semibold tracking-tight sm:text-lg",
               tone === "light" ? "text-gold-light" : "text-gold-dark",
             )}
           >
-            Herbals
+            HERBALS
           </span>
         </span>
       ) : null}
