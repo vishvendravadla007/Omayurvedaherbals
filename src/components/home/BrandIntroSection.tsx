@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { VisionMissionValues } from "@/components/about/VisionMissionValues";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 import { homeContent } from "@/content/home";
 import type { HomepageCmsContent } from "@/lib/data/admin";
 
@@ -18,18 +20,16 @@ export function BrandIntroSection({
       aria-labelledby="brand-intro-heading"
       className="bg-cream-deep py-section"
     >
-      <div className="container-site grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-12">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-gold-dark">
-            {eyebrow}
-          </p>
+      <div className="container-site">
+        <div className="mx-auto max-w-2xl text-center">
+          <SectionLabel align="center">{eyebrow}</SectionLabel>
           <h2
             id="brand-intro-heading"
-            className="mt-1.5 max-w-lg text-display-sm text-forest-deep"
+            className="mt-1.5 text-display-sm text-forest-deep"
           >
             {title}
           </h2>
-          <p className="mt-3 max-w-lg text-[0.9375rem] leading-relaxed text-ink-muted">
+          <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-muted">
             {body}
           </p>
           <div className="mt-6">
@@ -42,18 +42,7 @@ export function BrandIntroSection({
           </div>
         </div>
 
-        <div className="divide-y divide-forest/12 rounded-lg border border-forest/12 bg-white p-6">
-          {about.highlights.map((item) => (
-            <div key={item.title} className="py-4 first:pt-0 last:pb-0">
-              <h3 className="font-display text-lg font-medium text-forest-deep">
-                {item.title}
-              </h3>
-              <p className="mt-1 text-sm leading-relaxed text-ink-muted">
-                {item.body}
-              </p>
-            </div>
-          ))}
-        </div>
+        <VisionMissionValues className="mt-10" />
       </div>
     </section>
   );

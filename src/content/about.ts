@@ -18,13 +18,28 @@ export const aboutContent = {
       "From our office in Kanteshwar, Nizamabad, OM AYURVEDA HERBALS supplies eighteen herbal formulations across five formats: capsules, tablets, topical oils and roll-ons, syrups, and herbal powders & blends.",
       "Every product on our website is photographed directly from its physical bottle, carton, or tub and listed with its price in Indian rupees. Customers can browse the full range online and place orders or ask label questions directly over WhatsApp or phone.",
     ],
-    missionLabel: "Our Mission",
-    mission:
-      "To make OM AYURVEDA HERBALS products easy to explore, verify, and order with clear pricing and responsive customer support.",
-    visionLabel: "Our Approach",
-    vision:
-      "To maintain honest, label-accurate product information and serve customers directly through transparent communication.",
   },
+
+  pillars: [
+    {
+      id: "vision",
+      icon: "lightbulb",
+      heading: "OUR VISION",
+      body: "\"Nature & Wellness\". We want to bring the goodness of Ayurveda and herbs into everyday life. We aim to become a trusted name in Indian homes by offering thoughtfully made herbal products, honest information and caring service.",
+    },
+    {
+      id: "mission",
+      icon: "target",
+      heading: "OUR MISSION",
+      body: "To choose our ingredients with care, keep our products simple and affordable, and tell customers clearly what goes into them. We listen to feedback and keep improving.",
+    },
+    {
+      id: "values",
+      icon: "leaf",
+      heading: "OUR VALUES",
+      body: "Purity, honesty and respect for nature. We value long-term trust more than quick sales, and we stand by our customers before and after every order.",
+    },
+  ],
 
   values: {
     eyebrow: "Our Standards",

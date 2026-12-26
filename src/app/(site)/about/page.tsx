@@ -26,12 +26,9 @@ export default function AboutPage() {
         className="border-b border-forest/10 bg-cream-deep py-10 sm:py-12"
       >
         <div className="container-site">
-          <p className="text-xs font-semibold uppercase tracking-wider text-gold-dark">
-            {hero.eyebrow}
-          </p>
           <h1
             id="about-heading"
-            className="mt-1.5 max-w-2xl text-display-md text-forest-deep"
+            className="max-w-2xl text-display-md text-forest-deep"
           >
             {hero.title}
           </h1>
