@@ -36,7 +36,7 @@ export const aboutContent = {
       },
       {
         title: "Transparent Pricing",
-        body: "Confirmed selling prices in INR are clearly shown upfront across our catalogue, with direct price confirmation for newly added packs.",
+        body: "Selling prices in INR are clearly shown across all eighteen products before you enquire or order.",
       },
       {
         title: "Direct WhatsApp Support",
