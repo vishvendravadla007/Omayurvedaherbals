@@ -142,11 +142,11 @@ export const catalogueContent = {
       categoryId: "capsules",
       format: "Capsules",
       pack: "Bottle",
-      price: 399,
+      price: 999,
       summary:
         "Ashwagandha capsules presented in a sealed bottle with original OM AYURVEDA HERBALS labelling.",
       seoDescription:
-        "Ashwagandha Capsules from OM AYURVEDA HERBALS (₹399). View product details and order directly on WhatsApp.",
+        "Ashwagandha Capsules from OM AYURVEDA HERBALS (₹999). View product details and order directly on WhatsApp.",
       image: {
         src: "/images/products/ashwagandha/packshot.webp",
         alt: "OM AYURVEDA HERBALS Ashwagandha Capsules bottle",
@@ -653,12 +653,12 @@ export const catalogueContent = {
       categoryId: "powders",
       format: "Herbal Powder",
       pack: "100 g Jar",
-      price: 999,
+      price: 499,
       summary:
         "Triphala herbal dietary powder blend (Amalaki, Haritaki, Bibhitaki) supplied in a sealed 100 g jar.",
       seoTitle: "Triphala Powder",
       seoDescription:
-        "Triphala Powder (Amalaki, Haritaki, Bibhitaki, 100 g) from OM AYURVEDA HERBALS (₹999). View pack details and order directly on WhatsApp.",
+        "Triphala Powder (Amalaki, Haritaki, Bibhitaki, 100 g) from OM AYURVEDA HERBALS (₹499). View pack details and order directly on WhatsApp.",
       image: {
         src: "/images/products/triphala-powder/packshot.webp",
         alt: "OM AYURVEDA HERBALS Triphala Powder 100 g jar",
@@ -682,12 +682,12 @@ export const catalogueContent = {
       categoryId: "powders",
       format: "Herbal Powder",
       pack: "100 g Jar",
-      price: 999,
+      price: 499,
       summary:
         "Mahabira Ginjalu traditional Ayurvedic herbal preparation supplied in a sealed 100 g jar.",
       seoTitle: "Mahabira Ginjalu",
       seoDescription:
-        "Mahabira Ginjalu (100 g) from OM AYURVEDA HERBALS (₹999). View pack details and order directly on WhatsApp.",
+        "Mahabira Ginjalu (100 g) from OM AYURVEDA HERBALS (₹499). View pack details and order directly on WhatsApp.",
       image: {
         src: "/images/products/mahabira-ginjalu/packshot.webp",
         alt: "OM AYURVEDA HERBALS Mahabira Ginjalu 100 g jar",
