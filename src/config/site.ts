@@ -19,7 +19,7 @@ export const siteConfig = {
   shortName: "OM AYURVEDA HERBALS",
   tagline: "Ayurvedic & Herbal Formulations for Everyday Wellness",
   description:
-    "Explore eleven Ayurvedic and herbal formulations from OM AYURVEDA HERBALS — capsules, tablets, oils, syrups, and herbal blends with direct WhatsApp ordering.",
+    "Explore eighteen Ayurvedic and herbal formulations from OM AYURVEDA HERBALS — capsules, tablets, oils, syrups, and herbal powders & blends with direct WhatsApp ordering.",
   url: siteUrl,
   locale: "en",
 

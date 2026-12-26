@@ -219,37 +219,58 @@ test("enquiry and business settings validation enforce required business rules",
 
 test("catalogue maps legacy local image paths to enhanced product media", () => {
   const { products, categories } = catalogueContent;
-  assert.equal(products.length, 11);
+  assert.equal(products.length, 18);
 
   for (const product of products) {
-    const legacyPath = legacyProductImagePaths[product.slug];
-    assert.ok(legacyPath, `legacy image mapping for ${product.slug}`);
-    assert.equal(
-      existsSync(path.join(process.cwd(), "public", legacyPath)),
-      true,
-      `legacy cut-out preserved for ${product.slug}`,
-    );
-
     const folder = product.image.src.replace(/^\/images\/products\//, "").split("/")[0];
     assert.equal(product.image.src, `/images/products/${folder}/packshot.webp`);
 
-    // Mirrors a Supabase row that still stores the flat local path, with or
-    // without product_images rows pointing at the same legacy asset.
-    for (const storedImages of [
-      [],
-      [{ src: legacyPath, alt: product.name }],
-    ]) {
+    const legacyPath = legacyProductImagePaths[product.slug];
+    if (legacyPath) {
+      assert.equal(
+        existsSync(path.join(process.cwd(), "public", legacyPath)),
+        true,
+        `legacy cut-out preserved for ${product.slug}`,
+      );
+
+      // Mirrors a Supabase row that still stores the flat local path, with or
+      // without product_images rows pointing at the same legacy asset.
+      for (const storedImages of [
+        [],
+        [{ src: legacyPath, alt: product.name }],
+      ]) {
+        const media = resolveCuratedProductMedia(
+          product.slug,
+          legacyPath,
+          storedImages,
+        );
+        assert.ok(media, `curated media resolved for ${product.slug}`);
+        assert.equal(media.image.src, `/images/products/${folder}/packshot.webp`);
+        assert.equal(
+          media.images[0]?.src,
+          `/images/products/${folder}/studio.webp`,
+        );
+        assert.equal(media.images[0]?.fit, "cover");
+        assert.equal(
+          media.images[1]?.src,
+          `/images/products/${folder}/original-enhanced-4x5.webp`,
+        );
+        assert.equal(media.images[1]?.fit, "cover");
+        assert.equal(media.cardImage, `/images/products/${folder}/card.webp`);
+        assert.ok(
+          media.images.some((image) => image.src.endsWith("/closeup.webp")),
+          `label close-up in gallery for ${product.slug}`,
+        );
+      }
+    } else {
       const media = resolveCuratedProductMedia(
         product.slug,
-        legacyPath,
-        storedImages,
+        product.image.src,
+        [],
       );
       assert.ok(media, `curated media resolved for ${product.slug}`);
       assert.equal(media.image.src, `/images/products/${folder}/packshot.webp`);
-      assert.equal(
-        media.images[0]?.src,
-        `/images/products/${folder}/studio.webp`,
-      );
+      assert.equal(media.images[0]?.src, `/images/products/${folder}/studio.webp`);
       assert.equal(media.images[0]?.fit, "cover");
       assert.equal(
         media.images[1]?.src,
@@ -257,10 +278,6 @@ test("catalogue maps legacy local image paths to enhanced product media", () => 
       );
       assert.equal(media.images[1]?.fit, "cover");
       assert.equal(media.cardImage, `/images/products/${folder}/card.webp`);
-      assert.ok(
-        media.images.some((image) => image.src.endsWith("/closeup.webp")),
-        `label close-up in gallery for ${product.slug}`,
-      );
     }
   }
 

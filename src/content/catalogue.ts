@@ -85,7 +85,7 @@ export const catalogueContent = {
     eyebrow: "Product Catalogue",
     title: "Ayurvedic & Herbal Formulations",
     description:
-      "Browse all eleven OM AYURVEDA HERBALS products across capsules, tablets, oils and roll-ons, syrups, and herbal blends. Select any product to view details or order directly on WhatsApp.",
+      "Browse all eighteen OM AYURVEDA HERBALS products across capsules, tablets, oils and roll-ons, syrups, and herbal powders & blends. Select any product to view details or order directly on WhatsApp.",
   },
 
   browser: {
@@ -585,6 +585,209 @@ export const catalogueContent = {
         productPhoto(
           "/images/products/ortho-gen-roll-on/gallery-pack-facts.webp",
           "Ortho Gen Deep Pain Relief Roll-On back label showing net quantity and statutory details",
+        ),
+      ],
+    },
+    {
+      id: "nirgundi-powder",
+      slug: "nirgundi-powder",
+      name: "Nirgundi Powder",
+      categoryId: "powders",
+      format: "Herbal Powder",
+      pack: "100 g Jar",
+      price: 0,
+      summary:
+        "Pure Nirgundi (Vitex Negundo) leaf powder supplied in a sealed 100 g jar.",
+      seoTitle: "Nirgundi Powder",
+      seoDescription:
+        "Nirgundi Powder (Vitex Negundo Leaf Powder, 100 g) from OM AYURVEDA HERBALS. View pack details and enquire on WhatsApp for pricing.",
+      image: {
+        src: "/images/products/nirgundi-powder/packshot.webp",
+        alt: "OM AYURVEDA HERBALS Nirgundi Powder 100 g jar",
+      },
+      cardImage: "/images/products/nirgundi-powder/card.webp",
+      images: [
+        productPhoto(
+          "/images/products/nirgundi-powder/studio.webp",
+          "Studio product photograph of Nirgundi Powder 100 g jar on a white background",
+        ),
+        productPhoto(
+          "/images/products/nirgundi-powder/original-enhanced-4x5.webp",
+          "Nirgundi Powder 100 g jar with fresh Vitex negundo leaves and blossoms",
+        ),
+      ],
+    },
+    {
+      id: "long-pepper-powder",
+      slug: "long-pepper-powder",
+      name: "Long Pepper Powder",
+      categoryId: "powders",
+      format: "Herbal Powder",
+      pack: "100 g Jar",
+      price: 0,
+      summary:
+        "Traditional long pepper herbal dietary powder supplied in a sealed 100 g jar.",
+      seoTitle: "Long Pepper Powder",
+      seoDescription:
+        "Long Pepper Powder (100 g) from OM AYURVEDA HERBALS. View pack details and enquire on WhatsApp for pricing.",
+      image: {
+        src: "/images/products/long-pepper-powder/packshot.webp",
+        alt: "OM AYURVEDA HERBALS Long Pepper Powder 100 g jar",
+      },
+      cardImage: "/images/products/long-pepper-powder/card.webp",
+      images: [
+        productPhoto(
+          "/images/products/long-pepper-powder/studio.webp",
+          "Studio product photograph of Long Pepper Powder 100 g jar on a white background",
+        ),
+        productPhoto(
+          "/images/products/long-pepper-powder/original-enhanced-4x5.webp",
+          "Long Pepper Powder 100 g jar with dried long pepper fruit",
+        ),
+      ],
+    },
+    {
+      id: "triphala-powder",
+      slug: "triphala-powder",
+      name: "Triphala Powder",
+      categoryId: "powders",
+      format: "Herbal Powder",
+      pack: "100 g Jar",
+      price: 0,
+      summary:
+        "Triphala herbal dietary powder blend (Amalaki, Haritaki, Bibhitaki) supplied in a sealed 100 g jar.",
+      seoTitle: "Triphala Powder",
+      seoDescription:
+        "Triphala Powder (Amalaki, Haritaki, Bibhitaki, 100 g) from OM AYURVEDA HERBALS. View pack details and enquire on WhatsApp for pricing.",
+      image: {
+        src: "/images/products/triphala-powder/packshot.webp",
+        alt: "OM AYURVEDA HERBALS Triphala Powder 100 g jar",
+      },
+      cardImage: "/images/products/triphala-powder/card.webp",
+      images: [
+        productPhoto(
+          "/images/products/triphala-powder/studio.webp",
+          "Studio product photograph of Triphala Powder 100 g jar on a white background",
+        ),
+        productPhoto(
+          "/images/products/triphala-powder/original-enhanced-4x5.webp",
+          "Triphala Powder 100 g jar with Amalaki, Haritaki, and Bibhitaki fruit",
+        ),
+      ],
+    },
+    {
+      id: "mahabira-ginjalu",
+      slug: "mahabira-ginjalu",
+      name: "Mahabira Ginjalu",
+      categoryId: "powders",
+      format: "Herbal Powder",
+      pack: "100 g Jar",
+      price: 0,
+      summary:
+        "Mahabira Ginjalu traditional Ayurvedic herbal preparation supplied in a sealed 100 g jar.",
+      seoTitle: "Mahabira Ginjalu",
+      seoDescription:
+        "Mahabira Ginjalu (100 g) from OM AYURVEDA HERBALS. View pack details and enquire on WhatsApp for pricing.",
+      image: {
+        src: "/images/products/mahabira-ginjalu/packshot.webp",
+        alt: "OM AYURVEDA HERBALS Mahabira Ginjalu 100 g jar",
+      },
+      cardImage: "/images/products/mahabira-ginjalu/card.webp",
+      images: [
+        productPhoto(
+          "/images/products/mahabira-ginjalu/studio.webp",
+          "Studio product photograph of Mahabira Ginjalu 100 g jar on a white background",
+        ),
+        productPhoto(
+          "/images/products/mahabira-ginjalu/original-enhanced-4x5.webp",
+          "Mahabira Ginjalu 100 g jar presented on a natural stone surface",
+        ),
+      ],
+    },
+    {
+      id: "punarnava-powder",
+      slug: "punarnava-powder",
+      name: "Punarnava Powder",
+      categoryId: "powders",
+      format: "Herbal Powder",
+      pack: "100 g Jar",
+      price: 0,
+      summary:
+        "Pure Punarnava (Boerhavia Diffusa) herbal dietary powder supplied in a sealed 100 g jar.",
+      seoTitle: "Punarnava Powder",
+      seoDescription:
+        "Punarnava Powder (Boerhavia Diffusa, 100 g) from OM AYURVEDA HERBALS. View pack details and enquire on WhatsApp for pricing.",
+      image: {
+        src: "/images/products/punarnava-powder/packshot.webp",
+        alt: "OM AYURVEDA HERBALS Punarnava Powder 100 g jar",
+      },
+      cardImage: "/images/products/punarnava-powder/card.webp",
+      images: [
+        productPhoto(
+          "/images/products/punarnava-powder/studio.webp",
+          "Studio product photograph of Punarnava Powder 100 g jar on a white background",
+        ),
+        productPhoto(
+          "/images/products/punarnava-powder/original-enhanced-4x5.webp",
+          "Punarnava Powder 100 g jar with Boerhavia diffusa botanicals",
+        ),
+      ],
+    },
+    {
+      id: "shankhapushpi-powder",
+      slug: "shankhapushpi-powder",
+      name: "Shankhapushpi Powder",
+      categoryId: "powders",
+      format: "Herbal Powder",
+      pack: "100 g Jar",
+      price: 0,
+      summary:
+        "Pure Shankhapushpi (Convolvulus Pluricaulis) herbal dietary powder supplied in a sealed 100 g jar.",
+      seoTitle: "Shankhapushpi Powder",
+      seoDescription:
+        "Shankhapushpi Powder (Convolvulus Pluricaulis, 100 g) from OM AYURVEDA HERBALS. View pack details and enquire on WhatsApp for pricing.",
+      image: {
+        src: "/images/products/shankhapushpi-powder/packshot.webp",
+        alt: "OM AYURVEDA HERBALS Shankhapushpi Powder 100 g jar",
+      },
+      cardImage: "/images/products/shankhapushpi-powder/card.webp",
+      images: [
+        productPhoto(
+          "/images/products/shankhapushpi-powder/studio.webp",
+          "Studio product photograph of Shankhapushpi Powder 100 g jar on a white background",
+        ),
+        productPhoto(
+          "/images/products/shankhapushpi-powder/original-enhanced-4x5.webp",
+          "Shankhapushpi Powder 100 g jar surrounded by blue blossoms",
+        ),
+      ],
+    },
+    {
+      id: "arjuna-powder",
+      slug: "arjuna-powder",
+      name: "Arjuna Powder",
+      categoryId: "powders",
+      format: "Herbal Powder",
+      pack: "100 g Jar",
+      price: 0,
+      summary:
+        "Pure Arjuna bark (Terminalia Arjuna) herbal dietary powder supplied in a sealed 100 g jar.",
+      seoTitle: "Arjuna Powder",
+      seoDescription:
+        "Arjuna Powder (Terminalia Arjuna Bark Powder, 100 g) from OM AYURVEDA HERBALS. View pack details and enquire on WhatsApp for pricing.",
+      image: {
+        src: "/images/products/arjuna-powder/packshot.webp",
+        alt: "OM AYURVEDA HERBALS Arjuna Powder 100 g jar",
+      },
+      cardImage: "/images/products/arjuna-powder/card.webp",
+      images: [
+        productPhoto(
+          "/images/products/arjuna-powder/studio.webp",
+          "Studio product photograph of Arjuna Powder 100 g jar on a white background",
+        ),
+        productPhoto(
+          "/images/products/arjuna-powder/original-enhanced-4x5.webp",
+          "Arjuna Powder 100 g jar with Terminalia arjuna bark and foliage",
         ),
       ],
     },

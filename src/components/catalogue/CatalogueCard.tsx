@@ -38,13 +38,14 @@ export function CatalogueCard({
   className,
 }: CatalogueCardProps) {
   const href = `/products/${product.slug}`;
+  const hasPrice = Number.isFinite(product.price) && product.price > 0;
   const hasPromo =
+    hasPrice &&
     typeof product.promotionalPrice === "number" &&
-    product.price > 0 &&
     product.promotionalPrice > 0 &&
     product.promotionalPrice < product.price;
   const effectivePrice = hasPromo ? product.promotionalPrice! : product.price;
-  const formattedEffective = formatPrice(effectivePrice);
+  const formattedEffective = hasPrice ? formatPrice(effectivePrice) : "Price on request";
   const formattedRegular = formatPrice(product.price);
   const isOutOfStock = product.availability === "out_of_stock";
 
@@ -107,19 +108,21 @@ export function CatalogueCard({
             </span>
           ) : (
             <>
-              <AddToCartButton
-                slug={product.slug}
-                name={product.name}
-                size="sm"
-                className="w-full"
-              />
+              {hasPrice ? (
+                <AddToCartButton
+                  slug={product.slug}
+                  name={product.name}
+                  size="sm"
+                  className="w-full"
+                />
+              ) : null}
               <WhatsAppButton
                 productName={product.name}
-                price={formattedEffective}
+                price={hasPrice ? formattedEffective : undefined}
                 whatsappNumber={whatsappNumber}
                 businessName={businessName}
-                label={browser.cardOrderLabel}
-                ariaLabel={`${browser.cardOrderLabel}: ${product.name}`}
+                label={hasPrice ? browser.cardOrderLabel : "Enquire on WhatsApp"}
+                ariaLabel={`${hasPrice ? browser.cardOrderLabel : "Enquire on WhatsApp"}: ${product.name}`}
                 variant="whatsapp"
                 size="sm"
                 className="w-full"

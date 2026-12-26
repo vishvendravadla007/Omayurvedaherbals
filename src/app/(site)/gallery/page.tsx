@@ -24,9 +24,8 @@ export default async function GalleryPage() {
             Our Packaging Gallery
           </h1>
           <p className="mt-2.5 max-w-xl text-[0.9375rem] leading-relaxed text-ink-muted sm:text-base">
-            All eleven OM AYURVEDA HERBALS products photographed in their
-            original packaging. Select any item to view details or order on
-            WhatsApp.
+            All {products.length} OM AYURVEDA HERBALS products in their
+            packaging. Select any item to view details or enquire on WhatsApp.
           </p>
         </div>
       </section>

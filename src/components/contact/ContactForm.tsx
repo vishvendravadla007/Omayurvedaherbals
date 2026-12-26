@@ -52,15 +52,18 @@ export function ContactForm({
     (product) => product.slug === productSlug,
   );
 
-  const selectedEffectivePrice = selectedProduct
-    ? selectedProduct.promotionalPrice ?? selectedProduct.price
-    : null;
+  const selectedEffectivePrice =
+    selectedProduct && selectedProduct.price > 0
+      ? selectedProduct.promotionalPrice ?? selectedProduct.price
+      : null;
 
   const composed = [
     `Hello ${businessName}, my name is ${name.trim()}.`,
     `Topic: ${topic}.`,
-    selectedProduct && selectedEffectivePrice !== null
-      ? `Product: ${selectedProduct.name} (${formatPrice(selectedEffectivePrice)} INR).`
+    selectedProduct
+      ? selectedEffectivePrice !== null
+        ? `Product: ${selectedProduct.name} (${formatPrice(selectedEffectivePrice)} INR).`
+        : `Product: ${selectedProduct.name} (price enquiry).`
       : null,
     phone.trim() ? `Callback phone: ${phone.trim()}.` : null,
     email.trim() ? `Email: ${email.trim()}.` : null,
@@ -244,7 +247,9 @@ export function ContactForm({
             <option value="">General / all products</option>
             {availableProducts.map((product) => (
               <option key={product.slug} value={product.slug}>
-                {product.name} ({formatPrice(product.promotionalPrice ?? product.price)})
+                {product.price > 0
+                  ? `${product.name} (${formatPrice(product.promotionalPrice ?? product.price)})`
+                  : `${product.name} (Price on request)`}
               </option>
             ))}
           </select>

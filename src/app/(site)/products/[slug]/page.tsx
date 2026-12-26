@@ -35,11 +35,14 @@ export async function generateMetadata({
     return { title: "Product not found" };
   }
 
+  const effectivePrice = product.promotionalPrice ?? product.price;
   const description =
     product.seoDescription ??
-    `${product.name} from OM AYURVEDA HERBALS, listed at ${formatPrice(
-      product.promotionalPrice ?? product.price,
-    )}. View product packaging and order via WhatsApp.`;
+    (effectivePrice > 0
+      ? `${product.name} from OM AYURVEDA HERBALS, listed at ${formatPrice(
+          effectivePrice,
+        )}. View product packaging and order via WhatsApp.`
+      : `${product.name} from OM AYURVEDA HERBALS. View product packaging and enquire on WhatsApp for pricing.`);
 
   return {
     title: product.seoTitle ?? product.name,

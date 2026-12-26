@@ -7,7 +7,7 @@ export const aboutContent = {
     eyebrow: "About Us",
     title: "About OM AYURVEDA HERBALS",
     description:
-      "OM AYURVEDA HERBALS is an Ayurvedic and herbal formulations company based in Nizamabad, Telangana, offering eleven products across capsules, tablets, oils, syrups, and herbal blends.",
+      "OM AYURVEDA HERBALS is an Ayurvedic and herbal formulations company based in Nizamabad, Telangana, offering eighteen products across capsules, tablets, oils, syrups, and herbal powders & blends.",
   },
 
   story: {
@@ -15,7 +15,7 @@ export const aboutContent = {
     title: "Clear Presentation & Direct Customer Care",
     lead: "We believe Ayurvedic and herbal products should be presented honestly — with clear packaging photographs, transparent pricing, and direct communication.",
     paragraphs: [
-      "From our office in Kanteshwar, Nizamabad, OM AYURVEDA HERBALS supplies eleven herbal formulations across five formats: capsules, tablets, topical oils and roll-ons, syrups, and powdered blends.",
+      "From our office in Kanteshwar, Nizamabad, OM AYURVEDA HERBALS supplies eighteen herbal formulations across five formats: capsules, tablets, topical oils and roll-ons, syrups, and herbal powders & blends.",
       "Every product on our website is photographed directly from its physical bottle, carton, or tub and listed with its price in Indian rupees. Customers can browse the full range online and place orders or ask label questions directly over WhatsApp or phone.",
     ],
     missionLabel: "Our Mission",
@@ -36,7 +36,7 @@ export const aboutContent = {
       },
       {
         title: "Transparent Pricing",
-        body: "Selling prices in INR are clearly shown across all eleven products before you enquire or order.",
+        body: "Confirmed selling prices in INR are clearly shown upfront across our catalogue, with direct price confirmation for newly added packs.",
       },
       {
         title: "Direct WhatsApp Support",

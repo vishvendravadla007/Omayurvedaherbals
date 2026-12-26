@@ -7,7 +7,7 @@ export const homeContent = {
     eyebrow: "OM AYURVEDA HERBALS",
     headline: "Ayurvedic & Herbal Formulations for Everyday Care",
     subheading:
-      "Explore eleven Ayurvedic and herbal products across capsules, tablets, oils, syrups, and powders — presented in their original packaging with direct WhatsApp ordering.",
+      "Explore eighteen Ayurvedic and herbal products across capsules, tablets, oils, syrups, and powders — presented in their original packaging with direct WhatsApp ordering.",
     primaryCta: { label: "Browse Products", href: "/products" },
     secondaryCtaLabel: "Order on WhatsApp",
   },
@@ -34,7 +34,7 @@ export const homeContent = {
     highlights: [
       {
         title: "Real Product Photography",
-        body: "All eleven products are photographed directly in their original bottles, cartons, and tubs.",
+        body: "All eighteen products are shown with clear packaging photographs of their bottles, cartons, and jars.",
       },
       {
         title: "Transparent INR Pricing",

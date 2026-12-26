@@ -28,13 +28,14 @@ export function ProductHero({
 }) {
   const category =
     product.categoryName ?? getCategoryName(product.categoryId, categories);
+  const hasPrice = Number.isFinite(product.price) && product.price > 0;
   const hasPromo =
+    hasPrice &&
     typeof product.promotionalPrice === "number" &&
-    product.price > 0 &&
     product.promotionalPrice > 0 &&
     product.promotionalPrice < product.price;
   const effectivePrice = hasPromo ? product.promotionalPrice! : product.price;
-  const formattedEffective = formatPrice(effectivePrice);
+  const formattedEffective = hasPrice ? formatPrice(effectivePrice) : "Price on request";
   const formattedRegular = formatPrice(product.price);
   const isOutOfStock = product.availability === "out_of_stock";
 
@@ -123,7 +124,9 @@ export function ProductHero({
               <p className="mt-1 text-xs text-ink-muted">
                 {isOutOfStock
                   ? "This formulation is currently out of stock. Contact us by phone for expected restock timing."
-                  : "Order directly via WhatsApp or phone for current batch availability and shipping details."}
+                  : hasPrice
+                    ? "Order directly via WhatsApp or phone for current batch availability and shipping details."
+                    : "Enquire on WhatsApp or call us to confirm the current selling price, batch availability, and shipping details."}
               </p>
             </div>
 
@@ -151,22 +154,22 @@ export function ProductHero({
                   Currently Out of Stock
                 </span>
               </div>
-            ) : (
+            ) : hasPrice ? (
               <div className="pt-1">
                 <ProductAddToCart slug={product.slug} name={product.name} />
               </div>
-            )}
+            ) : null}
 
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               {isOutOfStock ? null : (
                 <WhatsAppButton
                   productName={product.name}
-                  price={formattedEffective}
+                  price={hasPrice ? formattedEffective : undefined}
                   whatsappNumber={settings?.whatsappNumber}
                   businessName={settings?.businessName}
-                  label={detail.whatsappLabel}
-                  ariaLabel={`${detail.whatsappLabel} for ${product.name}`}
-                  variant="outline"
+                  label={hasPrice ? detail.whatsappLabel : "Enquire on WhatsApp"}
+                  ariaLabel={`${hasPrice ? detail.whatsappLabel : "Enquire on WhatsApp"} for ${product.name}`}
+                  variant={hasPrice ? "outline" : "whatsapp"}
                   size="lg"
                 />
               )}
