@@ -32,11 +32,16 @@ export const enquirySchema = z
     message: z
       .string()
       .trim()
-      .min(5, "Please enter a short message (at least 5 characters).")
-      .max(2000, "Message must be 2,000 characters or fewer."),
+      .max(2000, "Message must be 2,000 characters or fewer.")
+      .refine((value) => {
+        const stripped = value.replace(/^\[[^\]]{1,160}\]\s*/, "").trim();
+        return stripped.length >= 5;
+      }, "Please enter a short message (at least 5 characters)."),
     source: z
       .enum(["contact_form", "whatsapp", "product_page"])
       .default("contact_form"),
+    // Honeypot field: real customers never see or fill this.
+    company: z.string().max(0, "Invalid request.").optional().default(""),
   })
   .superRefine((value, context) => {
     if (!value.email && !value.phone) {

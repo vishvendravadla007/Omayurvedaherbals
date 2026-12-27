@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { safeAssetUrlSchema } from "@/lib/validations/customer";
 import { slugSchema } from "@/lib/validations/product";
 
 const UUID_PATTERN =
@@ -29,7 +30,7 @@ export const offerFormSchema = z
       .gt(0, "Promotional price must be greater than zero.")
       .max(10000000, "Promotional price is too large.")
       .nullable(),
-    bannerUrl: z.string().trim().max(500).nullable().optional(),
+    bannerUrl: safeAssetUrlSchema.or(z.literal("")).nullable().optional(),
     bannerPublicId: z.string().trim().max(300).nullable().optional(),
     startsAt: z.string().min(1, "Choose a start date and time."),
     endsAt: z.string().nullable().optional(),

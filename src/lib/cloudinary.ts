@@ -2,7 +2,13 @@ import "server-only";
 
 import { v2 as cloudinary, type UploadApiResponse } from "cloudinary";
 
+import {
+  hasValidImageMagicBytes,
+  isManagedCloudinaryPublicId,
+} from "@/lib/cloudinary-validation";
 import { getCloudinaryConfig } from "@/lib/env";
+
+export { hasValidImageMagicBytes, isManagedCloudinaryPublicId };
 
 export type CloudinaryImage = {
   publicId: string;
@@ -41,31 +47,6 @@ function configure() {
   }
 
   return config;
-}
-
-function hasValidImageMagicBytes(buffer: Buffer, mimeType: string): boolean {
-  if (buffer.length < 12) return false;
-  if (mimeType === "image/jpeg") {
-    return buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
-  }
-  if (mimeType === "image/png") {
-    return (
-      buffer[0] === 0x89 &&
-      buffer[1] === 0x50 &&
-      buffer[2] === 0x4e &&
-      buffer[3] === 0x47
-    );
-  }
-  if (mimeType === "image/webp") {
-    return (
-      buffer.toString("ascii", 0, 4) === "RIFF" &&
-      buffer.toString("ascii", 8, 12) === "WEBP"
-    );
-  }
-  if (mimeType === "image/avif") {
-    return buffer.toString("ascii", 4, 8) === "ftyp";
-  }
-  return false;
 }
 
 /**
@@ -131,6 +112,9 @@ export async function uploadProductImage(
 
 /** Delete a previously uploaded image. Only call after the admin check. */
 export async function deleteProductImage(publicId: string): Promise<void> {
-  configure();
+  const config = configure();
+  if (!isManagedCloudinaryPublicId(publicId, config.folder)) {
+    throw new Error("Refusing to delete an unmanaged Cloudinary asset.");
+  }
   await cloudinary.uploader.destroy(publicId, { invalidate: true });
 }

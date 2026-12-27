@@ -15,6 +15,9 @@ import { enquirySchema } from "@/lib/validations/enquiry";
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
+type EnquiryFieldName = "name" | "phone" | "email" | "message";
+type EnquiryFieldErrors = Partial<Record<EnquiryFieldName, string>>;
+
 const topics = [
   "Order a product",
   "Price & availability",
@@ -37,6 +40,8 @@ export function ContactForm({
   const [topic, setTopic] = useState<string>(topics[0]);
   const [productSlug, setProductSlug] = useState("");
   const [message, setMessage] = useState("");
+  const [company, setCompany] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<EnquiryFieldErrors>({});
   const [validationError, setValidationError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submittedState, setSubmittedState] = useState<
@@ -50,14 +55,26 @@ export function ContactForm({
     (product) => product.slug === productSlug,
   );
 
+  function clearFieldError(field: EnquiryFieldName) {
+    setValidationError(null);
+    setFieldErrors((current) => {
+      if (!current[field]) return current;
+      const next = { ...current };
+      delete next[field];
+      return next;
+    });
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setValidationError(null);
+    setFieldErrors({});
     setSubmittedState(null);
 
+    const rawMessage = message.trim();
     const candidateMessage = selectedProduct
-      ? `[${topic} — ${selectedProduct.name}] ${message.trim()}`
-      : `[${topic}] ${message.trim()}`;
+      ? `[${topic} — ${selectedProduct.name}] ${rawMessage}`
+      : `[${topic}] ${rawMessage}`;
 
     const parsed = enquirySchema.safeParse({
       name,
@@ -69,9 +86,24 @@ export function ContactForm({
           : "",
       message: candidateMessage,
       source: "contact_form",
+      company,
     });
 
     if (!parsed.success) {
+      const nextErrors: EnquiryFieldErrors = {};
+      for (const issue of parsed.error.issues) {
+        const key = issue.path[0];
+        if (
+          (key === "name" ||
+            key === "phone" ||
+            key === "email" ||
+            key === "message") &&
+          !nextErrors[key]
+        ) {
+          nextErrors[key] = issue.message;
+        }
+      }
+      setFieldErrors(nextErrors);
       setValidationError(
         parsed.error.issues[0]?.message ?? "Please check the form fields.",
       );
@@ -108,6 +140,8 @@ export function ContactForm({
         setEmail("");
         setProductSlug("");
         setMessage("");
+        setCompany("");
+        setFieldErrors({});
       }
     } catch {
       setValidationError("Network error while sending enquiry. Please try again.");
@@ -140,6 +174,21 @@ export function ContactForm({
         </div>
       ) : null}
 
+      {/* Honeypot field for bots; hidden from customers and assistive tech. */}
+      <div className="hidden" aria-hidden="true">
+        <label>
+          Company
+          <input
+            type="text"
+            name="company"
+            tabIndex={-1}
+            autoComplete="off"
+            value={company}
+            onChange={(event) => setCompany(event.target.value)}
+          />
+        </label>
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
           <span className="text-xs font-semibold uppercase tracking-wider text-forest">
@@ -151,13 +200,23 @@ export function ContactForm({
             required
             autoComplete="name"
             value={name}
+            aria-invalid={fieldErrors.name ? true : undefined}
+            aria-describedby={fieldErrors.name ? "contact-name-error" : undefined}
             onChange={(event) => {
               setName(event.target.value);
-              setValidationError(null);
+              clearFieldError("name");
             }}
-            className="mt-1.5 h-11 w-full rounded-md border border-forest/20 bg-cream px-3.5 text-sm text-ink placeholder:text-ink-muted focus:border-forest focus:outline-none"
+            className="mt-1.5 h-11 w-full rounded-md border border-forest/20 bg-cream px-3.5 text-sm text-ink placeholder:text-ink-muted focus:border-forest focus:outline-none aria-[invalid=true]:border-destructive"
             placeholder="Full name"
           />
+          {fieldErrors.name ? (
+            <span
+              id="contact-name-error"
+              className="mt-1 block text-xs text-destructive"
+            >
+              {fieldErrors.name}
+            </span>
+          ) : null}
         </label>
 
         <label className="block">
@@ -171,16 +230,27 @@ export function ContactForm({
             maxLength={16}
             autoComplete="tel"
             value={phone}
+            aria-invalid={fieldErrors.phone ? true : undefined}
+            aria-describedby={fieldErrors.phone ? "contact-phone-error" : undefined}
             onChange={(event) => {
               setPhone(sanitizePhoneInput(event.target.value));
-              setValidationError(null);
+              clearFieldError("phone");
             }}
-            className="mt-1.5 h-11 w-full rounded-md border border-forest/20 bg-cream px-3.5 text-sm text-ink placeholder:text-ink-muted focus:border-forest focus:outline-none"
+            className="mt-1.5 h-11 w-full rounded-md border border-forest/20 bg-cream px-3.5 text-sm text-ink placeholder:text-ink-muted focus:border-forest focus:outline-none aria-[invalid=true]:border-destructive"
             placeholder="+91 98488 78029"
           />
-          <span className="mt-1 block text-xs text-ink-muted">
-            10-digit Indian mobile number (optional +91).
-          </span>
+          {fieldErrors.phone ? (
+            <span
+              id="contact-phone-error"
+              className="mt-1 block text-xs text-destructive"
+            >
+              {fieldErrors.phone}
+            </span>
+          ) : (
+            <span className="mt-1 block text-xs text-ink-muted">
+              10-digit Indian mobile number (optional +91).
+            </span>
+          )}
         </label>
       </div>
 
@@ -194,13 +264,23 @@ export function ContactForm({
           maxLength={254}
           autoComplete="email"
           value={email}
+          aria-invalid={fieldErrors.email ? true : undefined}
+          aria-describedby={fieldErrors.email ? "contact-email-error" : undefined}
           onChange={(event) => {
             setEmail(event.target.value);
-            setValidationError(null);
+            clearFieldError("email");
           }}
-          className="mt-1.5 h-11 w-full rounded-md border border-forest/20 bg-cream px-3.5 text-sm text-ink placeholder:text-ink-muted focus:border-forest focus:outline-none"
+          className="mt-1.5 h-11 w-full rounded-md border border-forest/20 bg-cream px-3.5 text-sm text-ink placeholder:text-ink-muted focus:border-forest focus:outline-none aria-[invalid=true]:border-destructive"
           placeholder="you@example.com"
         />
+        {fieldErrors.email ? (
+          <span
+            id="contact-email-error"
+            className="mt-1 block text-xs text-destructive"
+          >
+            {fieldErrors.email}
+          </span>
+        ) : null}
       </label>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -250,14 +330,25 @@ export function ContactForm({
           name="message"
           required
           rows={4}
+          maxLength={1900}
           value={message}
+          aria-invalid={fieldErrors.message ? true : undefined}
+          aria-describedby={fieldErrors.message ? "contact-message-error" : undefined}
           onChange={(event) => {
             setMessage(event.target.value);
-            setValidationError(null);
+            clearFieldError("message");
           }}
-          className="mt-1.5 w-full resize-y rounded-md border border-forest/20 bg-cream px-3.5 py-2.5 text-sm leading-relaxed text-ink placeholder:text-ink-muted focus:border-forest focus:outline-none"
+          className="mt-1.5 w-full resize-y rounded-md border border-forest/20 bg-cream px-3.5 py-2.5 text-sm leading-relaxed text-ink placeholder:text-ink-muted focus:border-forest focus:outline-none aria-[invalid=true]:border-destructive"
           placeholder="Write your product order or question..."
         />
+        {fieldErrors.message ? (
+          <span
+            id="contact-message-error"
+            className="mt-1 block text-xs text-destructive"
+          >
+            {fieldErrors.message}
+          </span>
+        ) : null}
       </label>
 
       <div className="flex flex-col gap-3 border-t border-forest/10 pt-4 sm:flex-row sm:items-center sm:justify-between">

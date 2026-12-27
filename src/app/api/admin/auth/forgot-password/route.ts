@@ -1,5 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import {
+  getConfiguredAdminOrigin,
+  getPublicSiteOrigin,
+  isAdminHostRequest,
+} from "@/lib/domains";
 import { getClientIp, isTrustedOrigin, rateLimit } from "@/lib/security";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
@@ -60,7 +65,14 @@ export async function POST(request: NextRequest) {
   }
 
   const supabase = await createClient();
-  const redirectTo = `${request.nextUrl.origin}/auth/callback?next=/admin/reset-password`;
+  const hostHeader =
+    request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+  const adminOrigin = getConfiguredAdminOrigin();
+  const trustedBaseOrigin =
+    isAdminHostRequest(hostHeader) && adminOrigin
+      ? adminOrigin
+      : getPublicSiteOrigin();
+  const redirectTo = `${trustedBaseOrigin}/auth/callback?next=/admin/reset-password`;
 
   // Do not disclose whether the email belongs to an existing account.
   await supabase.auth.resetPasswordForEmail(parsed.data.email, {

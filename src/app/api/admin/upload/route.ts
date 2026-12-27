@@ -2,8 +2,12 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import { logAdminActivity } from "@/lib/audit";
 import { getAdminSession } from "@/lib/auth/admin";
-import { deleteProductImage, uploadProductImage } from "@/lib/cloudinary";
-import { isCloudinaryConfigured } from "@/lib/env";
+import {
+  deleteProductImage,
+  isManagedCloudinaryPublicId,
+  uploadProductImage,
+} from "@/lib/cloudinary";
+import { getCloudinaryConfig, isCloudinaryConfigured } from "@/lib/env";
 import { isTrustedOrigin } from "@/lib/security";
 
 export async function POST(request: NextRequest) {
@@ -93,7 +97,8 @@ export async function DELETE(request: NextRequest) {
     );
   }
 
-  if (!isCloudinaryConfigured()) {
+  const cloudinaryConfig = getCloudinaryConfig();
+  if (!cloudinaryConfig) {
     return NextResponse.json(
       { error: "Cloudinary is not configured." },
       { status: 503 },
@@ -108,9 +113,12 @@ export async function DELETE(request: NextRequest) {
   }
 
   const publicId = body.publicId?.trim();
-  if (!publicId || publicId.includes("..") || publicId.startsWith("/")) {
+  if (
+    !publicId ||
+    !isManagedCloudinaryPublicId(publicId, cloudinaryConfig.folder)
+  ) {
     return NextResponse.json(
-      { error: "A valid Cloudinary publicId is required." },
+      { error: "A valid Cloudinary publicId within this site's folders is required." },
       { status: 400 },
     );
   }

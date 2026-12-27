@@ -152,3 +152,54 @@ export const customerAddressSchema = z
     (value) => !REPEATED_CHAR_PATTERN.test(value),
     "Enter a valid delivery address without repeated characters.",
   );
+
+export const safeHttpUrlSchema = z
+  .string()
+  .trim()
+  .url("Enter a valid https:// URL.")
+  .refine((value) => {
+    try {
+      const protocol = new URL(value).protocol;
+      return protocol === "https:" || protocol === "http:";
+    } catch {
+      return false;
+    }
+  }, "URL must start with https:// or http://.");
+
+export const safeHttpsUrlSchema = z
+  .string()
+  .trim()
+  .url("Enter a valid https:// URL.")
+  .refine((value) => {
+    try {
+      return new URL(value).protocol === "https:";
+    } catch {
+      return false;
+    }
+  }, "URL must start with https://.");
+
+export function isSafeAssetUrl(value: string): boolean {
+  const trimmed = value.trim();
+  if (!trimmed) return false;
+  if (trimmed.startsWith("/")) {
+    return (
+      !trimmed.startsWith("//") &&
+      !trimmed.includes("\\") &&
+      !/[\u0000-\u001f\u007f]/.test(trimmed)
+    );
+  }
+  try {
+    return new URL(trimmed).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+export const safeAssetUrlSchema = z
+  .string()
+  .trim()
+  .max(500, "URL must be 500 characters or fewer.")
+  .refine(
+    isSafeAssetUrl,
+    "Enter a valid https:// URL or a relative path starting with /.",
+  );

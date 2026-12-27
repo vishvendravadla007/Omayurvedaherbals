@@ -21,7 +21,13 @@ import {
   createRateLimiter,
   normalizeSafeNextPath,
   sanitizeCsvCell,
+  sanitizePostgrestSearch,
 } from "@/lib/security";
+import {
+  hasValidImageMagicBytes,
+  isManagedCloudinaryPublicId,
+} from "@/lib/cloudinary-validation";
+import { categorySchema } from "@/lib/validations/category";
 import {
   isOfferActiveAt,
   offerFormSchema,
@@ -49,7 +55,16 @@ test("dual-domain routing helpers separate customer and admin hosts", () => {
   );
   assert.equal(normalizeSafeNextPath("/admin/reset-password"), "/admin/reset-password");
   assert.equal(normalizeSafeNextPath("//evil.example/steal"), "/admin");
+  assert.equal(normalizeSafeNextPath("/\\evil.example/steal"), "/admin");
+  assert.equal(normalizeSafeNextPath("/admin\nLocation: https://evil.example"), "/admin");
   assert.equal(normalizeSafeNextPath("https://evil.example"), "/admin");
+  assert.equal(sanitizePostgrestSearch('tea,name.eq.x,(%_)'), "tea name.eq.x \\%\\_");
+  assert.equal(isManagedCloudinaryPublicId("omayurveda/products/abc/img1"), true);
+  assert.equal(isManagedCloudinaryPublicId("omayurveda/offers/banner"), true);
+  assert.equal(isManagedCloudinaryPublicId("other-app/secret"), false);
+  assert.equal(isManagedCloudinaryPublicId("omayurveda/products/../secret"), false);
+  assert.equal(hasValidImageMagicBytes(Buffer.from("0000ftypisom"), "image/avif"), false);
+  assert.equal(hasValidImageMagicBytes(Buffer.from("0000ftypavif"), "image/avif"), true);
 });
 
 test("rate limiter enforces limits and resets after window expiration", () => {
@@ -225,6 +240,77 @@ test("enquiry and business settings validation enforce required business rules",
       source: "contact_form",
     }).success,
     false,
+  );
+
+  // Empty message must still fail even when prefixed with a topic tag.
+  assert.equal(
+    enquirySchema.safeParse({
+      name: "Ravi Kumar",
+      email: "ravi@example.com",
+      phone: "",
+      productId: "",
+      message: "[Order a product] ",
+      source: "contact_form",
+    }).success,
+    false,
+  );
+
+  // Honeypot field rejects bot submissions.
+  assert.equal(
+    enquirySchema.safeParse({
+      name: "Ravi Kumar",
+      email: "ravi@example.com",
+      phone: "",
+      productId: "",
+      message: "[Order a product] Please call me.",
+      source: "contact_form",
+      company: "spam",
+    }).success,
+    false,
+  );
+
+  // Unsafe URL schemes rejected across admin-managed settings/category/offer/product schemas.
+  assert.equal(
+    businessSettingsSchema.safeParse({
+      businessName: "OM AYURVEDA HERBALS",
+      logoUrl: "javascript:alert(1)",
+      phone: "+91 98488 78029",
+      email: "omayurvedah@gmail.com",
+      address: "Kanteshwar, Near TRS Bhavan, Nizamabad, Telangana - 503002, India.",
+      whatsappNumber: "919848878029",
+      websiteUrl: "https://omayurvedaherbals.xyz",
+      socialLinks: [],
+    }).success,
+    false,
+  );
+  assert.equal(
+    businessSettingsSchema.safeParse({
+      businessName: "OM AYURVEDA HERBALS",
+      logoUrl: "/images/logo/omayurveda-logo.png",
+      phone: "+91 98488 78029",
+      email: "omayurvedah@gmail.com",
+      address: "Kanteshwar, Near TRS Bhavan, Nizamabad, Telangana - 503002, India.",
+      whatsappNumber: "919848878029",
+      websiteUrl: "javascript:alert(1)",
+      socialLinks: [],
+    }).success,
+    false,
+  );
+  assert.equal(
+    categorySchema.safeParse({
+      name: "Capsules",
+      slug: "capsules",
+      imageUrl: "javascript:alert(1)",
+    }).success,
+    false,
+  );
+  assert.equal(
+    categorySchema.safeParse({
+      name: "Capsules",
+      slug: "capsules",
+      imageUrl: "/images/products/ashwagandha/packshot.webp",
+    }).success,
+    true,
   );
 
   const settings = businessSettingsSchema.parse({

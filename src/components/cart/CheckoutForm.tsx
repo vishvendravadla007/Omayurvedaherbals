@@ -130,9 +130,7 @@ function OrderConfirmation({
                     : "Your total was calculated, but the email could not be delivered."}
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-                  {email.status === "failed" && email.error
-                    ? `${email.error} Send the summary below directly to ${inboxEmail} to confirm your order.`
-                    : `Automatic email delivery is unavailable right now. Use the buttons below to send this summary directly to our team at ${inboxEmail}.`}
+                  {`Automatic email delivery is unavailable right now. Your cart has been kept safe — use the buttons below to send this summary directly to our team at ${inboxEmail}.`}
                 </p>
               </div>
             </div>
@@ -384,7 +382,9 @@ export function CheckoutForm({
       }
 
       setResult(payload);
-      clearCart();
+      if (payload.email.status === "sent") {
+        clearCart();
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
       setFormError(

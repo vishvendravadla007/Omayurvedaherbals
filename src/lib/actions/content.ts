@@ -47,7 +47,8 @@ export async function saveHomepageContentAction(
     );
 
     if (error) {
-      return { ok: false, error: `Could not save content: ${error.message}` };
+      console.error("saveHomepageContentAction failed:", error);
+      return { ok: false, error: "Could not save homepage content. Please try again." };
     }
 
     await logAdminActivity({
@@ -61,10 +62,13 @@ export async function saveHomepageContentAction(
     revalidatePath("/admin/content");
     return { ok: true };
   } catch (error) {
+    if (error instanceof Error && error.message === "Administrator authentication required.") {
+      return { ok: false, error: error.message };
+    }
+    console.error("saveHomepageContentAction error:", error);
     return {
       ok: false,
-      error:
-        error instanceof Error ? error.message : "Failed to save homepage copy.",
+      error: "Failed to save homepage copy.",
     };
   }
 }

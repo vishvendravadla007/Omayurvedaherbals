@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { safeAssetUrlSchema, safeHttpsUrlSchema } from "@/lib/validations/customer";
+
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -16,7 +18,7 @@ export const slugSchema = z
 
 export const productImageSchema = z.object({
   cloudinaryPublicId: z.string().trim().min(1, "Image public ID is required."),
-  secureUrl: z.string().url("Image URL must be a valid URL."),
+  secureUrl: safeHttpsUrlSchema,
   altText: z
     .string()
     .trim()
@@ -64,12 +66,7 @@ export const productFormSchema = z
       .gt(0, "Discounted price must be greater than zero.")
       .max(10000000, "Discounted price is too large.")
       .nullable(),
-    primaryImageUrl: z
-      .string()
-      .trim()
-      .max(500, "Image path must be 500 characters or fewer.")
-      .nullable()
-      .optional(),
+    primaryImageUrl: safeAssetUrlSchema.or(z.literal("")).nullable().optional(),
     images: z
       .array(productImageSchema)
       .max(8, "A product can have up to 8 images.")

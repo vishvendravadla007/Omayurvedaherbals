@@ -93,9 +93,13 @@ export async function saveCategoryAction(
 
     return { ok: true };
   } catch (error) {
+    if (error instanceof Error && error.message === "Administrator authentication required.") {
+      return { ok: false, error: error.message };
+    }
+    console.error("saveCategoryAction error:", error);
     return {
       ok: false,
-      error: error instanceof Error ? error.message : "Unable to save category.",
+      error: "Unable to save category.",
     };
   }
 }
@@ -113,6 +117,7 @@ export async function toggleCategoryPublishedAction(
       .eq("id", id);
 
     if (error) {
+      console.error("toggleCategoryPublishedAction failed:", error);
       return { ok: false, error: "Failed to update visibility." };
     }
 
@@ -127,9 +132,13 @@ export async function toggleCategoryPublishedAction(
     revalidatePath("/admin/categories");
     return { ok: true };
   } catch (error) {
+    if (error instanceof Error && error.message === "Administrator authentication required.") {
+      return { ok: false, error: error.message };
+    }
+    console.error("toggleCategoryPublishedAction error:", error);
     return {
       ok: false,
-      error: error instanceof Error ? error.message : "Action failed.",
+      error: "Action failed.",
     };
   }
 }
@@ -141,6 +150,7 @@ export async function deleteCategoryAction(id: string): Promise<ActionResult> {
     const { error } = await supabase.from("categories").delete().eq("id", id);
 
     if (error) {
+      console.error("deleteCategoryAction failed:", error);
       return { ok: false, error: "Failed to delete category." };
     }
 
@@ -157,9 +167,13 @@ export async function deleteCategoryAction(id: string): Promise<ActionResult> {
     revalidatePath("/admin");
     return { ok: true };
   } catch (error) {
+    if (error instanceof Error && error.message === "Administrator authentication required.") {
+      return { ok: false, error: error.message };
+    }
+    console.error("deleteCategoryAction error:", error);
     return {
       ok: false,
-      error: error instanceof Error ? error.message : "Unable to delete category.",
+      error: "Unable to delete category.",
     };
   }
 }

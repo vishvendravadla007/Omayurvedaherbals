@@ -72,13 +72,19 @@ export function createRateLimiter(maxBuckets = 5000) {
 export const rateLimit = createRateLimiter();
 
 export function getClientIp(request: NextRequest): string {
+  const vercelForwarded = request.headers.get("x-vercel-forwarded-for");
+  if (vercelForwarded) {
+    const first = vercelForwarded.split(",")[0]?.trim();
+    if (first) return first;
+  }
+  const realIp = request.headers.get("x-real-ip")?.trim();
+  if (realIp) return realIp;
   const forwarded = request.headers.get("x-forwarded-for");
   if (forwarded) {
     const first = forwarded.split(",")[0]?.trim();
     if (first) return first;
   }
-  const realIp = request.headers.get("x-real-ip")?.trim();
-  return realIp || "unknown";
+  return "unknown";
 }
 
 /**
@@ -143,14 +149,45 @@ export function escapeLikePattern(term: string): string {
   return term.replace(/[\\%_]/g, "\\$&");
 }
 
+/**
+ * Sanitizes free-text search terms interpolated into PostgREST `.or()` filters
+ * by removing filter syntax characters (commas, parens, quotes) and escaping
+ * SQL LIKE wildcards.
+ */
+export function sanitizePostgrestSearch(term: string): string {
+  const cleaned = term
+    .trim()
+    .replace(/[,()"'\\]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 120);
+  return escapeLikePattern(cleaned);
+}
+
+const SAFE_REDIRECT_BASE = "https://omayurvedaherbals.xyz";
+
 export function normalizeSafeNextPath(
   candidate: string | null | undefined,
   fallback = "/admin",
 ): string {
   if (!candidate) return fallback;
   const trimmed = candidate.trim();
-  if (!trimmed.startsWith("/") || trimmed.startsWith("//")) {
+  if (
+    !trimmed.startsWith("/") ||
+    trimmed.startsWith("//") ||
+    trimmed.includes("\\") ||
+    /[\u0000-\u001f\u007f]/.test(trimmed)
+  ) {
     return fallback;
   }
-  return trimmed;
+
+  try {
+    const parsed = new URL(trimmed, SAFE_REDIRECT_BASE);
+    if (parsed.origin !== SAFE_REDIRECT_BASE) {
+      return fallback;
+    }
+    return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+  } catch {
+    return fallback;
+  }
 }

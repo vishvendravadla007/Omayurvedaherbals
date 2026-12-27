@@ -159,7 +159,6 @@ export async function POST(request: NextRequest) {
       to: notifyEmail,
       replyTo,
       subject: emailContent.subject,
-      ...(sendResult.status === "failed" ? { error: sendResult.error } : {}),
       ...(sendResult.status !== "sent" ? { text: emailContent.text } : {}),
     },
   };

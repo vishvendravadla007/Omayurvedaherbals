@@ -88,18 +88,11 @@ export async function POST(request: NextRequest) {
   });
 
   if (error || !data.user) {
-    console.warn("Admin sign-in rejected:", error?.code ?? error?.name ?? "unknown", error?.status ?? 0);
-
-    const msg = (error?.message ?? "").toLowerCase();
-    if (error?.code === "email_not_confirmed" || msg.includes("email not confirmed")) {
-      return NextResponse.json(
-        {
-          error:
-            "Your administrator email is not confirmed yet. Confirm the user in Supabase Authentication → Users and try again.",
-        },
-        { status: 403 },
-      );
-    }
+    console.warn(
+      "Admin sign-in rejected:",
+      error?.code ?? error?.name ?? "unknown",
+      error?.status ?? 0,
+    );
 
     if (error?.name === "AuthRetryableFetchError" || error?.status === 0) {
       return NextResponse.json(

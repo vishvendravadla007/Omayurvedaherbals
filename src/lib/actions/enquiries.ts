@@ -39,9 +39,10 @@ export async function updateEnquiryAction(
       .eq("id", id);
 
     if (error) {
+      console.error("updateEnquiryAction failed:", error);
       return {
         ok: false,
-        error: `Could not update enquiry: ${error.message}`,
+        error: "Could not update enquiry. Please try again.",
       };
     }
 
@@ -57,9 +58,13 @@ export async function updateEnquiryAction(
     revalidatePath("/admin");
     return { ok: true };
   } catch (error) {
+    if (error instanceof Error && error.message === "Administrator authentication required.") {
+      return { ok: false, error: error.message };
+    }
+    console.error("updateEnquiryAction error:", error);
     return {
       ok: false,
-      error: error instanceof Error ? error.message : "Failed to update enquiry.",
+      error: "Failed to update enquiry.",
     };
   }
 }

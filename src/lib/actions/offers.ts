@@ -75,12 +75,13 @@ export async function saveOfferAction(
     if (id) {
       const { error } = await supabase.from("offers").update(offerRow).eq("id", id);
       if (error) {
+        console.error("Offer update failed:", error);
         return {
           ok: false,
           error:
             error.code === "23505"
               ? "Another offer already uses this URL slug."
-              : `Could not update offer: ${error.message}`,
+              : "Could not update offer. Please try again.",
         };
       }
     } else {
@@ -94,12 +95,13 @@ export async function saveOfferAction(
         .single();
 
       if (error || !inserted) {
+        console.error("Offer create failed:", error);
         return {
           ok: false,
           error:
             error?.code === "23505"
               ? "An offer with this URL slug already exists."
-              : `Could not create offer: ${error?.message ?? "Unknown error"}`,
+              : "Could not create offer. Please try again.",
         };
       }
       offerId = inserted.id;
@@ -109,7 +111,32 @@ export async function saveOfferAction(
       return { ok: false, error: "Offer ID missing after save." };
     }
 
-    await supabase.from("offer_products").delete().eq("offer_id", offerId);
+    const { data: existingLinks, error: fetchLinksError } = await supabase
+      .from("offer_products")
+      .select("offer_id, product_id, promo_price")
+      .eq("offer_id", offerId);
+
+    if (fetchLinksError) {
+      console.error("Failed to read existing offer links:", fetchLinksError);
+      return {
+        ok: false,
+        error: "Offer saved, but linked products could not be verified.",
+      };
+    }
+
+    const previousLinks = existingLinks ?? [];
+    const { error: deleteLinksError } = await supabase
+      .from("offer_products")
+      .delete()
+      .eq("offer_id", offerId);
+
+    if (deleteLinksError) {
+      console.error("Failed to clear old offer links:", deleteLinksError);
+      return {
+        ok: false,
+        error: "Offer saved, but linked products could not be updated.",
+      };
+    }
 
     if (data.productIds.length > 0) {
       const { error: linkError } = await supabase.from("offer_products").insert(
@@ -122,9 +149,13 @@ export async function saveOfferAction(
       );
 
       if (linkError) {
+        console.error("Failed to insert offer links:", linkError);
+        if (previousLinks.length > 0) {
+          await supabase.from("offer_products").insert(previousLinks);
+        }
         return {
           ok: false,
-          error: `Offer saved, but product linking failed: ${linkError.message}`,
+          error: "Offer saved, but product linking failed. Previous links were restored.",
         };
       }
     }
@@ -147,9 +178,13 @@ export async function saveOfferAction(
 
     return { ok: true };
   } catch (error) {
+    if (error instanceof Error && error.message === "Administrator authentication required.") {
+      return { ok: false, error: error.message };
+    }
+    console.error("saveOfferAction error:", error);
     return {
       ok: false,
-      error: error instanceof Error ? error.message : "Could not save offer.",
+      error: "Could not save offer.",
     };
   }
 }
@@ -167,6 +202,7 @@ export async function toggleOfferActiveAction(
       .eq("id", id);
 
     if (error) {
+      console.error("toggleOfferActiveAction failed:", error);
       return { ok: false, error: "Could not update offer status." };
     }
 
@@ -182,9 +218,13 @@ export async function toggleOfferActiveAction(
     revalidatePath("/admin");
     return { ok: true };
   } catch (error) {
+    if (error instanceof Error && error.message === "Administrator authentication required.") {
+      return { ok: false, error: error.message };
+    }
+    console.error("toggleOfferActiveAction error:", error);
     return {
       ok: false,
-      error: error instanceof Error ? error.message : "Action failed.",
+      error: "Action failed.",
     };
   }
 }
@@ -202,6 +242,7 @@ export async function deleteOfferAction(id: string): Promise<ActionResult> {
 
     const { error } = await supabase.from("offers").delete().eq("id", id);
     if (error) {
+      console.error("deleteOfferAction failed:", error);
       return { ok: false, error: "Could not delete offer." };
     }
 
@@ -221,9 +262,13 @@ export async function deleteOfferAction(id: string): Promise<ActionResult> {
     revalidatePath("/admin");
     return { ok: true };
   } catch (error) {
+    if (error instanceof Error && error.message === "Administrator authentication required.") {
+      return { ok: false, error: error.message };
+    }
+    console.error("deleteOfferAction error:", error);
     return {
       ok: false,
-      error: error instanceof Error ? error.message : "Unable to delete offer.",
+      error: "Unable to delete offer.",
     };
   }
 }

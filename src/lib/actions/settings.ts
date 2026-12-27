@@ -52,9 +52,10 @@ export async function saveBusinessSettingsAction(
     );
 
     if (error) {
+      console.error("saveBusinessSettingsAction failed:", error);
       return {
         ok: false,
-        error: `Could not update business settings: ${error.message}`,
+        error: "Could not update business settings. Please try again.",
       };
     }
 
@@ -73,12 +74,13 @@ export async function saveBusinessSettingsAction(
     revalidatePath("/admin/settings");
     return { ok: true };
   } catch (error) {
+    if (error instanceof Error && error.message === "Administrator authentication required.") {
+      return { ok: false, error: error.message };
+    }
+    console.error("saveBusinessSettingsAction error:", error);
     return {
       ok: false,
-      error:
-        error instanceof Error
-          ? error.message
-          : "Failed to save business settings.",
+      error: "Failed to save business settings.",
     };
   }
 }

@@ -1,6 +1,6 @@
 import "server-only";
 
-import { escapeLikePattern } from "@/lib/security";
+import { sanitizePostgrestSearch } from "@/lib/security";
 import { createClient } from "@/lib/supabase/server";
 import type { EnquiryStatus, Json, Tables } from "@/types/database";
 
@@ -187,6 +187,9 @@ export async function getAdminOverviewData(): Promise<AdminOverviewMetrics> {
     "order_confirmed",
     "completed",
     "cancelled",
+    ...["in_progress", "resolved", "archived"].filter(
+      (legacy) => (statusCounts.get(legacy) ?? 0) > 0,
+    ),
   ];
   const enquiryStatusBreakdown = orderedStatuses.map((status) => ({
     status,
@@ -254,8 +257,11 @@ export async function getAdminProducts(filters?: {
     query = query.eq("is_published", false);
   }
   if (filters?.search?.trim()) {
-    const pattern = `%${escapeLikePattern(filters.search.trim())}%`;
-    query = query.or(`name.ilike.${pattern},slug.ilike.${pattern}`);
+    const sanitized = sanitizePostgrestSearch(filters.search);
+    if (sanitized) {
+      const pattern = `%${sanitized}%`;
+      query = query.or(`name.ilike.${pattern},slug.ilike.${pattern}`);
+    }
   }
 
   const { data } = await query;
@@ -337,10 +343,13 @@ export async function getAdminEnquiries(filters?: {
   }
 
   if (filters?.search?.trim()) {
-    const pattern = `%${escapeLikePattern(filters.search.trim())}%`;
-    query = query.or(
-      `name.ilike.${pattern},phone.ilike.${pattern},email.ilike.${pattern},message.ilike.${pattern}`,
-    );
+    const sanitized = sanitizePostgrestSearch(filters.search);
+    if (sanitized) {
+      const pattern = `%${sanitized}%`;
+      query = query.or(
+        `name.ilike.${pattern},phone.ilike.${pattern},email.ilike.${pattern},message.ilike.${pattern}`,
+      );
+    }
   }
 
   const { data } = await query;

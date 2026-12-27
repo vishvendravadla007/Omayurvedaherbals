@@ -88,7 +88,7 @@ export function buildCheckoutEmail(input: CheckoutEmailInput) {
     "",
     "No online payment has been collected. Confirm batch availability, shipping and payment with the customer directly.",
     "Reply to this email to contact the customer.",
-    `Contact: ${business.phoneDisplay} | ${business.email} | WhatsApp +${business.whatsappNumber}`,
+    `Contact: ${business.phoneDisplay} | ${business.email}`,
     business.websiteUrl,
   ].join("\n");
 
@@ -186,7 +186,7 @@ export function buildCheckoutEmail(input: CheckoutEmailInput) {
           <p style="margin:0;font-size:12px;line-height:1.6;color:#6b7268;">
             ${escapeHtml(business.name)} · ${escapeHtml(business.phoneDisplay)} · ${escapeHtml(
               business.email,
-            )} · WhatsApp +${escapeHtml(business.whatsappNumber)}<br />
+            )}<br />
             ${escapeHtml(business.websiteUrl)}
           </p>
         </td>

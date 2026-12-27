@@ -87,12 +87,13 @@ export async function saveProductAction(
         .eq("id", id);
 
       if (error) {
+        console.error("Product update failed:", error);
         return {
           ok: false,
           error:
             error.code === "23505"
               ? "Another product already uses this URL slug."
-              : `Could not update product: ${error.message}`,
+              : "Could not update product. Please try again.",
         };
       }
     } else {
@@ -106,12 +107,13 @@ export async function saveProductAction(
         .single();
 
       if (error || !inserted) {
+        console.error("Product create failed:", error);
         return {
           ok: false,
           error:
             error?.code === "23505"
               ? "A product with this URL slug already exists."
-              : `Could not create product: ${error?.message ?? "Unknown error"}`,
+              : "Could not create product. Please try again.",
         };
       }
       savedId = inserted.id;
@@ -121,20 +123,40 @@ export async function saveProductAction(
       return { ok: false, error: "Product ID missing after save." };
     }
 
-    // Sync product_images cleanly and remove orphaned Cloudinary assets if deleted.
-    const { data: existingImages } = await supabase
+    // Snapshot existing rows before replacing so a failed insert can roll back cleanly.
+    const { data: existingImages, error: fetchImagesError } = await supabase
       .from("product_images")
-      .select("id, cloudinary_public_id")
+      .select("*")
       .eq("product_id", savedId);
 
+    if (fetchImagesError) {
+      console.error("Failed to read existing product images:", fetchImagesError);
+      return {
+        ok: false,
+        error: "Product saved, but existing images could not be verified.",
+      };
+    }
+
+    const previousImages = existingImages ?? [];
     const incomingIds = new Set(
       normalizedImages.map((img) => img.cloudinaryPublicId),
     );
-    const removedPublicIds = (existingImages ?? [])
+    const removedPublicIds = previousImages
       .map((img) => img.cloudinary_public_id)
       .filter((pubId) => pubId && !incomingIds.has(pubId));
 
-    await supabase.from("product_images").delete().eq("product_id", savedId);
+    const { error: deleteImagesError } = await supabase
+      .from("product_images")
+      .delete()
+      .eq("product_id", savedId);
+
+    if (deleteImagesError) {
+      console.error("Failed to clear old product images:", deleteImagesError);
+      return {
+        ok: false,
+        error: "Product saved, but images could not be updated.",
+      };
+    }
 
     if (normalizedImages.length > 0) {
       const { error: imageError } = await supabase.from("product_images").insert(
@@ -151,9 +173,24 @@ export async function saveProductAction(
       );
 
       if (imageError) {
+        console.error("Failed to insert product images:", imageError);
+        if (previousImages.length > 0) {
+          await supabase.from("product_images").insert(
+            previousImages.map((img) => ({
+              product_id: img.product_id,
+              cloudinary_public_id: img.cloudinary_public_id,
+              secure_url: img.secure_url,
+              alt_text: img.alt_text,
+              width: img.width,
+              height: img.height,
+              sort_order: img.sort_order,
+              is_primary: img.is_primary,
+            })),
+          );
+        }
         return {
           ok: false,
-          error: `Product saved, but failed to save product images: ${imageError.message}`,
+          error: "Product saved, but product images could not be updated.",
         };
       }
     }
@@ -184,9 +221,13 @@ export async function saveProductAction(
 
     return { ok: true, id: savedId };
   } catch (error) {
+    if (error instanceof Error && error.message === "Administrator authentication required.") {
+      return { ok: false, error: error.message };
+    }
+    console.error("saveProductAction failed:", error);
     return {
       ok: false,
-      error: error instanceof Error ? error.message : "Failed to save product.",
+      error: "Failed to save product.",
     };
   }
 }
@@ -209,6 +250,7 @@ export async function toggleProductFlagAction(
       .eq("id", id);
 
     if (error) {
+      console.error("toggleProductFlagAction failed:", error);
       return { ok: false, error: "Could not update product flag." };
     }
 
@@ -225,9 +267,13 @@ export async function toggleProductFlagAction(
     revalidatePath("/admin");
     return { ok: true };
   } catch (error) {
+    if (error instanceof Error && error.message === "Administrator authentication required.") {
+      return { ok: false, error: error.message };
+    }
+    console.error("toggleProductFlagAction error:", error);
     return {
       ok: false,
-      error: error instanceof Error ? error.message : "Action failed.",
+      error: "Action failed.",
     };
   }
 }
@@ -244,6 +290,7 @@ export async function deleteProductAction(id: string): Promise<ActionResult> {
 
     const { error } = await supabase.from("products").delete().eq("id", id);
     if (error) {
+      console.error("deleteProductAction failed:", error);
       return { ok: false, error: "Could not delete product." };
     }
 
@@ -265,9 +312,13 @@ export async function deleteProductAction(id: string): Promise<ActionResult> {
     revalidatePath("/admin");
     return { ok: true };
   } catch (error) {
+    if (error instanceof Error && error.message === "Administrator authentication required.") {
+      return { ok: false, error: error.message };
+    }
+    console.error("deleteProductAction error:", error);
     return {
       ok: false,
-      error: error instanceof Error ? error.message : "Failed to delete product.",
+      error: "Failed to delete product.",
     };
   }
 }
