@@ -3,6 +3,7 @@ import { ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ButtonLink } from "@/components/ui/Button";
+import { siteConfig } from "@/config/site";
 import {
   getStorefrontBusinessSettings,
   getStorefrontCatalogue,
@@ -16,6 +17,30 @@ export const metadata: Metadata = {
     "Contact OM AYURVEDA HERBALS at +91 98488 78029 or omayurvedah@gmail.com. Visit Kanteshwar, Near TRS Bhavan, Nizamabad, Telangana - 503002, or send an enquiry online.",
   alternates: {
     canonical: "/contact",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en",
+    url: "/contact",
+    siteName: siteConfig.name,
+    title: "Contact OM AYURVEDA HERBALS | Nizamabad, Telangana",
+    description:
+      "Contact OM AYURVEDA HERBALS at +91 98488 78029 or omayurvedah@gmail.com. Visit Kanteshwar, Near TRS Bhavan, Nizamabad, Telangana - 503002, or send an enquiry online.",
+    images: [
+      {
+        url: "/images/og/omayurveda-og.png",
+        width: 1200,
+        height: 630,
+        alt: siteConfig.name,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact OM AYURVEDA HERBALS | Nizamabad, Telangana",
+    description:
+      "Contact OM AYURVEDA HERBALS at +91 98488 78029 or omayurvedah@gmail.com. Visit Kanteshwar, Near TRS Bhavan, Nizamabad, Telangana - 503002, or send an enquiry online.",
+    images: ["/images/og/omayurveda-og.png"],
   },
 };
 

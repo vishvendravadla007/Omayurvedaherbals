@@ -64,6 +64,12 @@ export async function generateMetadata({
         },
       ],
     },
+    twitter: {
+      card: "summary_large_image",
+      title: product.seoTitle ?? product.name,
+      description,
+      images: [product.cardImage ?? product.image.src],
+    },
   };
 }
 

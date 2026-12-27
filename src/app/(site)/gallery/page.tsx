@@ -2,12 +2,40 @@ import type { Metadata } from "next";
 
 import { GalleryMasonry } from "@/components/gallery/GalleryMasonry";
 import { ButtonLink } from "@/components/ui/Button";
+import { siteConfig } from "@/config/site";
 import { getStorefrontCatalogue } from "@/lib/data/storefront";
 
 export const metadata: Metadata = {
   title: "Product Gallery",
   description:
     "View original front-of-pack product photographs for OM AYURVEDA HERBALS formulations.",
+  alternates: {
+    canonical: "/gallery",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en",
+    url: "/gallery",
+    siteName: siteConfig.name,
+    title: `Product Gallery | ${siteConfig.name}`,
+    description:
+      "View original front-of-pack product photographs for OM AYURVEDA HERBALS formulations.",
+    images: [
+      {
+        url: "/images/og/omayurveda-og.png",
+        width: 1200,
+        height: 630,
+        alt: siteConfig.name,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Product Gallery | ${siteConfig.name}`,
+    description:
+      "View original front-of-pack product photographs for OM AYURVEDA HERBALS formulations.",
+    images: ["/images/og/omayurveda-og.png"],
+  },
 };
 
 export default async function GalleryPage() {

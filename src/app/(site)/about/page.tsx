@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { AboutQuality } from "@/components/about/AboutQuality";
 import { AboutStory } from "@/components/about/AboutStory";
 import { AboutValues } from "@/components/about/AboutValues";
+import { siteConfig } from "@/config/site";
 import { aboutContent } from "@/content/about";
 
 export const metadata: Metadata = {
@@ -13,6 +14,30 @@ export const metadata: Metadata = {
     "Learn about OM AYURVEDA HERBALS in Nizamabad, Telangana — our product range across capsules, tablets, oils, syrups, and herbal blends, and direct customer care.",
   alternates: {
     canonical: "/about",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en",
+    url: "/about",
+    siteName: siteConfig.name,
+    title: "About OM AYURVEDA HERBALS | Nizamabad, Telangana",
+    description:
+      "Learn about OM AYURVEDA HERBALS in Nizamabad, Telangana — our product range across capsules, tablets, oils, syrups, and herbal blends, and direct customer care.",
+    images: [
+      {
+        url: "/images/og/omayurveda-og.png",
+        width: 1200,
+        height: 630,
+        alt: siteConfig.name,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About OM AYURVEDA HERBALS | Nizamabad, Telangana",
+    description:
+      "Learn about OM AYURVEDA HERBALS in Nizamabad, Telangana — our product range across capsules, tablets, oils, syrups, and herbal blends, and direct customer care.",
+    images: ["/images/og/omayurveda-og.png"],
   },
 };
 
