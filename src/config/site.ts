@@ -19,7 +19,7 @@ export const siteConfig = {
   shortName: "OM AYURVEDA HERBALS",
   tagline: "Ayurvedic & Herbal Formulations for Everyday Wellness",
   description:
-    "Explore eighteen Ayurvedic and herbal formulations from OM AYURVEDA HERBALS — capsules, tablets, oils, syrups, and herbal powders & blends with clear INR pricing.",
+    "Explore eighteen Ayurvedic and herbal formulations from OM AYURVEDA HERBALS — capsules, tablets, oils, syrups, and powders with clear INR pricing.",
   url: siteUrl,
   locale: "en",
 

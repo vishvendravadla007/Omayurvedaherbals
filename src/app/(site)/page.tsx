@@ -6,12 +6,14 @@ import { CollectionPreview } from "@/components/home/CollectionPreview";
 import { ContactCtaSection } from "@/components/home/ContactCtaSection";
 import { HomeHero } from "@/components/home/HomeHero";
 import { OffersBanner } from "@/components/home/OffersBanner";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/config/site";
 import {
   getStorefrontBusinessSettings,
   getStorefrontCatalogue,
   getStorefrontHomepageContent,
 } from "@/lib/data/storefront";
+import { buildOrganizationJsonLd, buildWebSiteJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   alternates: {
@@ -48,8 +50,20 @@ export default async function HomePage() {
     getStorefrontCatalogue(),
   ]);
 
+  const seoBusiness = {
+    businessName: settings.businessName,
+    url: siteConfig.url,
+    logoUrl: settings.logoUrl,
+    description: siteConfig.description,
+    phoneDisplay: settings.phoneDisplay,
+    email: settings.email,
+    socialLinks: settings.socialLinks,
+  };
+
   return (
     <>
+      <JsonLd data={buildOrganizationJsonLd(seoBusiness)} />
+      <JsonLd data={buildWebSiteJsonLd(seoBusiness)} />
       {homepage.showOffers && homepage.promotionalBannerEnabled ? (
         <OffersBanner
           offers={catalogue.activeOffers}

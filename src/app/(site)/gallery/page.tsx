@@ -8,7 +8,7 @@ import { getStorefrontCatalogue } from "@/lib/data/storefront";
 export const metadata: Metadata = {
   title: "Product Gallery",
   description:
-    "View original front-of-pack product photographs for OM AYURVEDA HERBALS formulations.",
+    "View front-of-pack product photos of OM AYURVEDA HERBALS capsules, tablets, oils, syrups, and herbal powders in their original retail packaging.",
   alternates: {
     canonical: "/gallery",
   },
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: `Product Gallery | ${siteConfig.name}`,
     description:
-      "View original front-of-pack product photographs for OM AYURVEDA HERBALS formulations.",
+      "View front-of-pack product photos of OM AYURVEDA HERBALS capsules, tablets, oils, syrups, and herbal powders in their original retail packaging.",
     images: [
       {
         url: "/images/og/omayurveda-og.png",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `Product Gallery | ${siteConfig.name}`,
     description:
-      "View original front-of-pack product photographs for OM AYURVEDA HERBALS formulations.",
+      "View front-of-pack product photos of OM AYURVEDA HERBALS capsules, tablets, oils, syrups, and herbal powders in their original retail packaging.",
     images: ["/images/og/omayurveda-og.png"],
   },
 };

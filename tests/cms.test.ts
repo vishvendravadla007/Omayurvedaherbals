@@ -27,6 +27,11 @@ import {
   hasValidImageMagicBytes,
   isManagedCloudinaryPublicId,
 } from "@/lib/cloudinary-validation";
+import {
+  buildOrganizationJsonLd,
+  buildProductJsonLd,
+  cleanProductMetaDescription,
+} from "@/lib/seo";
 import { categorySchema } from "@/lib/validations/category";
 import {
   isOfferActiveAt,
@@ -325,6 +330,57 @@ test("enquiry and business settings validation enforce required business rules",
   });
 
   assert.equal(settings.whatsappNumber, "919848878029");
+});
+
+test("SEO JSON-LD builders use only real details and clean stale WhatsApp descriptions", () => {
+  const org = buildOrganizationJsonLd({
+    businessName: "OM AYURVEDA HERBALS",
+    url: "https://omayurvedaherbals.xyz",
+    logoUrl: "/images/logo/omayurveda-logo.png",
+    description: "Ayurvedic and herbal formulations from Nizamabad.",
+    phoneDisplay: "+91 98488 78029",
+    email: "omayurvedah@gmail.com",
+    socialLinks: [],
+  });
+
+  assert.equal(org["@type"], "Organization");
+  assert.equal(org.url, "https://omayurvedaherbals.xyz");
+  assert.equal(org.logo, "https://omayurvedaherbals.xyz/images/logo/omayurveda-logo.png");
+  assert.equal("sameAs" in org, false);
+
+  const sampleProduct = {
+    ...catalogueContent.products[0],
+    price: 999,
+    availability: "in_stock" as const,
+    seoDescription: "Ashwagandha Capsules from OM AYURVEDA HERBALS (₹999). Order directly on WhatsApp.",
+  };
+
+  const cleaned = cleanProductMetaDescription(sampleProduct, "OM AYURVEDA HERBALS");
+  assert.equal(/whatsapp/i.test(cleaned), false);
+  assert.match(cleaned, /Ashwagandha Capsules/);
+  assert.match(cleaned, /₹999/);
+
+  const productSchema = buildProductJsonLd(sampleProduct, {
+    businessName: "OM AYURVEDA HERBALS",
+    url: "https://omayurvedaherbals.xyz",
+  });
+  assert.equal(productSchema["@type"], "Product");
+  assert.equal("aggregateRating" in productSchema, false);
+  assert.equal("review" in productSchema, false);
+  const offers = productSchema.offers as {
+    priceCurrency: string;
+    price: string;
+    availability: string;
+  };
+  assert.equal(offers.priceCurrency, "INR");
+  assert.equal(offers.price, "999");
+  assert.equal(offers.availability, "https://schema.org/InStock");
+
+  const zeroPriceSchema = buildProductJsonLd(
+    { ...sampleProduct, price: 0, seoDescription: undefined },
+    { businessName: "OM AYURVEDA HERBALS", url: "https://omayurvedaherbals.xyz" },
+  );
+  assert.equal("offers" in zeroPriceSchema, false);
 });
 
 test("catalogue maps legacy local image paths to enhanced product media", () => {

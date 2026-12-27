@@ -5,8 +5,9 @@ import { ProductHero } from "@/components/product/ProductHero";
 import { ProductPager } from "@/components/product/ProductPager";
 import { ProductRecord } from "@/components/product/ProductRecord";
 import { RelatedStudies } from "@/components/product/RelatedStudies";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { siteConfig } from "@/config/site";
 import {
-  formatPrice,
   getAdjacentProducts,
   getProductBySlug,
 } from "@/content/catalogue";
@@ -14,6 +15,11 @@ import {
   getStorefrontBusinessSettings,
   getStorefrontCatalogue,
 } from "@/lib/data/storefront";
+import {
+  buildBreadcrumbJsonLd,
+  buildProductJsonLd,
+  cleanProductMetaDescription,
+} from "@/lib/seo";
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
@@ -35,14 +41,7 @@ export async function generateMetadata({
     return { title: "Product not found" };
   }
 
-  const effectivePrice = product.promotionalPrice ?? product.price;
-  const description =
-    product.seoDescription ??
-    (effectivePrice > 0
-      ? `${product.name} from OM AYURVEDA HERBALS, listed at ${formatPrice(
-          effectivePrice,
-        )}. View product packaging and add to cart.`
-      : `${product.name} from OM AYURVEDA HERBALS. View product packaging and contact us for pricing.`);
+  const description = cleanProductMetaDescription(product, siteConfig.name);
 
   return {
     title: product.seoTitle ?? product.name,
@@ -55,6 +54,8 @@ export async function generateMetadata({
       description,
       url: `/products/${product.slug}`,
       type: "website",
+      locale: "en",
+      siteName: siteConfig.name,
       images: [
         {
           url: product.cardImage ?? product.image.src,
@@ -66,7 +67,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: product.seoTitle ?? product.name,
+      title: `${product.seoTitle ?? product.name} | ${siteConfig.name}`,
       description,
       images: [product.cardImage ?? product.image.src],
     },
@@ -84,9 +85,22 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   if (!product) notFound();
 
   const { previous, next } = getAdjacentProducts(product, catalogue.products);
+  const businessInfo = {
+    businessName: settings.businessName,
+    url: siteConfig.url,
+  };
+  const productUrl = `${siteConfig.url}/products/${product.slug}`;
 
   return (
     <>
+      <JsonLd data={buildProductJsonLd(product, businessInfo)} />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", url: siteConfig.url },
+          { name: "Products", url: `${siteConfig.url}/products` },
+          { name: product.name, url: productUrl },
+        ])}
+      />
       <article aria-labelledby="product-heading">
         <ProductHero
           product={product}

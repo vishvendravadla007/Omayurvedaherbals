@@ -12,7 +12,7 @@ import {
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "Browse OM AYURVEDA HERBALS products across capsules, tablets, oils and roll-ons, syrups, and powders and blends. Add products to your cart to submit an order request.",
+    "Browse OM AYURVEDA HERBALS capsules, tablets, oils, roll-ons, syrups, and herbal powders with clear INR pricing and online order requests.",
   alternates: {
     canonical: "/products",
   },
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: `Products | ${siteConfig.name}`,
     description:
-      "Browse OM AYURVEDA HERBALS products across capsules, tablets, oils and roll-ons, syrups, and powders and blends. Add products to your cart to submit an order request.",
+      "Browse OM AYURVEDA HERBALS capsules, tablets, oils, roll-ons, syrups, and herbal powders with clear INR pricing and online order requests.",
     images: [
       {
         url: "/images/og/omayurveda-og.png",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `Products | ${siteConfig.name}`,
     description:
-      "Browse OM AYURVEDA HERBALS products across capsules, tablets, oils and roll-ons, syrups, and powders and blends. Add products to your cart to submit an order request.",
+      "Browse OM AYURVEDA HERBALS capsules, tablets, oils, roll-ons, syrups, and herbal powders with clear INR pricing and online order requests.",
     images: ["/images/og/omayurveda-og.png"],
   },
 };
