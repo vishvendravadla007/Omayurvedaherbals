@@ -23,6 +23,7 @@ import {
   type CheckoutResponse,
 } from "@/lib/checkout";
 import { checkoutSchema } from "@/lib/validations/checkout";
+import { sanitizePhoneInput } from "@/lib/validations/customer";
 
 type FieldName = "name" | "email" | "phone" | "address";
 type FieldErrors = Partial<Record<FieldName, string>>;
@@ -493,6 +494,7 @@ export function CheckoutForm({
                 type="email"
                 name="email"
                 required
+                maxLength={254}
                 autoComplete="email"
                 value={email}
                 aria-invalid={fieldErrors.email ? true : undefined}
@@ -530,6 +532,8 @@ export function CheckoutForm({
                 type="tel"
                 name="phone"
                 required
+                inputMode="tel"
+                maxLength={16}
                 autoComplete="tel"
                 value={phone}
                 aria-invalid={fieldErrors.phone ? true : undefined}
@@ -537,7 +541,7 @@ export function CheckoutForm({
                   fieldErrors.phone ? "checkout-phone-error" : undefined
                 }
                 onChange={(event) => {
-                  setPhone(event.target.value);
+                  setPhone(sanitizePhoneInput(event.target.value));
                   clearFieldError("phone");
                 }}
                 className={inputClass}
@@ -550,7 +554,11 @@ export function CheckoutForm({
                 >
                   {fieldErrors.phone}
                 </span>
-              ) : null}
+              ) : (
+                <span className="mt-1 block text-xs text-ink-muted">
+                  10-digit Indian mobile number (optional +91).
+                </span>
+              )}
             </label>
           </div>
 
@@ -562,6 +570,8 @@ export function CheckoutForm({
               name="address"
               required
               rows={4}
+              minLength={15}
+              maxLength={500}
               autoComplete="street-address"
               value={address}
               aria-invalid={fieldErrors.address ? true : undefined}
@@ -582,7 +592,11 @@ export function CheckoutForm({
               >
                 {fieldErrors.address}
               </span>
-            ) : null}
+            ) : (
+              <span className="mt-1 block text-xs text-ink-muted">
+                Include house/street, area, city, state, and a 6-digit PIN code.
+              </span>
+            )}
           </label>
         </div>
 

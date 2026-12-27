@@ -18,6 +18,7 @@ import {
 } from "@/lib/checkout";
 import { buildCheckoutEmail, escapeHtml } from "@/lib/checkout-email";
 import { checkoutSchema } from "@/lib/validations/checkout";
+import { sanitizePhoneInput } from "@/lib/validations/customer";
 
 const baseProduct = catalogueContent.products[0];
 
@@ -198,6 +199,87 @@ test("checkout schema validates customer details and cart items", () => {
     checkoutSchema.safeParse({ ...valid, company: "spam bot" }).success,
     false,
   );
+  // Strict phone rules (10-digit Indian mobile, optional +91/91).
+  assert.equal(
+    checkoutSchema.safeParse({ ...valid, phone: "9848878029" }).success,
+    true,
+  );
+  assert.equal(
+    checkoutSchema.safeParse({ ...valid, phone: "98488 78029" }).success,
+    true,
+  );
+  assert.equal(
+    checkoutSchema.safeParse({ ...valid, phone: "9123456789" }).success,
+    true,
+  );
+  assert.equal(
+    checkoutSchema.safeParse({ ...valid, phone: "919848878029" }).success,
+    true,
+  );
+  assert.equal(
+    checkoutSchema.safeParse({ ...valid, phone: "98488780291" }).success,
+    false,
+  );
+  assert.equal(
+    checkoutSchema.safeParse({ ...valid, phone: "+91 98488 780291" }).success,
+    false,
+  );
+  assert.equal(
+    checkoutSchema.safeParse({ ...valid, phone: "9198488780291" }).success,
+    false,
+  );
+  assert.equal(
+    checkoutSchema.safeParse({ ...valid, phone: "984887802" }).success,
+    false,
+  );
+  assert.equal(
+    checkoutSchema.safeParse({ ...valid, phone: "5848878029" }).success,
+    false,
+  );
+  assert.equal(
+    checkoutSchema.safeParse({ ...valid, phone: "9999999999" }).success,
+    false,
+  );
+  assert.equal(
+    checkoutSchema.safeParse({ ...valid, phone: "+1 98488 78029" }).success,
+    false,
+  );
+  // Strict email rules.
+  assert.equal(
+    checkoutSchema.safeParse({ ...valid, email: "user@domain" }).success,
+    false,
+  );
+  assert.equal(
+    checkoutSchema.safeParse({ ...valid, email: "user..name@example.com" }).success,
+    false,
+  );
+  assert.equal(
+    checkoutSchema.safeParse({ ...valid, email: "user@domain.1" }).success,
+    false,
+  );
+  // Strict address rules (min 15 chars, letters, 3+ words, valid 6-digit PIN).
+  assert.equal(
+    checkoutSchema.safeParse({ ...valid, address: "1234567890123456" }).success,
+    false,
+  );
+  assert.equal(
+    checkoutSchema.safeParse({ ...valid, address: "12 MG Road, Nizamabad, Telangana" }).success,
+    false,
+  );
+  assert.equal(
+    checkoutSchema.safeParse({ ...valid, address: "12 MG Road, Nizamabad 000000" }).success,
+    false,
+  );
+  assert.equal(
+    checkoutSchema.safeParse({ ...valid, address: "aaaaaaaaaa road 503002" }).success,
+    false,
+  );
+  // Phone input sanitizer caps bare numbers at 10 digits and +91 at 12.
+  assert.equal(sanitizePhoneInput("9848878029123"), "9848878029");
+  assert.equal(sanitizePhoneInput("91234567899"), "9123456789");
+  assert.equal(sanitizePhoneInput("+91 98488 780299"), "+91 98488 78029");
+  assert.equal(sanitizePhoneInput("919848878029"), "+919848878029");
+  assert.equal(sanitizePhoneInput("abc984-88 78029xyz"), "984-88 78029");
 });
 
 test("checkout email includes final price, items, savings and escapes HTML", () => {

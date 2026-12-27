@@ -1,5 +1,10 @@
 import { z } from "zod";
 
+import {
+  customerEmailSchema,
+  indianPhoneSchema,
+} from "@/lib/validations/customer";
+
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -18,21 +23,8 @@ export const enquirySchema = z
       .trim()
       .min(2, "Please enter your name (at least 2 characters).")
       .max(100, "Name must be 100 characters or fewer."),
-    email: z
-      .string()
-      .trim()
-      .max(254, "Email must be 254 characters or fewer.")
-      .email("Enter a valid email address.")
-      .or(z.literal("")),
-    phone: z
-      .string()
-      .trim()
-      .max(30, "Phone number must be 30 characters or fewer.")
-      .regex(
-        /^[+\d][\d\s().-]{6,}$/,
-        "Enter a valid phone number, including country or area code.",
-      )
-      .or(z.literal("")),
+    email: customerEmailSchema.or(z.literal("")),
+    phone: indianPhoneSchema.or(z.literal("")),
     productId: z
       .string()
       .regex(UUID_PATTERN, "Choose a valid product.")

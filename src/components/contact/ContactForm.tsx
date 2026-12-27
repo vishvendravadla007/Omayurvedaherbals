@@ -9,6 +9,7 @@ import {
   formatPrice,
   type CatalogueProduct,
 } from "@/content/catalogue";
+import { sanitizePhoneInput } from "@/lib/validations/customer";
 import { enquirySchema } from "@/lib/validations/enquiry";
 
 const UUID_PATTERN =
@@ -166,15 +167,20 @@ export function ContactForm({
           <input
             type="tel"
             name="phone"
+            inputMode="tel"
+            maxLength={16}
             autoComplete="tel"
             value={phone}
             onChange={(event) => {
-              setPhone(event.target.value);
+              setPhone(sanitizePhoneInput(event.target.value));
               setValidationError(null);
             }}
             className="mt-1.5 h-11 w-full rounded-md border border-forest/20 bg-cream px-3.5 text-sm text-ink placeholder:text-ink-muted focus:border-forest focus:outline-none"
             placeholder="+91 98488 78029"
           />
+          <span className="mt-1 block text-xs text-ink-muted">
+            10-digit Indian mobile number (optional +91).
+          </span>
         </label>
       </div>
 
@@ -185,6 +191,7 @@ export function ContactForm({
         <input
           type="email"
           name="email"
+          maxLength={254}
           autoComplete="email"
           value={email}
           onChange={(event) => {

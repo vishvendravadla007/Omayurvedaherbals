@@ -1,6 +1,11 @@
 import { z } from "zod";
 
 import { MAX_CART_QUANTITY } from "@/lib/checkout";
+import {
+  customerAddressSchema,
+  customerEmailSchema,
+  indianPhoneSchema,
+} from "@/lib/validations/customer";
 
 export const checkoutItemSchema = z.object({
   slug: z
@@ -21,25 +26,14 @@ export const checkoutSchema = z.object({
     .string()
     .trim()
     .min(2, "Please enter your full name.")
-    .max(100, "Name must be 100 characters or fewer."),
-  email: z
-    .string()
-    .trim()
-    .max(254, "Email must be 254 characters or fewer.")
-    .email("Enter a valid email address."),
-  phone: z
-    .string()
-    .trim()
-    .max(30, "Phone number must be 30 characters or fewer.")
-    .regex(
-      /^[+\d][\d\s().-]{6,}$/,
-      "Enter a valid phone number, including country code.",
+    .max(100, "Name must be 100 characters or fewer.")
+    .refine(
+      (value) => /[A-Za-z]/.test(value),
+      "Please enter a valid full name.",
     ),
-  address: z
-    .string()
-    .trim()
-    .min(10, "Enter your full delivery address.")
-    .max(600, "Address must be 600 characters or fewer."),
+  email: customerEmailSchema,
+  phone: indianPhoneSchema,
+  address: customerAddressSchema,
   items: z
     .array(checkoutItemSchema)
     .min(1, "Your cart is empty.")

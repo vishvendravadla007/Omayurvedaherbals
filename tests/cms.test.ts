@@ -203,6 +203,30 @@ test("enquiry and business settings validation enforce required business rules",
     true,
   );
 
+  assert.equal(
+    enquirySchema.safeParse({
+      name: "Ravi Kumar",
+      email: "",
+      phone: "98488780291",
+      productId: "",
+      message: "Please share pack pricing.",
+      source: "contact_form",
+    }).success,
+    false,
+  );
+
+  assert.equal(
+    enquirySchema.safeParse({
+      name: "Ravi Kumar",
+      email: "user..name@example.com",
+      phone: "",
+      productId: "",
+      message: "Please share pack pricing.",
+      source: "contact_form",
+    }).success,
+    false,
+  );
+
   const settings = businessSettingsSchema.parse({
     businessName: "OM AYURVEDA HERBALS",
     logoUrl: "/images/logo/omayurveda-logo.png",
