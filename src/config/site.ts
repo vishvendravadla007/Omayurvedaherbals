@@ -4,7 +4,7 @@
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
-  "https://omayurvedaherbals.com";
+  "https://omayurvedaherbals.xyz";
 
 const DEFAULT_WHATSAPP_NUMBER = "919848878029";
 const whatsappNumber =

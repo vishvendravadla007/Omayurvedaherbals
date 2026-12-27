@@ -221,7 +221,7 @@ test("checkout email includes final price, items, savings and escapes HTML", () 
       email: "omayurvedah@gmail.com",
       phoneDisplay: "+91 98488 78029",
       whatsappNumber: "919848878029",
-      websiteUrl: "https://www.omayurvedaherbals.com",
+      websiteUrl: "https://omayurvedaherbals.xyz",
     },
   });
 

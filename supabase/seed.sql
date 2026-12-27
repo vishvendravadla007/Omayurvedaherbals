@@ -395,7 +395,7 @@ values (
   'omayurvedah@gmail.com',
   'OM AYURVEDA HERBALS, Kanteshwar, Near TRS Bhavan, Nizamabad, Telangana - 503002, India.',
   '919848878029',
-  'https://www.omayurvedaherbals.com',
+  'https://omayurvedaherbals.xyz',
   '[]'::jsonb
 )
 on conflict (id) do nothing;

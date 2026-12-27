@@ -111,7 +111,7 @@ export function AdminForgotPasswordForm({
                   {...field}
                   type="email"
                   autoComplete="email"
-                  placeholder="admin@omayurvedaherbals.com"
+                  placeholder="admin@omayurvedaherbals.xyz"
                   disabled={isSubmitting}
                 />
               </FormControl>

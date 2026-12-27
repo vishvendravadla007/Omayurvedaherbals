@@ -54,7 +54,7 @@ export const businessSettingsSchema = z.object({
   websiteUrl: z
     .string()
     .trim()
-    .url("Enter a valid website URL (e.g. https://www.omayurvedaherbals.com)."),
+    .url("Enter a valid website URL (e.g. https://omayurvedaherbals.xyz)."),
   socialLinks: z.array(socialLinkSchema).max(10).default([]),
 });
 

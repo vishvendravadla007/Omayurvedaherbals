@@ -33,19 +33,19 @@ import { enquirySchema } from "@/lib/validations/enquiry";
 import { businessSettingsSchema } from "@/lib/validations/settings";
 
 test("dual-domain routing helpers separate customer and admin hosts", () => {
-  assert.equal(normalizeHostname("admin.omayurvedaherbals.com:443"), "admin.omayurvedaherbals.com");
-  assert.equal(isAdminHostRequest("admin.omayurvedaherbals.com"), true);
-  assert.equal(isAdminHostRequest("www.omayurvedaherbals.com"), false);
+  assert.equal(normalizeHostname("admin.omayurvedaherbals.xyz:443"), "admin.omayurvedaherbals.xyz");
+  assert.equal(isAdminHostRequest("admin.omayurvedaherbals.xyz"), true);
+  assert.equal(isAdminHostRequest("omayurvedaherbals.xyz"), false);
   assert.equal(isLocalHostname("localhost"), true);
   assert.equal(isLocalHostname("127.0.0.1"), true);
-  assert.equal(isLocalHostname("www.omayurvedaherbals.com"), false);
+  assert.equal(isLocalHostname("omayurvedaherbals.xyz"), false);
   assert.equal(
     mapHostToSafeAdminRedirect(
       "/admin/products",
       "?status=published",
-      "https://admin.omayurvedaherbals.com",
+      "https://admin.omayurvedaherbals.xyz",
     ),
-    "https://admin.omayurvedaherbals.com/products?status=published",
+    "https://admin.omayurvedaherbals.xyz/products?status=published",
   );
   assert.equal(normalizeSafeNextPath("/admin/reset-password"), "/admin/reset-password");
   assert.equal(normalizeSafeNextPath("//evil.example/steal"), "/admin");
@@ -210,7 +210,7 @@ test("enquiry and business settings validation enforce required business rules",
     email: "omayurvedah@gmail.com",
     address: "Kanteshwar, Near TRS Bhavan, Nizamabad, Telangana - 503002, India.",
     whatsappNumber: "+91 98488 78029",
-    websiteUrl: "https://www.omayurvedaherbals.com",
+    websiteUrl: "https://omayurvedaherbals.xyz",
     socialLinks: [],
   });
 

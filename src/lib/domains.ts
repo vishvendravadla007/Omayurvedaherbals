@@ -1,14 +1,14 @@
 /**
  * Dual-domain configuration helpers for customer site vs. admin portal:
- *   - Customer storefront: www.omayurvedaherbals.com
- *   - Admin portal:        admin.omayurvedaherbals.com
+ *   - Customer storefront: omayurvedaherbals.xyz
+ *   - Admin portal:        admin.omayurvedaherbals.xyz
  *
  * Host routing remains Edge/Node-safe and falls back smoothly to `/admin` on
  * localhost during local development.
  */
 
-const DEFAULT_SITE_URL = "https://www.omayurvedaherbals.com";
-const DEFAULT_ADMIN_HOSTNAME = "admin.omayurvedaherbals.com";
+const DEFAULT_SITE_URL = "https://omayurvedaherbals.xyz";
+const DEFAULT_ADMIN_HOSTNAME = "admin.omayurvedaherbals.xyz";
 
 export function parseUrlOrigin(raw?: string | null): string | null {
   if (!raw?.trim()) return null;

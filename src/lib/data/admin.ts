@@ -457,7 +457,7 @@ export const DEFAULT_BUSINESS_SETTINGS: AdminBusinessSettings = {
   address:
     "OM AYURVEDA HERBALS, Kanteshwar, Near TRS Bhavan, Nizamabad, Telangana - 503002, India.",
   whatsapp_number: "919848878029",
-  website_url: "https://www.omayurvedaherbals.com",
+  website_url: "https://omayurvedaherbals.xyz",
   social_links: [],
 };
 

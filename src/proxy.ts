@@ -60,7 +60,7 @@ function redirectWithCookies(url: URL, source: NextResponse): NextResponse {
 /**
  * Dual-domain & server-side security proxy for OM AYURVEDA HERBALS.
  *
- * - Supports `admin.omayurvedaherbals.com` as a dedicated Admin Portal host
+ * - Supports `admin.omayurvedaherbals.xyz` as a dedicated Admin Portal host
  *   while keeping `/admin` directly usable on `localhost`.
  * - Enforces authenticated Supabase user + `profiles.role = 'admin'` before
  *   any protected admin page or API route executes.
