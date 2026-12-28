@@ -16,6 +16,11 @@ import {
 import { buildOrganizationJsonLd, buildWebSiteJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
+  title: {
+    absolute: "OM AYURVEDA HERBALS | Ayurvedic & Herbal Products, Nizamabad",
+  },
+  description:
+    "OM AYURVEDA HERBALS in Nizamabad, Telangana — Ayurvedic and herbal capsules, tablets, oils, syrups, and powders with clear INR pricing and simple online ordering.",
   alternates: {
     canonical: "/",
   },
@@ -24,8 +29,9 @@ export const metadata: Metadata = {
     locale: "en",
     url: "/",
     siteName: siteConfig.name,
-    title: "OM AYURVEDA HERBALS | Ayurvedic & Herbal Formulations",
-    description: siteConfig.description,
+    title: "OM AYURVEDA HERBALS | Ayurvedic & Herbal Products, Nizamabad",
+    description:
+      "OM AYURVEDA HERBALS in Nizamabad, Telangana — Ayurvedic and herbal capsules, tablets, oils, syrups, and powders with clear INR pricing and simple online ordering.",
     images: [
       {
         url: "/images/og/omayurveda-og.png",
@@ -37,8 +43,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "OM AYURVEDA HERBALS | Ayurvedic & Herbal Formulations",
-    description: siteConfig.description,
+    title: "OM AYURVEDA HERBALS | Ayurvedic & Herbal Products, Nizamabad",
+    description:
+      "OM AYURVEDA HERBALS in Nizamabad, Telangana — Ayurvedic and herbal capsules, tablets, oils, syrups, and powders with clear INR pricing and simple online ordering.",
     images: ["/images/og/omayurveda-og.png"],
   },
 };
